@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan François — économiste énergie et mobilité</title>
+<meta name="claude:search" content="Site de présentation personnel d'un économiste quantitatif spécialisé en énergie et mobilité. On y parcourt une page d'accueil puis quatre projets : pilotage d'un chauffage sous tarif dynamique, coûts et émissions de livraisons, demande automobile, intention d'achat de véhicules électriques. Style affiche scientifique, bandeau bleu nuit, panneaux blancs et accent magenta. Aussi appelé portfolio ou CV en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0f1c3f);--ink:light-dark(#0b1530,#e8ecf6);--mute:light-dark(#4a5677,#a7b1cc);--band:#0b1f4b;--acc:#e0115f;--line:light-dark(#dde3ef,#22305a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.todo{background:light-dark(#fde7ef,#3a0f24);color:light-dark(#9c0b43,#ff9cc1);padding:1px 6px;border-radius:4px;font-size:14px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{background:var(--band);color:#fff;position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:22px;align-items:center;min-height:56px;overflow-x:auto}
+nav b{font-family:"Red Hat Display";margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;font-size:15px;white-space:nowrap;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="wrap"><b>Nathan François</b><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--band);color:#fff;padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{max-width:60ch;color:#d5dcf0}
+.hero .tag{color:#ff7fb0;font-weight:700;margin:0 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.p{background:var(--acc);border-color:var(--acc)}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="tag">Économiste quantitatif · énergie, transport, mobilité</p>
+    <h1>Mesurer comment on consomme l'énergie et comment on se déplace, pour aider à décider.</h1>
+    <p>Diplômé du M2 Économie de l'environnement, de l'énergie et des transports (CentraleSupélec, École des Ponts, AgroParisTech). Stage de fin d'études chez Renault sur la demande automobile et l'effet des politiques publiques. Je cherche un CDI en Île-de-France.</p>
+    <div class="btns"><a class="btn p" href="#projets">Voir les projets</a><a class="btn" href="#contact">Me contacter</a></div>
+  </div>
+  <svg viewBox="0 0 520 380" role="img" aria-label="Illustration : une maison chauffée par pompe à chaleur et une camionnette de livraison sur une route, sous une frise de jours bleus, blancs et rouges">
+    <g opacity=".95">
+      <rect x="20" y="20" width="60" height="24" rx="4" fill="#2f6fd6"/><rect x="88" y="20" width="60" height="24" rx="4" fill="#2f6fd6"/><rect x="156" y="20" width="60" height="24" rx="4" fill="#fff"/><rect x="224" y="20" width="60" height="24" rx="4" fill="#2f6fd6"/><rect x="292" y="20" width="60" height="24" rx="4" fill="#e4002b"/><rect x="360" y="20" width="60" height="24" rx="4" fill="#fff"/><rect x="428" y="20" width="60" height="24" rx="4" fill="#2f6fd6"/>
+      <text x="20" y="64" fill="#a9b6db" font-size="13" font-family="Red Hat Text">Jours Tempo : bleu, blanc, rouge</text>
+    </g>
+    <polyline points="20,140 90,128 150,150 220,118 290,170 360,132 430,124 500,138" fill="none" stroke="#ff7fb0" stroke-width="3" stroke-linejoin="round"/>
+    <text x="20" y="110" fill="#ff9cc1" font-size="13" font-family="Red Hat Text">Température intérieure</text>
+    <path d="M70 300 V215 L150 165 L230 215 V300 Z" fill="#132c66" stroke="#fff" stroke-width="3"/>
+    <rect x="125" y="250" width="40" height="50" fill="#0b1f4b" stroke="#fff" stroke-width="2"/>
+    <rect x="88" y="228" width="28" height="22" fill="#ffd36e"/><rect x="180" y="228" width="28" height="22" fill="#ffd36e"/>
+    <rect x="236" y="262" width="44" height="34" rx="4" fill="#fff"/><circle cx="258" cy="279" r="11" fill="none" stroke="#0b1f4b" stroke-width="3"/>
+    <text x="232" y="318" fill="#d5dcf0" font-size="12" font-family="Red Hat Text">pompe à chaleur</text>
+    <path d="M150 190 q8 -14 0 -28 M168 196 q8 -14 0 -28" stroke="#ff7fb0" stroke-width="2.5" fill="none"/>
+    <line x1="0" y1="345" x2="520" y2="345" stroke="#5e74ad" stroke-width="3"/>
+    <line x1="20" y1="345" x2="500" y2="345" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/>
+    <g transform="translate(330 285)"><rect width="110" height="50" rx="6" fill="#fff"/><rect x="110" y="16" width="44" height="34" rx="6" fill="#dfe6f7"/><rect x="118" y="22" width="22" height="14" fill="#2f6fd6"/><circle cx="28" cy="54" r="10" fill="#0b1f4b" stroke="#fff" stroke-width="3"/><circle cx="128" cy="54" r="10" fill="#0b1f4b" stroke="#fff" stroke-width="3"/><text x="12" y="30" fill="#0b1f4b" font-size="13" font-weight="700" font-family="Red Hat Text">livraison</text></g>
+  </svg>
+</div></header>
+
+<style>
+#projets{padding:56px 0}
+.sec h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:8px}
+.sec .lede{color:var(--mute);max-width:70ch;margin:0 0 28px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:24px}
+.proj .meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:14px;margin:8px 0 18px}
+.proj h3{font-size:clamp(22px,2.6vw,30px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.grid h4{margin:0 0 6px;font-size:15px;color:var(--acc)}
+.grid p,.grid ul{margin:0;font-size:16px}
+.grid ul{padding-left:18px}
+.kpis{display:flex;flex-wrap:wrap;gap:16px;margin:22px 0 4px}
+.kpi{flex:1 1 180px;border-left:4px solid var(--acc);padding:4px 14px}
+.kpi strong{display:block;font:700 30px/1.1 "Red Hat Display"}
+.kpi span{font-size:14px;color:var(--mute)}
+.role{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.bars{margin:18px 0 0}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:14px;border-radius:3px;background:var(--band)}
+:root[data-theme=dark] .bar i{background:#5e74ad}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:#5e74ad}}
+.bar i.a{background:var(--acc)}
+</style>
+<section id="projets" class="sec"><div class="wrap">
+  <h2>Projets</h2>
+  <p class="lede">Quatre travaux, de 2024 à aujourd'hui : deux codés à la main en R pendant mes études et mon stage, deux menés en 2026 sur des données réelles, avec un assistant IA pour le code.</p>
+
+  <article class="proj">
+    <h3>Piloter un logement chauffé par pompe à chaleur sous le tarif EDF Tempo</h3>
+    <div class="meta"><span>Octobre à décembre 2026, en cours</span><span>Énergie · flexibilité de la demande · mesures réelles</span></div>
+    <div class="grid">
+      <div><h4>La question</h4><p>Comment garder le même confort en payant le moins possible, surtout les jours rouges, avec trois climatiseurs réversibles ?</p></div>
+      <div><h4>Les données</h4><ul><li>Températures heure par heure de 3 pièces et de l'extérieur</li><li>Temps de marche des compresseurs</li><li>Météo de la station de Montlhéry</li><li>Relevés EDF par couleur et par tranche horaire</li></ul></div>
+      <div><h4>La méthode</h4><ul><li>Chaîne de mesure montée sur les pompes à chaleur (modules ESP8266 soudés et câblés)</li><li>Régulation automatique : montée douce la nuit, coupure les jours rouges</li><li>Comparaison de stratégies à température extérieure égale</li><li>Évaluation avant/après d'un changement de ventilation</li></ul></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><strong>≈ 1,2 kWh</strong><span>par heure de compresseur en montée douce, contre ≈ 1,9 kWh à pleine puissance</span></div>
+      <div class="kpi"><strong>+27 %</strong><span>de temps de compresseur avec la stratégie « palier » pour le même confort : abandonnée</span></div>
+    </div>
+    <div class="bars" aria-label="Énergie consommée par heure de compresseur">
+      <div class="bar"><span>Montée douce</span><i class="a" style="width:63%"></i><b>1,2 kWh</b></div>
+      <div class="bar"><span>Pleine puissance</span><i style="width:100%"></i><b>1,9 kWh</b></div>
+    </div>
+    <p class="role">Ma part : la stratégie, le matériel, les relevés, les arbitrages et les tests en conditions réelles. Code et calculs développés avec un assistant IA. Limite : peu de nuits comparées à ce stade, résultats provisoires.</p>
+  </article>
+
+  <article class="proj">
+    <h3>Ce qui fait le coût et les émissions d'une livraison en circuit court</h3>
+    <div class="meta"><span>Mémoire, 2024</span><span>Logistique · émissions · économétrie · R</span></div>
+    <div class="grid">
+      <div><h4>La question</h4><p>Quels facteurs expliquent le coût pour le producteur et les émissions d'une tournée de livraison : distance, temps de conduite, manutention, véhicule, norme Euro, froid, densité urbaine ?</p></div>
+      <div><h4>Les données</h4><ul><li>Environ 19 000 simulations de tournées et 31 000 points d'arrêt issus de l'outil Logicout</li><li>Données fournies par le Cerema, non publiées ici</li></ul></div>
+      <div><h4>La méthode</h4><ul><li>Nettoyage et fusion de trois tables (simulations, trajets, arrêts)</li><li>Régressions log-linéaires, interactions, transformation de Box-Cox</li><li>Traitement des valeurs aberrantes</li><li>Analyses en composantes principales sur les coûts et sur les émissions</li></ul></div>
+    </div>
+    <p class="role">Ma part : l'ensemble du travail, code R écrit à la main (environ 2 400 lignes).</p>
+  </article>
+
+  <article class="proj">
+    <h3>Modéliser la demande automobile des ménages français sur 20 ans</h3>
+    <div class="meta"><span>Stage Renault Group, avril à octobre 2025</span><span>Économétrie de la demande · politiques publiques · R</span></div>
+    <div class="grid">
+      <div><h4>La question</h4><p>Comment les ménages choisissent-ils leur voiture, et comment réagissent-ils au bonus-malus, aux zones à faibles émissions et au prix des carburants ?</p></div>
+      <div><h4>Les données</h4><ul><li>Panel Kantar Parc Auto, 2005 à 2024</li><li>Fiches techniques des véhicules, prix des carburants, ventes ADEME</li></ul></div>
+      <div><h4>La méthode</h4><ul><li>Construction et harmonisation d'un panel unique sur 20 ans</li><li>Segmentation des ménages (analyse factorielle FAMD + classification HCPC)</li><li>Modèles logit et logit emboîté, estimation de type BLP</li><li>Comparaison des volumes Kantar et ADEME</li></ul></div>
+    </div>
+    <p class="role">Ma part : pipeline de 14 scripts R. Données et code confidentiels : démarche présentée sans résultats chiffrés.</p>
+  </article>
+
+  <article class="proj">
+    <h3>Qu'est-ce qui pousse à acheter une voiture électrique ?</h3>
+    <div class="meta"><span>Projet d'économétrie, 2024, avec Alexandre Forget-Remy</span><span>Enquête · logit et probit · R</span></div>
+    <div class="grid">
+      <div><h4>La question</h4><p>Quels facteurs financiers, techniques et écologiques expliquent l'intention d'acheter un véhicule électrique dans les cinq ans ?</p></div>
+      <div><h4>Les données</h4><ul><li>Questionnaire de 30 questions, 49 réponses exploitables</li><li>16 variables explicatives testées</li></ul></div>
+      <div><h4>Le résultat</h4><p>Deux facteurs ressortent : percevoir l'usage d'un véhicule électrique comme écologique, et l'influence des aides à l'achat. Limite : échantillon petit, avec beaucoup d'étudiants et de cadres.</p></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><strong>0,249</strong><span>R² de McFadden du modèle final (probit, erreurs robustes)</span></div>
+      <div class="kpi"><strong>0,788</strong><span>aire sous la courbe ROC</span></div>
+      <div class="kpi"><strong>72,9 %</strong><span>de prédictions correctes</span></div>
+    </div>
+    <p class="role">Ma part : enquête, modélisation et code R, à deux.</p>
+  </article>
+</div></section>
+
+<style>
+#parcours{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
+.steps{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.steps b{font-family:"Red Hat Display"}
+.steps span{color:var(--mute);font-size:15px}
+</style>
+<section id="parcours" class="sec"><div class="wrap">
+  <h2>Parcours</h2>
+  <p class="lede">Et ce que je fais en parallèle.</p>
+  <ol class="steps">
+    <li><b>2026</b><div>Appui à une jeune entreprise de lunetterie artisanale<br><span>Site web et catalogue, démarches réglementaires (codes de remboursement, déclaration ANSM), configurateur 3D</span></div></li>
+    <li><b>Depuis 2025</b><div>Syndic bénévole de ma copropriété<br><span>Assemblées générales, gestion courante, projet de recharge pour véhicule électrique</span></div></li>
+    <li><b>2025</b><div>Stage de fin d'études, Renault Group<br><span>Demande automobile et effet des politiques publiques</span></div></li>
+    <li><b>2024–2025</b><div>M2 Économie de l'environnement, de l'énergie et des transports<br><span>CentraleSupélec, École des Ponts ParisTech, AgroParisTech</span></div></li>
+  </ol>
+</div></section>
+
+<style>
+#contact{padding:56px 0 72px}
+#contact p{margin:6px 0}
+</style>
+<section id="contact" class="sec"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="lede">Je cherche un CDI en Île-de-France, en économie de l'énergie, des transports ou de la mobilité.</p>
+  <p>E-mail : <a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></p>
+  <p>LinkedIn : <span class="todo">à compléter</span></p>
+  <p>CV en PDF : <span class="todo">à compléter</span></p>
+  <p>Code : disponible sur demande.</p>
+</div></section>
+
+</body>
+</html>
