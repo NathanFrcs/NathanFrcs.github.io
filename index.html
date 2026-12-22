@@ -3,29 +3,261 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nathan François — bientôt en ligne</title>
-<meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1f4b;color:#fff;font:17px/1.6 "Red Hat Text",system-ui,sans-serif;padding:24px}
-main{max-width:640px}
-p.tag{color:#ff7fb0;font-weight:500;margin:0 0 12px}
-h1{font:700 clamp(34px,6vw,52px)/1.08 "Red Hat Display",system-ui,sans-serif;margin:0 0 16px}
-p{color:#d5dcf0;margin:0 0 12px}
-a{color:#fff;font-weight:500}
-.bar{display:flex;gap:6px;margin-top:32px}
-.bar i{height:8px;flex:1;border-radius:4px;background:#2f6fd6}
-.bar i:nth-child(3){background:#fff}.bar i:nth-child(5){background:#e4002b}
-</style>
+<title>Nathan François</title>
+<meta name="description" content="Nathan François, économiste quantitatif en énergie, transports et environnement. Diplômé du M2 Économie de l'environnement, de l'énergie et des transports (CentraleSupélec, École des Ponts, AgroParisTech).">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://nathanfrancois.com/">
+<meta property="og:title" content="Nathan François · Économiste quantitatif">
+<meta property="og:description" content="Nathan François, économiste quantitatif en énergie, transports et environnement. Diplômé du M2 Économie de l'environnement, de l'énergie et des transports (CentraleSupélec, École des Ponts, AgroParisTech).">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, économiste quantitatif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=v2t">
 </head>
 <body>
-<main>
-  <p class="tag">Économiste quantitatif · énergie, transport, mobilité</p>
-  <h1>Nathan François</h1>
-  <p>Mon site est en cours de finalisation et sera en ligne très bientôt.</p>
-  <p>En attendant, vous pouvez me joindre à <a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a>.</p>
-  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</main>
+<div class="wrap">
+
+<header class="top home"><b>Nathan François</b><nav><a href="#travaux">Travaux</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><a class="lang" href="en/index.html" hreflang="en" lang="en" title="English version">EN</a></nav></header>
+
+<section class="intro">
+  <img src="img/nathan-francois.jpg" width="132" height="132" alt="Portrait de Nathan François">
+  <div>
+    <h1>Nathan François</h1>
+    <p class="role">Économiste quantitatif en énergie, transports et environnement</p>
+    <p>J'analyse la demande d'énergie et de transport des ménages, et je mesure l'effet des prix et des politiques publiques sur leurs choix.</p>
+    <p>Diplômé du Master 2 Économie de l'environnement, de l'énergie et des transports (CentraleSupélec, École des Ponts, AgroParisTech).</p>
+    <p>Je recherche un CDI en Île-de-France.</p>
+    <p class="links"><a href="cv/nathan-francois-cv.pdf">CV (PDF)</a><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></p>
+  </div>
+</section>
+
+<section class="block" id="travaux">
+  <p class="kicker">Travaux</p>
+  <article class="feature card">
+    <h3><a href="projets/renault.html">Demande automobile des ménages après le Dieselgate</a></h3>
+    <p class="meta">Renault Group · stage de fin d'études et mémoire de Master 2 · avril à novembre 2025</p>
+    <div class="txt">
+      <p>Après le scandale du diesel de 2015, comment distinguer deux raisons de changer d'achat : un diesel devenu plus cher à l'usage, ou un diesel qui ne correspond plus à ce que les ménages recherchent ? J'ai d'abord réuni vingt ans d'enquêtes annuelles auprès des ménages (panel Kantar Parc Auto) en une seule base, puis classé les ménages en trois profils stables dans le temps.</p>
+      <div><p>Un modèle de demande (logit de Berry, 1994) sépare ensuite l'effet du prix de celui des préférences, profil par profil. Pour isoler l'effet propre du prix, celui-ci est instrumenté par les caractéristiques des modèles concurrents.</p>
+      <a class="more" href="projets/renault.html">Lire la note →</a></div>
+    </div>
+    <figure>
+      <svg class="frise-mobile" viewBox="0 0 340 150" role="img" aria-label="Frise 2005-2024 : modèle estimé sur 2014-2019, Dieselgate en 2015">
+        <text x="10" y="16" font-size="13" fill="#5f5f5f">panel Kantar Parc Auto, 2005-2024</text>
+        <rect x="10" y="72" width="320" height="14" fill="#c3cad3" opacity=".45"/>
+        <line x1="10" y1="79" x2="330" y2="79" stroke="#151515"/>
+        <rect x="162" y="66" width="84" height="26" fill="#34495e"/>
+        <line x1="178" y1="40" x2="178" y2="100" stroke="#151515" stroke-dasharray="4 4"/>
+        <text x="178" y="34" font-size="13" text-anchor="middle" fill="#151515">Dieselgate, 2015</text>
+        <g font-size="13" fill="#5f5f5f" text-anchor="middle">
+          <text x="10" y="116" text-anchor="start">2005</text><text x="94" y="116">2010</text><text x="263" y="116">2020</text><text x="330" y="116" text-anchor="end">2024</text>
+        </g>
+        <text x="204" y="140" font-size="13" text-anchor="middle" fill="#34495e" font-weight="600">modèle estimé sur 2014-2019</text>
+      </svg>
+      <svg class="frise-large" viewBox="0 0 920 120" role="img" aria-label="Frise 2005-2024 : modèle estimé sur 2014-2019, Dieselgate en 2015">
+        <line x1="10" y1="64" x2="910" y2="64" stroke="#151515"/>
+        <g font-size="13" fill="#5f5f5f" text-anchor="middle">
+          <line x1="10" y1="58" x2="10" y2="70" stroke="#151515"/><text x="10" y="94" text-anchor="start">2005</text>
+          <line x1="247" y1="58" x2="247" y2="70" stroke="#151515"/><text x="247" y="94">2010</text>
+          <line x1="484" y1="58" x2="484" y2="70" stroke="#151515"/><text x="484" y="94">2015</text>
+          <line x1="721" y1="58" x2="721" y2="70" stroke="#151515"/><text x="721" y="94">2020</text>
+          <line x1="910" y1="58" x2="910" y2="70" stroke="#151515"/><text x="910" y="94" text-anchor="end">2024</text>
+        </g>
+        <rect x="10" y="56" width="900" height="16" fill="#c3cad3" opacity=".45"/>
+        <rect x="437" y="50" width="284" height="28" fill="#34495e"/>
+        <text x="579" y="114" font-size="13" text-anchor="middle" fill="#34495e" font-weight="600">modèle estimé sur 2014-2019</text>
+        <line x1="484" y1="20" x2="484" y2="84" stroke="#151515" stroke-dasharray="4 4"/>
+        <text x="484" y="14" font-size="13" text-anchor="middle" fill="#151515">Dieselgate, septembre 2015</text>
+        <text x="200" y="40" font-size="13" text-anchor="middle" fill="#5f5f5f">panel Kantar Parc Auto, 2005-2024</text>
+      </svg>
+      <figcaption>Période couverte par le panel et fenêtre d'estimation du modèle. Les résultats chiffrés de l'étude ne sont pas diffusés.</figcaption>
+    </figure>
+  </article>
+  <ol class="toc">
+
+    <li class="card tint">
+      <div>
+        <h3><a href="projets/tempo.html">Pilotage du chauffage sous tarification dynamique</a></h3>
+        <p class="meta">Projet personnel · depuis janvier 2026</p>
+        <p>Avec l'option Tempo d'EDF, l'heure pleine d'un « jour rouge » (22 jours par hiver) coûte plus de quatre fois l'heure creuse. Le projet automatise le chauffage du logement, une pompe à chaleur air-air à trois unités intérieures jusque-là réglée à la main : des capteurs de température et un modèle de calcul décident quand chauffer, surtout la nuit, aux heures creuses.</p>
+        <p>Résultat cet hiver : la part de la chauffe placée en heures creuses passe de 68 % à 86 %. Reste à vérifier au compteur que l'énergie dépensée en plus pour préchauffer ne mange pas l'économie. L'hiver précédent, piloté à la main, Tempo avait déjà coûté 40 à 48 € de moins que l'option heures pleines / heures creuses.</p>
+        <a class="more" href="projets/tempo.html">Lire la note →</a>
+      </div>
+      <figure>
+        <svg viewBox="0 0 270 116" role="img" aria-label="Coût de l'électricité du logement sur la saison 2025-2026 : Tempo 375 euros payés, heures pleines heures creuses 423 euros, Base 454 euros">
+          <g font-size="12.5" fill="#151515">
+          <text x="0" y="22">Base</text><rect x="92" y="10" width="118" height="16" rx="2" fill="#c3cad3"/><text x="216" y="23">454 €</text>
+          <text x="0" y="50">Heures pleines</text><text x="0" y="63">et creuses</text><rect x="92" y="44" width="110" height="16" rx="2" fill="#c3cad3"/><text x="208" y="57">423 €</text>
+          <text x="0" y="90" font-weight="600">Tempo</text><rect x="92" y="78" width="98" height="16" rx="2" fill="#34495e"/><text x="196" y="91" font-weight="600">375 €</text>
+          </g>
+        </svg>
+        <figcaption>Électricité du logement, hiver <span class="nw">2025-2026</span> : montant payé avec Tempo, et ce qu'aurait coûté la même consommation avec les deux autres options d'EDF (tarifs d'août 2025, hors abonnement).</figcaption>
+      </figure>
+    </li>
+
+    <li class="card">
+      <div>
+        <h3><a href="projets/le-plein.html">Le Plein : suivi du coût d'usage d'un véhicule</a></h3>
+        <p class="meta">Application web installable sur téléphone, utilisable hors ligne · conçue et utilisée depuis octobre 2026</p>
+        <p>Le Plein mesure ce que coûte réellement un véhicule au kilomètre, au-delà du seul carburant : énergie, entretien, assurance et perte de valeur. L'application suit pleins et recharges et calcule la consommation entre deux pleins complets.</p>
+        <p>Les grosses dépenses sont réparties sur leur durée de vie, la décote est estimée selon l'âge et le kilométrage, et le carburant des kilomètres sans plein noté est estimé à partir des prix trimestriels de l'Insee.</p>
+        <a class="more" href="projets/le-plein.html">Lire la note →</a>
+      </div>
+      <figure><img class="shot" src="img/le-plein/cout-possession-app.png?v=2" width="450" height="850" alt="Écran de Le Plein : coût de possession d'un véhicule au kilomètre et répartition par poste (données de démonstration)"><figcaption>Coût de possession d'un véhicule, données de démonstration.</figcaption></figure>
+    </li>
+
+    <li class="card tint">
+      <div>
+        <h3><a href="projets/logicout.html">Coûts et émissions de la logistique en circuit court</a></h3>
+        <p class="meta">Mémoire de Master 1</p>
+        <p>Le mémoire identifie ce qui fait varier le coût et les émissions des tournées de livraison des producteurs en circuit court, à partir de 19 000 simulations de l'outil Logicout du Cerema (organisme public d'expertise en transports et aménagement), dont 887 retenues après nettoyage.</p>
+        <p>À distance égale, le transport frigorifique et le nombre de points de livraison pèsent le plus sur le coût : environ 18 % de plus pour le froid et 11 % par point de livraison supplémentaire.</p>
+        <a class="more" href="projets/logicout.html">Lire la note →</a>
+      </div>
+      <figure>
+        <svg viewBox="0 0 270 110" role="img" aria-label="Effet sur le coût : véhicule frigorifique +18 %, chaque point de livraison +11 %, fourgonnette −6 %">
+          <line x1="150" y1="8" x2="150" y2="96" stroke="#151515" stroke-width="1"/>
+          <text x="0" y="26" font-size="12.5" fill="#151515">Frigorifique</text><rect x="150" y="15" width="74" height="15" fill="#34495e"/><text x="228" y="27" font-size="12.5" fill="#151515">+18 %</text>
+          <text x="0" y="56" font-size="12.5" fill="#151515">Point de livraison</text><rect x="150" y="45" width="45" height="15" fill="#34495e"/><text x="199" y="57" font-size="12.5" fill="#151515">+11 %</text>
+          <text x="0" y="86" font-size="12.5" fill="#151515">Fourgonnette</text><rect x="120" y="75" width="30" height="15" fill="#c3cad3"/><text x="116" y="87" font-size="12.5" text-anchor="end" fill="#151515">−6 %</text>
+        </svg>
+        <figcaption>Effet estimé sur le coût de la tournée pour le producteur.</figcaption>
+      </figure>
+    </li>
+
+  </ol>
+</section>
+
+<section class="block">
+  <p class="kicker">Travaux de cours</p>
+  <ol class="course card">
+    <li>
+      <div class="when">Master 2</div>
+      <div><h3>Réforme du marché européen de l'électricité</h3><p>Note critique d'un rapport du Conseil d'analyse économique (2023) : contrats de long terme, prix plancher du carbone, avenir de l'Arenh (électricité nucléaire d'EDF vendue à prix régulé aux autres fournisseurs).</p></div>
+    </li>
+    <li>
+      <div class="when">Master 2</div>
+      <div><h3>Marché et régulation de la production électrique aux États-Unis</h3><p>Présentation de l'article de Cicala (American Economic Review, 2022) sur la production d'électricité aux États-Unis.</p></div>
+    </li>
+    <li>
+      <div class="when">Master 2</div>
+      <div><h3>Politiques publiques en faveur du véhicule électrique</h3><p>Revue des politiques en Europe, en France, en Norvège, aux États-Unis et en Chine : aides à l'achat, bornes de recharge, fin du thermique.</p></div>
+    </li>
+    <li>
+      <div class="when">Master 1</div>
+      <div class="feat">
+        <div>
+        <h3><a href="projets/vehicule-electrique.html">Déterminants de l'achat d'un véhicule électrique</a></h3>
+        <p>L'étude cherche les facteurs qui distinguent les personnes prêtes à acheter un véhicule électrique dans les cinq ans. Une enquête de 30 questions a été conçue, puis 48 réponses exploitables ont été analysées par une régression logistique.</p>
+        <p>Deux facteurs ressortent : juger l'usage d'un véhicule électrique écologique et reconnaître l'influence des aides à l'achat. L'échantillon, petit et surtout composé d'étudiants et de cadres, invite à la prudence.</p>
+        <a class="more" href="projets/vehicule-electrique.html">Lire la note →</a>
+        </div>
+        <figure>
+        <svg viewBox="0 0 285 150" role="img" aria-label="Propension à envisager l'achat : 3,3 fois plus élevée chez ceux qui jugent l'usage écologique, 3,8 fois chez ceux qui reconnaissent l'influence des aides">
+          <text x="0" y="14" font-size="12.5" font-weight="600" fill="#151515">Propension à envisager l'achat dans les cinq ans</text>
+          <text x="0" y="40" font-size="12.5" fill="#151515">Jugent l'usage écologique</text>
+          <rect x="0" y="47" width="54" height="16" fill="#c3cad3"/><rect x="54" y="47" width="120" height="16" fill="#34495e"/><text x="180" y="60" font-size="12.5" font-weight="600" fill="#151515">× 3,3</text>
+          <text x="0" y="86" font-size="12.5" fill="#151515">Reconnaissent l'influence des aides</text>
+          <rect x="0" y="93" width="54" height="16" fill="#c3cad3"/><rect x="54" y="93" width="152" height="16" fill="#34495e"/><text x="212" y="106" font-size="12.5" font-weight="600" fill="#151515">× 3,8</text>
+          <line x1="54" y1="45" x2="54" y2="65" stroke="#8a2c3b" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="54" y1="91" x2="54" y2="116" stroke="#8a2c3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="50" y="132" font-size="11.0" fill="#8a2c3b">×1 : répondants sans cette opinion</text>
+        </svg>
+        <figcaption>Lecture : chez les répondants qui jugent l'usage écologique, la propension à envisager l'achat est 3,3 fois plus élevée que chez les autres. Rapports de cotes du modèle final : 3,25 et 3,84.</figcaption>
+      </figure>
+      </div>
+    </li>
+    <li>
+      <div class="when">Master 1</div>
+      <div class="feat">
+        <div>
+          <h3>Découplage entre croissance et émissions de CO₂ en France, <span class="nw">2000-2016</span></h3>
+          <p>Entre 2000 et 2016, la valeur ajoutée progresse de 53 % pendant que les émissions de CO₂ reculent de 29 %. Une décomposition secteur par secteur (méthode LMDI, données Eurostat et WIOD) montre que la baisse des émissions par euro produit l'emporte largement sur la hausse de l'activité.</p>
+        </div>
+        <figure>
+          <svg viewBox="0 0 260 164" role="img" aria-label="Décomposition LMDI 2000-2016 : activité +115, structure −42, intensité −167 millions de tonnes de CO₂">
+            <text x="45" y="14" font-size="12.5" text-anchor="middle" fill="#151515">+115</text>
+            <rect x="15" y="20" width="60" height="38" fill="#c3cad3"/>
+            <line x1="0" y1="58" x2="260" y2="58" stroke="#151515"/>
+            <rect x="100" y="58" width="60" height="14" fill="#34495e"/>
+            <text x="130" y="86" font-size="12.5" text-anchor="middle" fill="#151515">−42</text>
+            <rect x="185" y="58" width="60" height="56" fill="#34495e"/>
+            <text x="215" y="128" font-size="12.5" text-anchor="middle" fill="#151515">−167</text>
+            <text x="45" y="144" font-size="11.5" text-anchor="middle" fill="#5f5f5f">croissance</text><text x="45" y="158" font-size="11.5" text-anchor="middle" fill="#5f5f5f">de l'activité</text>
+            <text x="130" y="144" font-size="11.5" text-anchor="middle" fill="#5f5f5f">secteurs moins</text><text x="130" y="158" font-size="11.5" text-anchor="middle" fill="#5f5f5f">émetteurs</text>
+            <text x="215" y="144" font-size="11.5" text-anchor="middle" fill="#5f5f5f">émissions par</text><text x="215" y="158" font-size="11.5" text-anchor="middle" fill="#5f5f5f">euro produit</text>
+          </svg>
+          <figcaption>Lecture : de 2000 à 2016, la croissance de l'activité aurait ajouté 115 millions de tonnes de CO₂ ; la baisse des émissions par euro produit en a retiré 167, et le poids croissant des secteurs moins émetteurs, 42.</figcaption>
+        </figure>
+      </div>
+    </li>
+    <li>
+      <div class="when">Master 1</div>
+      <div><h3>Autres travaux</h3><ul class="plain"><li>Expérience de choix mesurant le consentement à payer pour un projet environnemental.</li><li>Étude des zones à faibles émissions.</li></ul></div>
+    </li>
+  </ol>
+</section>
+
+<section class="block" id="parcours">
+  <p class="kicker">Parcours</p>
+
+  <p class="subhead">Expérience</p>
+  <ol class="tl">
+    <li>
+      <div class="when">avr. – nov. 2025<div class="logos"><img src="img/logos/renault.png" alt="Renault Group" height="40"></div></div>
+      <div><div class="org">Renault Group</div><p class="what">Stage de fin d'études : analyse de la demande automobile des ménages</p><p class="det">Harmonisation de vingt ans du panel Kantar Parc Auto en une base unique.</p><p class="det">Typologie des ménages par analyse factorielle et classification hiérarchique.</p><p class="det">Modèle de demande automobile, avec correction de l'endogénéité du prix par variables instrumentales.</p><p class="det">Tableaux de bord Power BI et présentation des résultats aux directions stratégiques.</p><p class="det">Mémoire de Master 2 tiré de ces travaux.</p></div>
+    </li>
+    <li>
+      <div class="when">févr. 2023 – avr. 2025<div class="logos"><img src="img/logos/decathlon.png" alt="Decathlon" height="40"></div></div>
+      <div><div class="org">Decathlon</div><p class="what">Technicien atelier cycle</p><p class="det">Pilotage du projet « Réparation Express » : +15 % de chiffre d'affaires du rayon cycle en un an.</p><p class="det">Gestion des opérations de l'atelier : facturation, stocks, stratégie commerciale.</p><p class="det">Conseil aux clients et promotion de la mobilité durable.</p></div>
+    </li>
+  </ol>
+
+  <p class="subhead">Formation</p>
+  <ol class="tl">
+    <li>
+      <div class="when">2024 – 2025<div class="logos"><img src="img/logos/centralesupelec.png" alt="CentraleSupélec" height="40"><img class="ponts" src="img/logos/ponts-ip-paris-horizontal.png" alt="École nationale des ponts et chaussées, Institut polytechnique de Paris" height="40"><img src="img/logos/agroparistech.png" alt="AgroParisTech" height="40"></div></div>
+      <div><div class="org">CentraleSupélec · École des Ponts · AgroParisTech</div><p class="what">Master 2 Économie de l'environnement, de l'énergie et des transports</p><p class="det parcours">Parcours Économie des transports et des mobilités durables.</p><p class="det"><b>Énergie et marchés</b> : conception des marchés (market design) et études de cas appliquées, économie de la transition énergétique, marché des droits à polluer, géopolitique des ressources énergétiques.</p><p class="det"><b>Transports</b> : économie des transports, déploiement des infrastructures, mobilité servicielle, mobilités durables, ville et énergie.</p><p class="det"><b>Méthodes</b> : économétrie, analyse de la demande et de l'efficacité énergétique, comptabilité écologique.</p><p class="det">Mémoire sur la demande automobile après le Dieselgate (stage Renault Group).</p></div>
+    </li>
+    <li>
+      <div class="when">2023 – 2024<div class="logos"><img class="iae" src="img/logos/iae-nantes-universite.png" alt="IAE Nantes, Nantes Université" height="40"></div></div>
+      <div><div class="org">Nantes Université · IAE Nantes</div><p class="what">Master 1 Économie de l'environnement, de l'énergie et des transports</p><p class="det parcours">Parcours Analyse économique de projets environnement, mer, énergie (APEME).</p><p class="det"><b>Énergie et environnement</b> : analyse de la transition énergétique, économie de l'environnement et des ressources naturelles, écologie industrielle et économie circulaire.</p><p class="det"><b>Évaluation</b> : évaluation des politiques publiques, évaluation monétaire de l'environnement, analyse du cycle de vie et bilan carbone.</p><p class="det"><b>Méthodes</b> : économétrie, analyse de données, calcul économique.</p><p class="det">Mémoire sur les coûts de la logistique en circuit court (données Cerema).</p><p class="det">Responsable du déploiement du site web du master.</p></div>
+    </li>
+    <li>
+      <div class="when">2020 – 2023<div class="logos"><img src="img/logos/paris1.png" alt="Université Paris 1 Panthéon-Sorbonne" height="40"></div></div>
+      <div><div class="org">Université Paris 1 Panthéon-Sorbonne</div><p class="what">Licence d'économie, parcours gestion</p><p class="det"><b>Théorie économique</b> : microéconomie (marchés, organisations, incertitude et information), macroéconomie, économie internationale.</p><p class="det"><b>Méthodes</b> : statistique et probabilités, calcul matriciel et optimisation, introduction à l'économétrie.</p><p class="det"><b>Ouverture</b> : économie de l'environnement, développement durable, économie expérimentale.</p><p class="det"><b>Gestion</b> : économie d'entreprise, comptabilité, stratégie d'entreprise.</p></div>
+    </li>
+  </ol>
+
+  <div class="strip">
+    <div><h4>Méthodes</h4><p>Choix discrets, variables instrumentales, données de panel, classification, séries temporelles.</p></div>
+    <div><h4>Outils</h4><p>R, Python, SQL, Power BI, Git, LaTeX.</p></div>
+    <div><h4>Langues</h4><p>Français</p><p>Anglais courant (TOEIC 865)</p></div>
+    <div><h4>En parallèle</h4><p>Stratégie et conformité d'une marque de lunettes artisanales (2026).</p><p>Syndic bénévole de ma copropriété depuis 2025.</p></div>
+  </div>
+</section>
+
+<footer id="contact"><a href="cv/nathan-francois-cv.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a>
+</footer>
+</div>
+<script>
+(function(){var h=document.querySelector('.top.home'),i=document.querySelector('.intro h1');
+if(!h||!i||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){h.classList.toggle('show-name',!e[0].isIntersecting)},{rootMargin:'-70px 0px 0px 0px'}).observe(i);})();
+</script>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="js/count.js"></script>
 </body>
 </html>

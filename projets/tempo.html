@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chauffage et option Tempo</title>
+<meta name="description" content="Projet personnel : valeur économique du pilotage d'une pompe à chaleur air-air sous l'option Tempo d'EDF. Part de la chauffe en heures creuses, jours rouges, coût annuel comparé aux options Base et heures pleines / heures creuses.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/projets/tempo.html">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/projets/tempo.html">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/projects/tempo.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://nathanfrancois.com/projets/tempo.html">
+<meta property="og:title" content="Pilotage du chauffage sous tarification dynamique · Nathan François">
+<meta property="og:description" content="Projet personnel : valeur économique du pilotage d'une pompe à chaleur air-air sous l'option Tempo d'EDF. Part de la chauffe en heures creuses, jours rouges, coût annuel comparé aux options Base et heures pleines / heures creuses.">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, économiste quantitatif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=v2t">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#travaux">Travaux</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a><a class="lang" href="../en/projects/tempo.html" hreflang="en" lang="en" title="English version">EN</a></nav></header>
+
+<article class="article">
+  <a class="back" href="../index.html#travaux">← Tous les travaux</a>
+  <h1>Pilotage du chauffage sous tarification dynamique</h1>
+  <p class="meta">Projet personnel · depuis janvier 2026 · mis à jour en décembre 2026</p>
+
+  <section class="summary card">
+    <h2>Résumé</h2>
+    <ul>
+      <li><b>Ce qui a été fait.</b> Le chauffage du logement, une pompe à chaleur à trois unités intérieures, est piloté automatiquement selon le prix de l'électricité : un modèle prévoit la température de la nuit et décide quand chauffer.</li>
+      <li><b>Résultat mesuré.</b> La part de la chauffe placée en heures creuses passe de 68 % à 86 % ; les jours rouges observés, 94 %. Le modèle de prévision divise par deux l'erreur sur la température du matin (de 0,86 °C à 0,41 °C).</li>
+      <li><b>Ce qui reste à vérifier.</b> Préchauffer la nuit fait tourner le compresseur plus longtemps (+70 %). La mesure au compteur dira si l'économie sur le prix dépasse l'énergie dépensée en plus. Point de comparaison : piloté à la main, l'hiver <span class="nw">2025-2026</span> avait déjà coûté 40 à 48 € de moins avec Tempo qu'avec l'option heures pleines / heures creuses.</li>
+    </ul>
+  </section>
+
+  <div class="doc">
+    <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Données</a></li><li><a href="#s3">3. Méthode</a></li><li><a href="#s4">4. Résultats</a></li><li><a href="#s5">5. Prévision de la température nocturne</a></li><li><a href="#s6">6. Limites</a></li><li><a href="#s7">7. À suivre</a></li></ol></nav>
+    <div class="doc-body">
+  <h2 id="s1">1. Question</h2>
+  <p>L'option Tempo d'EDF fixe le prix du kWh selon la couleur du jour (bleu, blanc ou rouge) et l'heure (heures creuses de 22 h à 6 h, heures pleines de 6 h à 22 h). L'électricité y est bon marché 343 jours par an ; pendant les 22 jours rouges, placés en hiver, l'heure pleine coûte plus de quatre fois l'heure creuse.</p>
+  <p>L'hiver précédent, le chauffage était déjà piloté à la main, à la télécommande, pour éviter les heures pleines des jours rouges. Le projet consiste à automatiser ce pilotage, en reliant des capteurs de température indépendants aux unités intérieures, et à l'optimiser à l'aide d'un modèle de calcul. Trois objectifs :</p>
+  <ul>
+    <li>identifier la durée de chauffe nocturne qui suffit à maintenir la température voulue toute la journée suivante ;</li>
+    <li>lancer cette chauffe au bon moment pour qu'elle reste entièrement en heures creuses et consomme le moins d'énergie possible ;</li>
+    <li>privilégier une montée en température douce plutôt qu'une chauffe à pleine puissance : les pompes à chaleur à vitesse variable ont un meilleur rendement à charge partielle, et les premières mesures vont dans ce sens, sans le démontrer.</li>
+  </ul>
+  <p>Deux questions en découlent. Cette automatisation fait-elle mieux qu'un pilotage manuel déjà attentif, à température extérieure égale et une fois comptée l'énergie éventuellement dépensée pour préchauffer ? Et l'option Tempo reste-t-elle préférable aux options Base et heures pleines / heures creuses ?</p>
+  <figure>
+    <svg viewBox="0 0 640 228" role="img" aria-label="Prix du kWh Tempo : bleu 13,56 et 16,54 ; blanc 15,36 et 19,21 ; rouge 16,15 et 72,95 centimes">
+      <g font-size="14" fill="#151515">
+        <text x="0" y="24">Bleu, heures creuses</text><rect x="190" y="11" width="78" height="18" fill="#c3cad3"/><text x="276" y="25">13,56</text>
+        <text x="0" y="58">Bleu, heures pleines</text><rect x="190" y="45" width="95" height="18" fill="#c3cad3"/><text x="293" y="59">16,54</text>
+        <text x="0" y="96">Blanc, heures creuses</text><rect x="190" y="83" width="88" height="18" fill="#c3cad3"/><text x="286" y="97">15,36</text>
+        <text x="0" y="130">Blanc, heures pleines</text><rect x="190" y="117" width="110" height="18" fill="#c3cad3"/><text x="308" y="131">19,21</text>
+        <text x="0" y="168">Rouge, heures creuses</text><rect x="190" y="155" width="93" height="18" fill="#c3cad3"/><text x="291" y="169">16,15</text>
+        <text x="0" y="202">Rouge, heures pleines</text><rect x="190" y="189" width="420" height="18" fill="#34495e"/><text x="602" y="203" text-anchor="end" fill="#fff">72,95</text>
+      </g>
+    </svg>
+    <figcaption>Prix du kWh de l'option Tempo utilisés dans l'étude, en centimes d'euro.</figcaption>
+  </figure>
+
+  <h2 id="s2">2. Données</h2>
+  <p>Le logement est une maison de construction légère, chauffée par trois unités intérieures reliées à un seul groupe extérieur. Un capteur indépendant mesure la température de chaque pièce.</p>
+  <p>L'étude a commencé par la mise en place de la chaîne de mesure et de commande. Chaque unité intérieure Hitachi a été équipée d'un module électronique monté sur mesure : un microcontrôleur soudé et raccordé au port de communication de l'unité (protocole H-Link), programmé avec ESPHome et le composant libre <a href="https://github.com/lumixen/esphome-hlink-ac">esphome-hlink-ac</a>. Il transmet l'état de l'unité et reçoit des consignes. Après une première tentative bloquée sur l'identification des broches de ce port, les trois unités ont été configurées ensemble le 13 juin 2026.</p>
+  <p>La stratégie s'est ensuite construite par étapes.</p>
+  <ol class="timeline">
+    <li><span class="d">Hiver <span class="nw">2025-2026</span></span><span class="t">Pilotage manuel à la télécommande, déjà en option Tempo.</span></li>
+    <li><span class="d">13 juin 2026</span><span class="t">Les trois unités configurées et pilotées ensemble par la domotique.</span></li>
+    <li><span class="d">24 octobre 2026</span><span class="t">Régulation automatique du chauffage selon la couleur Tempo.</span></li>
+    <li><span class="d">5 novembre 2026</span><span class="t">Début des relevés horaires du temps de compresseur.</span></li>
+    <li><span class="d">26 novembre 2026</span><span class="t">Plan de nuit avec prévision de la température.</span></li>
+    <li><span class="d">6 décembre 2026</span><span class="t">Montée en température douce.</span></li>
+    <li><span class="d">10 décembre 2026</span><span class="t">Stratégie actuelle, sans maintien en température pendant la journée.</span></li>
+    <li><span class="d">21 décembre 2026</span><span class="t">Modèle de prévision tenant compte de la chaleur stockée dans les murs.</span></li>
+    <li class="next-step"><span class="d">Hiver <span class="nw">2026-2027</span></span><span class="t">Mesure au compteur, puis optimisation sous contrainte du plan de nuit.</span></li>
+  </ol>
+  <ul class="facts">
+    <li><b>Domotique du logement</b>Températures intérieures et extérieure heure par heure ; temps de marche du compresseur de chaque unité depuis le 5 novembre 2026.</li>
+    <li><b>Relevés du fournisseur</b>Consommation journalière par période tarifaire, sur 11 jours (29 novembre – 9 décembre 2026) ; récapitulatif de la saison <span class="nw">2025-2026</span> par couleur et par période.</li>
+    <li><b>Données publiques</b>Couleur Tempo de chaque jour (RTE), saisons <span class="nw">2025-2026</span> et <span class="nw">2026-2027</span> ; grille tarifaire au 1<sup>er</sup> août 2026.</li>
+  </ul>
+  <p>Le logement n'a pas de compteur dédié au chauffage. L'électricité de chauffage est donc estimée : temps de compresseur multiplié par la consommation moyenne d'une heure de compresseur, calée sur les relevés du fournisseur.</p>
+
+  <h2 id="s3">3. Méthode</h2>
+      <p>En résumé : mesurer combien d'électricité consomme le chauffage, comment elle varie avec le froid et quelle part tombe en heures creuses, puis calculer ce que cela coûte selon l'option tarifaire.</p>
+  <ul>
+    <li><b>Calibration.</b> Régression de la consommation journalière du logement sur le temps de compresseur. La pente donne les kWh par heure de compresseur.</li>
+    <li><b>Signature énergétique.</b> Régression de l'électricité de chauffage du jour sur les degrés-jours, par journée Tempo (6 h-6 h), jours d'absence exclus. L'incertitude est estimée par bootstrap (4 000 tirages), en combinant la variabilité des jours et celle de la calibration.</li>
+    <li><b>Part en heures creuses.</b> Mesurée heure par heure sur le temps de compresseur, pour chaque phase de la stratégie.</li>
+    <li><b>Valeur économique.</b> La signature est appliquée à la météo horaire et aux couleurs Tempo de l'hiver <span class="nw">2025-2026</span> (22 jours rouges), pour trois stratégies et trois options tarifaires, à énergie totale égale.</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 640 300" role="img" aria-label="Consommation journalière du logement selon le temps de compresseur, 11 jours : environ 1,5 kWh par heure de compresseur">
+      <g font-size="13" fill="#5f5f5f"><line x1="70" y1="250" x2="600" y2="250" stroke="#e3e3e3"/><text x="62" y="254" text-anchor="end">0</text><line x1="70" y1="162" x2="600" y2="162" stroke="#e3e3e3"/><text x="62" y="166" text-anchor="end">10</text><line x1="70" y1="74" x2="600" y2="74" stroke="#e3e3e3"/><text x="62" y="78" text-anchor="end">20</text><text x="70" y="270" text-anchor="middle">0 h</text><text x="230" y="270" text-anchor="middle">4 h</text><text x="390" y="270" text-anchor="middle">8 h</text><text x="550" y="270" text-anchor="middle">12 h</text><line x1="70" y1="250" x2="600" y2="250" stroke="#151515"/><text x="70" y="18">kWh par jour</text><text x="335" y="292" text-anchor="middle">heures de compresseur dans la journée (3 unités cumulées)</text></g>
+      <line x1="70" y1="216.7" x2="590" y2="46.3" stroke="#151515" stroke-width="2.5"/><circle cx="106.8" cy="207.5" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="284.8" cy="181.8" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="461.6" cy="82.1" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="370.8" cy="122.0" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="237.2" cy="130.1" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="373.6" cy="103.0" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="415.2" cy="123.6" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="488.0" cy="103.9" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="566.4" cy="57.3" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="534.0" cy="53.1" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="461.6" cy="64.8" r="5" fill="#34495e" fill-opacity=".85"/>
+      <text x="586" y="36" text-anchor="end" font-size="13" fill="#151515" font-weight="600">≈ 1,5 kWh par heure</text>
+    </svg>
+    <figcaption>Consommation journalière du logement (points, relevés du fournisseur) et droite ajustée, 11 jours. La pente donne l'électricité consommée par heure de compresseur ; l'ordonnée à l'origine, la consommation hors chauffage.</figcaption>
+  </figure>
+  <p>Une heure de compresseur consomme en moyenne environ 1,5 kWh (intervalle de confiance à 95 % : 1,0 à 2,0).</p>
+  <figure>
+    <svg viewBox="0 0 640 300" role="img" aria-label="Électricité de chauffage par jour selon la température extérieure : environ 0,9 kWh par degré sous 15 °C, 39 jours">
+      <g font-size="13" fill="#5f5f5f"><line x1="70" y1="250" x2="600" y2="250" stroke="#e3e3e3"/><text x="62" y="254" text-anchor="end">0</text><line x1="70" y1="145" x2="600" y2="145" stroke="#e3e3e3"/><text x="62" y="149" text-anchor="end">10</text><line x1="70" y1="40" x2="600" y2="40" stroke="#e3e3e3"/><text x="62" y="44" text-anchor="end">20</text><text x="70" y="270" text-anchor="middle">0 °C</text><text x="202" y="270" text-anchor="middle">4 °C</text><text x="334" y="270" text-anchor="middle">8 °C</text><text x="466" y="270" text-anchor="middle">12 °C</text><text x="598" y="270" text-anchor="middle">16 °C</text><line x1="70" y1="250" x2="600" y2="250" stroke="#151515"/><text x="70" y="18">kWh de chauffage par jour</text><text x="335" y="292" text-anchor="middle">température extérieure moyenne du jour</text></g>
+      <polyline points="70,110.1 558.4,250 598,250" fill="none" stroke="#151515" stroke-width="2.5"/>
+      <line x1="95.1" y1="163.2" x2="95.1" y2="60.5" stroke="#c3cad3" stroke-width="2"/><circle cx="95.1" cy="102.5" r="5.5" fill="#34495e"/><line x1="161.1" y1="131.6" x2="161.1" y2="41.1" stroke="#c3cad3" stroke-width="2"/><circle cx="161.1" cy="86.3" r="5.5" fill="#34495e"/><line x1="234.7" y1="217.7" x2="234.7" y2="83.0" stroke="#c3cad3" stroke-width="2"/><circle cx="234.7" cy="172.5" r="5.5" fill="#34495e"/><line x1="310.9" y1="220.6" x2="310.9" y2="170.4" stroke="#c3cad3" stroke-width="2"/><circle cx="310.9" cy="190.4" r="5.5" fill="#34495e"/><line x1="366.7" y1="236.9" x2="366.7" y2="118.6" stroke="#c3cad3" stroke-width="2"/><circle cx="366.7" cy="187.4" r="5.5" fill="#34495e"/><line x1="420.8" y1="250.0" x2="420.8" y2="156.8" stroke="#c3cad3" stroke-width="2"/><circle cx="420.8" cy="199.2" r="5.5" fill="#34495e"/><line x1="503.0" y1="250.0" x2="503.0" y2="235.5" stroke="#c3cad3" stroke-width="2"/><circle cx="503.0" cy="242.8" r="5.5" fill="#34495e"/>
+      <text x="252" y="108" font-size="13" fill="#151515" font-weight="600">≈ 0,9 kWh par degré sous 15 °C</text>
+    </svg>
+    <figcaption>Moyenne (point) et étendue (trait) de l'électricité de chauffage estimée, par tranche de 2 °C de température extérieure, et droite ajustée. 39 jours, du 5 novembre au 16 décembre 2026, jours d'absence exclus.</figcaption>
+  </figure>
+  <p>Le chauffage démarre lorsque la température extérieure descend sous 15 °C environ, puis consomme environ 0,9 kWh de plus par degré (intervalle à 95 % : 0,5 à 1,3 ; R² de 0,39). Sur un hiver type, l'électricité de chauffage est estimée à environ 1 200 kWh. Les factures de l'hiver <span class="nw">2025-2026</span> indiquent plutôt 450 à 1 050 kWh : cette estimation est probablement trop haute.</p>
+
+  <h2 id="s4">4. Résultats</h2>
+  <p><b>Point de départ : l'hiver <span class="nw">2025-2026</span>.</b> Le chauffage était alors piloté à la main, à la télécommande. Les factures du fournisseur donnent la consommation de tout le logement sur la saison, par couleur et par période. Le chauffage n'y est pas séparé du reste.</p>
+  <table class="data">
+    <thead><tr><th>Couleur du jour</th><th>Heures creuses</th><th>Heures pleines</th></tr></thead>
+    <tbody>
+      <tr><td>Bleu</td><td>962 kWh</td><td>778 kWh</td></tr>
+      <tr><td>Blanc</td><td>246 kWh</td><td>125 kWh</td></tr>
+      <tr><td>Rouge</td><td>160 kWh</td><td>57 kWh</td></tr>
+      <tr><td><b>Total</b></td><td><b>1 368 kWh (59 %)</b></td><td><b>960 kWh (41 %)</b></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Saison <span class="nw">2025-2026</span>, 2 328 kWh au total, 375 € payés (énergie seule, abonnement exclu).</p>
+  <p>Deux constats. D'abord, l'option Tempo était déjà avantageuse : la même consommation aurait coûté environ 414 à 423 € en heures pleines / heures creuses et 452 à 454 € en option Base, selon la grille réglementée appliquée (août 2025 ou février 2026). Le gain de Tempo atteint ainsi environ 40 à 48 € par an face à la première, 77 à 79 € face à la seconde.</p>
+  <p>Ensuite, les jours rouges étaient déjà maîtrisés : 57 kWh en heures pleines sur 22 jours, soit 2,6 kWh par jour, à peine la consommation courante du logement hors chauffage. L'enjeu de l'automatisation n'est donc pas de rendre Tempo rentable, mais de faire mieux qu'un pilotage manuel déjà économe, avec moins d'interventions et une chauffe lancée au bon moment.</p>
+  <p><b>Heures creuses, cet hiver.</b> Les heures creuses représentent un tiers des heures. Avec la seule régulation automatique, sans plan de nuit, 68 % de la chauffe y était déjà placée ; avec la stratégie actuelle, 86 %.</p>
+  <figure>
+    <svg viewBox="0 0 640 262" role="img" aria-label="Part du temps de compresseur en heures creuses : 68 % avec la régulation seule, 70 % avec le premier plan de nuit, 78 % avec montée douce et maintien de jour, 86 % avec la stratégie actuelle ; les heures creuses représentent 33 % des heures">
+      <g font-size="13" fill="#5f5f5f"><text x="0" y="32" fill="#151515" font-size="14">Régulation seule</text><text x="0" y="50" font-size="12.5">5 – 25 nov., 21 jours</text><rect x="250" y="20" width="230" height="22" rx="3" fill="#c3cad3"/><text x="488" y="36" fill="#151515" font-size="14" font-weight="600">68 %</text><text x="0" y="88" fill="#151515" font-size="14">Plan de nuit, 1re version</text><text x="0" y="106" font-size="12.5">26 nov. – 5 déc., 7 jours</text><rect x="250" y="76" width="236" height="22" rx="3" fill="#c3cad3"/><text x="494" y="92" fill="#151515" font-size="14" font-weight="600">70 %</text><text x="0" y="144" fill="#151515" font-size="14">Montée douce et maintien de jour</text><text x="0" y="162" font-size="12.5">6 – 9 déc., 4 jours</text><rect x="250" y="132" width="265" height="22" rx="3" fill="#c3cad3"/><text x="523" y="148" fill="#151515" font-size="14" font-weight="600">78 %</text><text x="0" y="200" fill="#151515" font-size="14">Stratégie actuelle</text><text x="0" y="218" font-size="12.5">10 – 16 déc., 7 jours</text><rect x="250" y="188" width="292" height="22" rx="3" fill="#34495e"/><text x="550" y="204" fill="#151515" font-size="14" font-weight="600">86 %</text>
+      <line x1="362" y1="10" x2="362" y2="240" stroke="#151515" stroke-dasharray="4 4" stroke-width="1.5"/><text x="368" y="256" fill="#151515">33 % des heures sont creuses</text></g>
+    </svg>
+    <figcaption>Part du temps de compresseur placée en heures creuses (22 h-6 h), selon la stratégie. 39 jours ; les températures extérieures diffèrent d'une phase à l'autre.</figcaption>
+  </figure>
+  <p>Ce déplacement a un coût en énergie. À température extérieure comparable (8,1 °C et 8,4 °C en moyenne), le compresseur a tourné 2,7 heures par jour avec la régulation seule, contre 4,6 heures avec la stratégie actuelle, soit 70 % de plus. Une heure en montée douce consomme sans doute moins qu'une heure à pleine puissance, mais l'écart en kWh n'est pas encore mesuré.</p>
+  <p><b>Jours rouges.</b> Sur les quatre premiers jours rouges de la saison, par 0 à 3 °C dehors, la chauffe en heures pleines est restée entre 0 et 1,6 heure de compresseur par jour ; 94 % de la chauffe a eu lieu en heures creuses.</p>
+  <table class="data">
+    <thead><tr><th>Jour rouge</th><th>Temp. extérieure</th><th>Compresseur en heures pleines</th><th>Compresseur en heures creuses</th><th>Minimum au rez-de-chaussée</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>2,9 °C</td><td>0,5 h</td><td>7,1 h</td><td>16,3 °C</td></tr>
+      <tr><td>2</td><td>3,1 °C</td><td>0 h</td><td>10,8 h</td><td>12,5 °C*</td></tr>
+      <tr><td>3</td><td>0,1 °C</td><td>1,6 h</td><td>10,5 h</td><td>16,6 °C</td></tr>
+      <tr><td>4</td><td>1,2 °C</td><td>0,6 h</td><td>10,1 h</td><td>15,8 °C</td></tr>
+    </tbody>
+  </table>
+  <p class="note">* Retour d'absence : la maison était froide au départ. Les quatre premiers jours rouges de la saison <span class="nw">2026-2027</span> ; le bilan sera complété jusqu'au 22e.</p>
+  <p><b>Coût annuel.</b> Dans le scénario simulé sans aucun pilotage, Tempo est la plus chère des trois options : les heures pleines des jours rouges (environ 110 kWh) effacent l'avantage des jours bleus. C'est le pilotage qui rend l'option rentable.</p>
+  <figure>
+    <svg viewBox="0 0 640 200" role="img" aria-label="Coût annuel estimé du chauffage : Tempo sans pilotage 255 euros, Base 240, heures pleines heures creuses 230, Tempo avec la stratégie actuelle 185">
+      <text x="0" y="30" font-size="14" fill="#151515">Tempo, sans pilotage</text><rect x="330" y="14" width="230" height="22" rx="3" fill="#c3cad3"/><text x="568" y="30" font-size="14" fill="#151515" font-weight="600">≈ 255 €</text><text x="0" y="76" font-size="14" fill="#151515">Base</text><rect x="330" y="60" width="216" height="22" rx="3" fill="#c3cad3"/><text x="554" y="76" font-size="14" fill="#151515" font-weight="600">≈ 240 €</text><text x="0" y="122" font-size="14" fill="#151515">Heures pleines / heures creuses, sans pilotage</text><rect x="330" y="106" width="207" height="22" rx="3" fill="#c3cad3"/><text x="545" y="122" font-size="14" fill="#151515" font-weight="600">≈ 230 €</text><text x="0" y="168" font-size="14" fill="#151515" font-weight="600">Tempo, stratégie actuelle</text><rect x="330" y="152" width="166" height="22" rx="3" fill="#34495e"/><text x="504" y="168" font-size="14" fill="#151515" font-weight="600">≈ 185 €</text>
+    </svg>
+    <figcaption>Coût annuel estimé de l'électricité de chauffage (énergie seule, abonnement exclu), simulé sur la météo et les couleurs Tempo de l'hiver <span class="nw">2025-2026</span>. Le niveau en euros est incertain ; les écarts relatifs sont plus fiables.</figcaption>
+  </figure>
+  <p>Face à ce scénario théorique, le pilotage actuel ferait gagner environ 70 € par an (−27 %), et environ 45 € (−20 %) face à la meilleure option non pilotée. Ce scénario ne décrit toutefois pas l'hiver <span class="nw">2025-2026</span> réel : piloté à la main, le logement évitait déjà presque toutes les heures pleines des jours rouges (57 kWh sur 22 jours). Le gain de l'automatisation par rapport à cet hiver sera donc bien plus faible, peut-être nul ; la comparaison des deux saisons le dira.</p>
+
+  <h2 id="s5">5. Prévision de la température nocturne</h2>
+  <p>Le plan de nuit, calculé à 22 h, prévoit la température qu'atteindrait la maison à 6 h sans chauffage et programme si nécessaire une montée progressive en heures creuses. La première version supposait une perte de chaleur constante, mesurée en soirée ; elle s'est révélée trop pessimiste : la nuit, la maison se refroidit de moins en moins vite à mesure que les murs restituent la chaleur stockée dans la journée.</p>
+  <p>Trois modèles ont été comparés sur l'historique horaire du 29 octobre au 18 décembre 2026, soit 195 périodes sans chauffage réparties sur 47 nuits. Chaque modèle est estimé sur toutes les nuits sauf une, puis testé sur la nuit écartée (validation croisée). Le modèle retenu fait dépendre la perte de deux écarts : entre l'intérieur et l'extérieur, et entre la température actuelle et la moyenne des 24 heures précédentes, qui représente la chaleur stockée dans les murs.</p>
+  <figure>
+    <svg viewBox="0 0 640 270" role="img" aria-label="Erreur moyenne de prévision selon l'horizon : perte constante 0,31, 0,46 et 0,86 °C ; modèle physique simple 0,30, 0,35 et 0,50 °C ; modèle avec murs 0,29, 0,33 et 0,41 °C, à 2, 4 et 8 heures">
+      <g font-size="13" fill="#5f5f5f">
+        <line x1="60" y1="230" x2="520" y2="230" stroke="#151515"/>
+        <line x1="60" y1="30" x2="60" y2="230" stroke="#d9d5cc"/>
+        <line x1="60" y1="130" x2="520" y2="130" stroke="#d9d5cc"/>
+        <line x1="60" y1="30" x2="520" y2="30" stroke="#d9d5cc"/>
+        <text x="52" y="234" text-anchor="end">0</text>
+        <text x="52" y="134" text-anchor="end">0,5</text>
+        <text x="52" y="34" text-anchor="end">1 °C</text>
+        <text x="80" y="252" text-anchor="middle">2 h</text>
+        <text x="200" y="252" text-anchor="middle">4 h</text>
+        <text x="440" y="252" text-anchor="middle">8 h</text>
+        <text x="290" y="268" text-anchor="middle">horizon de prévision</text>
+      </g>
+      <polyline points="80,168 200,138 440,58" fill="none" stroke="#c3cad3" stroke-width="2.5"/>
+      <polyline points="80,170 200,160 440,130" fill="none" stroke="#5f5f5f" stroke-width="2" stroke-dasharray="5 4"/>
+      <polyline points="80,172 200,164 440,148" fill="none" stroke="#34495e" stroke-width="3"/>
+      <g font-size="13">
+        <circle cx="440" cy="58" r="4" fill="#c3cad3"/><text x="452" y="62" fill="#151515">perte constante · 0,86</text>
+        <circle cx="440" cy="130" r="4" fill="#5f5f5f"/><text x="452" y="126" fill="#151515">physique simple · 0,50</text>
+        <circle cx="440" cy="148" r="4" fill="#34495e"/><text x="452" y="156" fill="#34495e" font-weight="600">avec murs · 0,41</text>
+      </g>
+    </svg>
+    <figcaption>Erreur absolue moyenne de la température prévue, selon l'horizon de prévision (validation croisée sur 47 nuits).</figcaption>
+  </figure>
+  <p>L'erreur à huit heures passe de 0,86 °C à 0,41 °C. Juste après une période de chauffe, situation où la perte constante était la plus fausse, elle passe de 1,22 °C à 0,26 °C. Le modèle est utilisé par le plan de nuit depuis le 21 décembre 2026.</p>
+
+  <h2 id="s6">6. Limites</h2>
+  <ul>
+    <li>L'électricité de chauffage n'est pas mesurée directement : tout passe par le temps de compresseur, alors qu'une heure à pleine puissance consomme nettement plus qu'une heure en montée douce. L'avantage de la montée douce reste à démontrer, car une heure à pleine puissance produit aussi plus de chaleur. Le bon indicateur est l'énergie dépensée pour une même température à 6 h, qui sera mesurée au compteur cet hiver sur plusieurs nuits comparables. L'incertitude est d'environ ±35 % sur les kWh et les euros ; les pourcentages de gain sont plus fiables que les montants.</li>
+    <li>La calibration repose sur 11 jours seulement, et la signature sur un automne doux (aucun jour sous 0 °C de moyenne), pendant lequel la stratégie a changé trois fois. L'extrapolation aux grands froids reste fragile.</li>
+    <li>Les scénarios supposent la même énergie totale quelle que soit la stratégie. Or préchauffer la nuit garde la maison plus chaude, donc augmente les pertes : à température extérieure comparable, le temps de compresseur est passé de 2,7 à 4,6 heures par jour (+70 %, sur 7 jours seulement pour la stratégie actuelle), au-delà du seuil de rentabilité de +38 %. Il n'est donc pas exclu que la stratégie actuelle consomme plus d'énergie qu'elle n'en économise en prix. C'est la principale limite de l'étude à ce stade ; la mesure au compteur et le relevé jour par jour du fournisseur la trancheront.</li>
+    <li>Les abonnements sont exclus des comparaisons, et les prix des options Base et heures pleines / heures creuses restent à confirmer sur la grille officielle.</li>
+  </ul>
+
+  <h2 id="s7">7. À suivre</h2>
+  <ol class="next">
+    <li><b>Mesure au compteur.</b> Un module de lecture du compteur, installé cet hiver, mesurera directement la consommation : énergie réelle par heure de compresseur, et comparaison de la montée douce et de la pleine puissance sur plusieurs nuits comparables.</li>
+    <li><b>Comparaison avec l'hiver <span class="nw">2025-2026</span>.</b> À partir du relevé jour par jour du fournisseur, comparer le pilotage manuel et l'automatisation à température extérieure égale et par couleur de jour.</li>
+    <li><b>Fin de saison.</b> Bilan des 22 jours rouges, mesures par temps froid (sous 0 °C) et évaluation du modèle de prévision en conditions réelles.</li>
+    <li><b>Optimisation sous contrainte du plan de nuit.</b> Aujourd'hui, le plan de nuit combine une prévision et des règles fixes. L'étape suivante consiste à le formuler comme un problème d'optimisation (commande prédictive) : minimiser le coût de l'électricité sur la nuit, sous contraintes de température à 6 h puis de tenue en journée, de chauffe en heures creuses et de puissance maximale des unités, le modèle de température servant d'équation d'évolution. Le multiplicateur de Lagrange associé à la contrainte de confort donnera le coût marginal d'un degré supplémentaire au réveil. À mener une fois les mesures au compteur disponibles.</li>
+  </ol>
+  <p class="note">Outils<br>Mesure et pilotage : Home Assistant, ESPHome.<br>Analyse des données, régressions et simulation : Python (pandas, statsmodels).</p>
+    </div>
+  </div>
+<nav class="pager" aria-label="Autres projets"><a class="prev" href="renault.html"><span>← Projet précédent</span>Demande automobile des ménages après le Dieselgate</a><a class="next" href="le-plein.html"><span>Projet suivant →</span>Le Plein : suivi du coût d'usage d'un véhicule</a></nav>
+</article>
+
+<footer id="contact"><a href="../cv/nathan-francois-cv.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></footer>
+</div>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="../js/count.js"></script>
+</body>
+</html>

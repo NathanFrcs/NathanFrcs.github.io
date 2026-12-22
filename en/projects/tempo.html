@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heating and the Tempo tariff</title>
+<meta name="description" content="Personal project: economic value of controlling an air-to-air heat pump under EDF&#x27;s Tempo tariff. Share of heating in off-peak hours, red days, annual cost compared with the Base and peak/off-peak tariffs.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/en/projects/tempo.html">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/projets/tempo.html">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/projects/tempo.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://nathanfrancois.com/en/projects/tempo.html">
+<meta property="og:title" content="Heating control under dynamic electricity pricing · Nathan François">
+<meta property="og:description" content="Personal project: economic value of controlling an air-to-air heat pump under EDF&#x27;s Tempo tariff. Share of heating in off-peak hours, red days, annual cost compared with the Base and peak/off-peak tariffs.">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, quantitative economist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=1">
+<link rel="stylesheet" href="../../css/site.css?v=v2t">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#work">Work</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a><a class="lang" href="../../projets/tempo.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></header>
+
+<article class="article">
+  <a class="back" href="../index.html#work">← All work</a>
+  <h1>Heating control under dynamic electricity pricing</h1>
+  <p class="meta">Personal project · since January 2026 · updated December 2026</p>
+
+  <section class="summary card">
+    <h2>Summary</h2>
+    <ul>
+      <li><b>What was done.</b> The home's heating, a heat pump with three indoor units, is controlled automatically according to the price of electricity: a model forecasts the overnight temperature and decides when to heat.</li>
+      <li><b>Measured result.</b> The share of heating placed in off-peak hours rises from 68% to 86%; on the red days observed, 94%. The forecasting model halves the error on the morning temperature (from 0.86 °C to 0.41 °C).</li>
+      <li><b>Still to be checked.</b> Preheating at night makes the compressor run longer (+70%). Metering will show whether the saving on price exceeds the extra energy used. For comparison: controlled by hand, the <span class="nw">2025-2026</span> winter had already cost €40 to €48 less under Tempo than under the peak/off-peak tariff.</li>
+    </ul>
+  </section>
+
+  <div class="doc">
+    <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Data</a></li><li><a href="#s3">3. Method</a></li><li><a href="#s4">4. Results</a></li><li><a href="#s5">5. Overnight temperature forecast</a></li><li><a href="#s6">6. Limitations</a></li><li><a href="#s7">7. Next steps</a></li></ol></nav>
+    <div class="doc-body">
+  <h2 id="s1">1. Question</h2>
+  <p>EDF's Tempo tariff sets the price per kWh according to the colour of the day (blue, white or red) and the time (off-peak from 10 pm to 6 am, peak from 6 am to 10 pm). Electricity is cheap 343 days a year; on the 22 red days, which fall in winter, a peak hour costs more than four times an off-peak hour.</p>
+  <p>The previous winter, heating was already controlled by hand, using the remote, to avoid peak hours on red days. The project automates this control, by linking independent temperature sensors to the indoor units, and optimises it with a model. Three goals:</p>
+  <ul>
+    <li>find the overnight heating time that is enough to keep the desired temperature throughout the following day;</li>
+    <li>start this heating at the right time so that it stays entirely within off-peak hours and uses as little energy as possible;</li>
+    <li>favour a gradual warm-up over full-power heating: variable-speed heat pumps are more efficient at partial load, and the first measurements point that way, without proving it.</li>
+  </ul>
+  <p>Two questions follow. Does this automation do better than an already careful manual control, at equal outdoor temperature and once any energy spent on preheating is counted? And is the Tempo tariff still preferable to the Base and peak/off-peak tariffs?</p>
+  <figure>
+    <svg viewBox="0 0 640 228" role="img" aria-label="Tempo price per kWh: blue 13.56 and 16.54; white 15.36 and 19.21; red 16.15 and 72.95 euro cents">
+      <g font-size="14" fill="#151515">
+        <text x="0" y="24">Blue, off-peak</text><rect x="190" y="11" width="78" height="18" fill="#c3cad3"/><text x="276" y="25">13.56</text>
+        <text x="0" y="58">Blue, peak</text><rect x="190" y="45" width="95" height="18" fill="#c3cad3"/><text x="293" y="59">16.54</text>
+        <text x="0" y="96">White, off-peak</text><rect x="190" y="83" width="88" height="18" fill="#c3cad3"/><text x="286" y="97">15.36</text>
+        <text x="0" y="130">White, peak</text><rect x="190" y="117" width="110" height="18" fill="#c3cad3"/><text x="308" y="131">19.21</text>
+        <text x="0" y="168">Red, off-peak</text><rect x="190" y="155" width="93" height="18" fill="#c3cad3"/><text x="291" y="169">16.15</text>
+        <text x="0" y="202">Red, peak</text><rect x="190" y="189" width="420" height="18" fill="#34495e"/><text x="602" y="203" text-anchor="end" fill="#fff">72.95</text>
+      </g>
+    </svg>
+    <figcaption>Tempo prices per kWh used in the study, in euro cents.</figcaption>
+  </figure>
+
+  <h2 id="s2">2. Data</h2>
+  <p>The home is a lightweight-construction house, heated by three indoor units connected to a single outdoor unit. An independent sensor measures the temperature of each room.</p>
+  <p>The study began by setting up the measurement and control chain. Each Hitachi indoor unit was fitted with a custom-built electronic module: a microcontroller soldered and connected to the unit's communication port (H-Link protocol), programmed with ESPHome and the open-source <a href="https://github.com/lumixen/esphome-hlink-ac">esphome-hlink-ac</a> component. It reports the unit's state and receives set points. After a first attempt that stalled on identifying the pins of this port, the three units were configured together on 13 June 2026.</p>
+  <p>The strategy was then built step by step.</p>
+  <ol class="timeline">
+    <li><span class="d">Winter <span class="nw">2025-2026</span></span><span class="t">Manual control with the remote, already on the Tempo tariff.</span></li>
+    <li><span class="d">13 June 2026</span><span class="t">The three units configured and controlled together by the home automation system.</span></li>
+    <li><span class="d">24 October 2026</span><span class="t">Automatic heating regulation based on the Tempo colour.</span></li>
+    <li><span class="d">5 November 2026</span><span class="t">Start of hourly compressor time records.</span></li>
+    <li><span class="d">26 November 2026</span><span class="t">Night plan with a temperature forecast.</span></li>
+    <li><span class="d">6 December 2026</span><span class="t">Gradual warm-up.</span></li>
+    <li><span class="d">10 December 2026</span><span class="t">Current strategy, without keeping the temperature up during the day.</span></li>
+    <li><span class="d">21 December 2026</span><span class="t">Forecasting model accounting for heat stored in the walls.</span></li>
+    <li class="next-step"><span class="d">Winter <span class="nw">2026-2027</span></span><span class="t">Metering, then constrained optimisation of the night plan.</span></li>
+  </ol>
+  <ul class="facts">
+    <li><b>Home automation</b>Indoor and outdoor temperatures hour by hour; compressor run time of each unit since 5 November 2026.</li>
+    <li><b>Supplier readings</b>Daily consumption by tariff period, over 11 days (29 November – 9 December 2026); summary of the <span class="nw">2025-2026</span> season by colour and period.</li>
+    <li><b>Public data</b>Tempo colour of each day (RTE), <span class="nw">2025-2026</span> and <span class="nw">2026-2027</span> seasons; tariff schedule as of 1 August 2026.</li>
+  </ul>
+  <p>The home has no dedicated meter for heating. Heating electricity is therefore estimated: compressor time multiplied by the average consumption of one compressor hour, calibrated on the supplier's readings.</p>
+
+  <h2 id="s3">3. Method</h2>
+      <p>In short: measure how much electricity the heating uses, how it varies with the cold and what share falls in off-peak hours, then calculate the cost under each tariff.</p>
+  <ul>
+    <li><b>Calibration.</b> Regression of the home's daily consumption on compressor time. The slope gives the kWh per compressor hour.</li>
+    <li><b>Energy signature.</b> Regression of the day's heating electricity on degree-days, per Tempo day (6 am to 6 am), days of absence excluded. Uncertainty is estimated by bootstrap (4,000 draws), combining the variability of days and that of the calibration.</li>
+    <li><b>Off-peak share.</b> Measured hour by hour on compressor time, for each phase of the strategy.</li>
+    <li><b>Economic value.</b> The signature is applied to the hourly weather and Tempo colours of the <span class="nw">2025-2026</span> winter (22 red days), for three strategies and three tariffs, at equal total energy.</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 640 300" role="img" aria-label="Daily household consumption against compressor time, 11 days: about 1.5 kWh per compressor hour">
+      <g font-size="13" fill="#5f5f5f"><line x1="70" y1="250" x2="600" y2="250" stroke="#e3e3e3"/><text x="62" y="254" text-anchor="end">0</text><line x1="70" y1="162" x2="600" y2="162" stroke="#e3e3e3"/><text x="62" y="166" text-anchor="end">10</text><line x1="70" y1="74" x2="600" y2="74" stroke="#e3e3e3"/><text x="62" y="78" text-anchor="end">20</text><text x="70" y="270" text-anchor="middle">0 h</text><text x="230" y="270" text-anchor="middle">4 h</text><text x="390" y="270" text-anchor="middle">8 h</text><text x="550" y="270" text-anchor="middle">12 h</text><line x1="70" y1="250" x2="600" y2="250" stroke="#151515"/><text x="70" y="18">kWh per day</text><text x="335" y="292" text-anchor="middle">compressor hours in the day (3 units combined)</text></g>
+      <line x1="70" y1="216.7" x2="590" y2="46.3" stroke="#151515" stroke-width="2.5"/><circle cx="106.8" cy="207.5" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="284.8" cy="181.8" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="461.6" cy="82.1" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="370.8" cy="122.0" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="237.2" cy="130.1" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="373.6" cy="103.0" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="415.2" cy="123.6" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="488.0" cy="103.9" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="566.4" cy="57.3" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="534.0" cy="53.1" r="5" fill="#34495e" fill-opacity=".85"/><circle cx="461.6" cy="64.8" r="5" fill="#34495e" fill-opacity=".85"/>
+      <text x="586" y="36" text-anchor="end" font-size="13" fill="#151515" font-weight="600">≈ 1.5 kWh per hour</text>
+    </svg>
+    <figcaption>Daily household consumption (dots, supplier readings) and fitted line, 11 days. The slope gives the electricity used per compressor hour; the intercept, consumption other than heating.</figcaption>
+  </figure>
+  <p>One compressor hour uses about 1.5 kWh on average (95% confidence interval: 1.0 to 2.0).</p>
+  <figure>
+    <svg viewBox="0 0 640 300" role="img" aria-label="Heating electricity per day against outdoor temperature: about 0.9 kWh per degree below 15 °C, 39 days">
+      <g font-size="13" fill="#5f5f5f"><line x1="70" y1="250" x2="600" y2="250" stroke="#e3e3e3"/><text x="62" y="254" text-anchor="end">0</text><line x1="70" y1="145" x2="600" y2="145" stroke="#e3e3e3"/><text x="62" y="149" text-anchor="end">10</text><line x1="70" y1="40" x2="600" y2="40" stroke="#e3e3e3"/><text x="62" y="44" text-anchor="end">20</text><text x="70" y="270" text-anchor="middle">0 °C</text><text x="202" y="270" text-anchor="middle">4 °C</text><text x="334" y="270" text-anchor="middle">8 °C</text><text x="466" y="270" text-anchor="middle">12 °C</text><text x="598" y="270" text-anchor="middle">16 °C</text><line x1="70" y1="250" x2="600" y2="250" stroke="#151515"/><text x="70" y="18">heating kWh per day</text><text x="335" y="292" text-anchor="middle">average outdoor temperature of the day</text></g>
+      <polyline points="70,110.1 558.4,250 598,250" fill="none" stroke="#151515" stroke-width="2.5"/>
+      <line x1="95.1" y1="163.2" x2="95.1" y2="60.5" stroke="#c3cad3" stroke-width="2"/><circle cx="95.1" cy="102.5" r="5.5" fill="#34495e"/><line x1="161.1" y1="131.6" x2="161.1" y2="41.1" stroke="#c3cad3" stroke-width="2"/><circle cx="161.1" cy="86.3" r="5.5" fill="#34495e"/><line x1="234.7" y1="217.7" x2="234.7" y2="83.0" stroke="#c3cad3" stroke-width="2"/><circle cx="234.7" cy="172.5" r="5.5" fill="#34495e"/><line x1="310.9" y1="220.6" x2="310.9" y2="170.4" stroke="#c3cad3" stroke-width="2"/><circle cx="310.9" cy="190.4" r="5.5" fill="#34495e"/><line x1="366.7" y1="236.9" x2="366.7" y2="118.6" stroke="#c3cad3" stroke-width="2"/><circle cx="366.7" cy="187.4" r="5.5" fill="#34495e"/><line x1="420.8" y1="250.0" x2="420.8" y2="156.8" stroke="#c3cad3" stroke-width="2"/><circle cx="420.8" cy="199.2" r="5.5" fill="#34495e"/><line x1="503.0" y1="250.0" x2="503.0" y2="235.5" stroke="#c3cad3" stroke-width="2"/><circle cx="503.0" cy="242.8" r="5.5" fill="#34495e"/>
+      <text x="252" y="108" font-size="13" fill="#151515" font-weight="600">≈ 0.9 kWh per degree below 15 °C</text>
+    </svg>
+    <figcaption>Mean (dot) and range (line) of estimated heating electricity, by 2 °C band of outdoor temperature, and fitted line. 39 days, 5 November to 16 December 2026, days of absence excluded.</figcaption>
+  </figure>
+  <p>Heating starts when the outdoor temperature drops below about 15 °C, then uses about 0.9 kWh more per degree (95% interval: 0.5 to 1.3; R² of 0.39). Over a typical winter, heating electricity is estimated at about 1,200 kWh. Bills for the <span class="nw">2025-2026</span> winter rather suggest 450 to 1,050 kWh: this estimate is probably too high.</p>
+
+  <h2 id="s4">4. Results</h2>
+  <p><b>Starting point: the <span class="nw">2025-2026</span> winter.</b> Heating was then controlled by hand, using the remote. The supplier's bills give the consumption of the whole household over the season, by colour and period. Heating is not separated from the rest.</p>
+  <table class="data">
+    <thead><tr><th>Day colour</th><th>Off-peak hours</th><th>Peak hours</th></tr></thead>
+    <tbody>
+      <tr><td>Blue</td><td>962 kWh</td><td>778 kWh</td></tr>
+      <tr><td>White</td><td>246 kWh</td><td>125 kWh</td></tr>
+      <tr><td>Red</td><td>160 kWh</td><td>57 kWh</td></tr>
+      <tr><td><b>Total</b></td><td><b>1,368 kWh (59%)</b></td><td><b>960 kWh (41%)</b></td></tr>
+    </tbody>
+  </table>
+  <p class="note"><span class="nw">2025-2026</span> season, 2,328 kWh in total, €375 paid (energy only, standing charge excluded).</p>
+  <p>Two findings. First, the Tempo tariff was already advantageous: the same consumption would have cost about €414 to €423 under peak/off-peak and €452 to €454 under Base, depending on the regulated schedule applied (August 2025 or February 2026). Tempo's gain is thus about €40 to €48 a year against the former, €77 to €79 against the latter.</p>
+  <p>Second, red days were already under control: 57 kWh in peak hours over 22 days, or 2.6 kWh a day, barely the household's usual consumption excluding heating. The aim of automation is therefore not to make Tempo pay off, but to do better than an already thrifty manual control, with fewer interventions and heating started at the right time.</p>
+  <p><b>Off-peak hours, this winter.</b> Off-peak hours make up a third of all hours. With automatic regulation alone, without a night plan, 68% of heating was already placed there; with the current strategy, 86%.</p>
+  <figure>
+    <svg viewBox="0 0 640 262" role="img" aria-label="Share of compressor time in off-peak hours: 68% with regulation alone, 70% with the first night plan, 78% with gradual warm-up and daytime holding, 86% with the current strategy; off-peak hours are 33% of all hours">
+      <g font-size="13" fill="#5f5f5f"><text x="0" y="32" fill="#151515" font-size="14">Regulation only</text><text x="0" y="50" font-size="12.5">5 – 25 Nov., 21 days</text><rect x="250" y="20" width="230" height="22" rx="3" fill="#c3cad3"/><text x="488" y="36" fill="#151515" font-size="14" font-weight="600">68%</text><text x="0" y="88" fill="#151515" font-size="14">Night plan, first version</text><text x="0" y="106" font-size="12.5">26 Nov. – 5 Dec., 7 days</text><rect x="250" y="76" width="236" height="22" rx="3" fill="#c3cad3"/><text x="494" y="92" fill="#151515" font-size="14" font-weight="600">70%</text><text x="0" y="144" fill="#151515" font-size="14">Gradual warm-up, daytime holding</text><text x="0" y="162" font-size="12.5">6 – 9 Dec., 4 days</text><rect x="250" y="132" width="265" height="22" rx="3" fill="#c3cad3"/><text x="523" y="148" fill="#151515" font-size="14" font-weight="600">78%</text><text x="0" y="200" fill="#151515" font-size="14">Current strategy</text><text x="0" y="218" font-size="12.5">10 – 16 Dec., 7 days</text><rect x="250" y="188" width="292" height="22" rx="3" fill="#34495e"/><text x="550" y="204" fill="#151515" font-size="14" font-weight="600">86%</text>
+      <line x1="362" y1="10" x2="362" y2="240" stroke="#151515" stroke-dasharray="4 4" stroke-width="1.5"/><text x="368" y="256" fill="#151515">33% of hours are off-peak</text></g>
+    </svg>
+    <figcaption>Share of compressor time placed in off-peak hours (10 pm to 6 am), by strategy. 39 days; outdoor temperatures differ from one phase to the next.</figcaption>
+  </figure>
+  <p>This shift has an energy cost. At comparable outdoor temperature (8.1 °C and 8.4 °C on average), the compressor ran 2.7 hours a day with regulation alone, against 4.6 hours with the current strategy, i.e. 70% more. An hour of gradual warm-up probably uses less than an hour at full power, but the gap in kWh has not yet been measured.</p>
+  <p><b>Red days.</b> Over the first four red days of the season, with 0 to 3 °C outside, peak-hour heating stayed between 0 and 1.6 compressor hours a day; 94% of heating took place in off-peak hours.</p>
+  <table class="data">
+    <thead><tr><th>Red day</th><th>Outdoor temp.</th><th>Compressor in peak hours</th><th>Compressor in off-peak hours</th><th>Ground-floor minimum</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>2.9 °C</td><td>0.5 h</td><td>7.1 h</td><td>16.3 °C</td></tr>
+      <tr><td>2</td><td>3.1 °C</td><td>0 h</td><td>10.8 h</td><td>12.5 °C*</td></tr>
+      <tr><td>3</td><td>0.1 °C</td><td>1.6 h</td><td>10.5 h</td><td>16.6 °C</td></tr>
+      <tr><td>4</td><td>1.2 °C</td><td>0.6 h</td><td>10.1 h</td><td>15.8 °C</td></tr>
+    </tbody>
+  </table>
+  <p class="note">* Return from absence: the house was cold at the start. The first four red days of the <span class="nw">2026-2027</span> season; the results will be completed up to the 22nd.</p>
+  <p><b>Annual cost.</b> In the simulated scenario without any control, Tempo is the most expensive of the three tariffs: peak hours on red days (about 110 kWh) wipe out the advantage of blue days. Control is what makes the tariff pay off.</p>
+  <figure>
+    <svg viewBox="0 0 640 200" role="img" aria-label="Estimated annual heating cost: Tempo without control €255, Base €240, peak/off-peak €230, Tempo with the current strategy €185">
+      <text x="0" y="30" font-size="14" fill="#151515">Tempo, no control</text><rect x="330" y="14" width="230" height="22" rx="3" fill="#c3cad3"/><text x="568" y="30" font-size="14" fill="#151515" font-weight="600">≈ €255</text><text x="0" y="76" font-size="14" fill="#151515">Base</text><rect x="330" y="60" width="216" height="22" rx="3" fill="#c3cad3"/><text x="554" y="76" font-size="14" fill="#151515" font-weight="600">≈ €240</text><text x="0" y="122" font-size="14" fill="#151515">Peak/off-peak, no control</text><rect x="330" y="106" width="207" height="22" rx="3" fill="#c3cad3"/><text x="545" y="122" font-size="14" fill="#151515" font-weight="600">≈ €230</text><text x="0" y="168" font-size="14" fill="#151515" font-weight="600">Tempo, current strategy</text><rect x="330" y="152" width="166" height="22" rx="3" fill="#34495e"/><text x="504" y="168" font-size="14" fill="#151515" font-weight="600">≈ €185</text>
+    </svg>
+    <figcaption>Estimated annual cost of heating electricity (energy only, standing charge excluded), simulated on the weather and Tempo colours of the <span class="nw">2025-2026</span> winter. The euro level is uncertain; relative differences are more reliable.</figcaption>
+  </figure>
+  <p>Compared with this theoretical scenario, the current control would save about €70 a year (−27%), and about €45 (−20%) compared with the best uncontrolled tariff. This scenario does not, however, describe the actual <span class="nw">2025-2026</span> winter: controlled by hand, the household already avoided almost all peak hours on red days (57 kWh over 22 days). The gain from automation compared with that winter will therefore be much smaller, perhaps zero; comparing the two seasons will tell.</p>
+
+  <h2 id="s5">5. Overnight temperature forecast</h2>
+  <p>The night plan, computed at 10 pm, forecasts the temperature the house would reach at 6 am without heating and, if needed, schedules a gradual warm-up in off-peak hours. The first version assumed a constant heat loss, measured in the evening; it proved too pessimistic: at night, the house cools more and more slowly as the walls release the heat stored during the day.</p>
+  <p>Three models were compared on the hourly history from 29 October to 18 December 2026, i.e. 195 periods without heating spread over 47 nights. Each model is estimated on all nights but one, then tested on the night left out (cross-validation). The model retained makes heat loss depend on two gaps: between indoors and outdoors, and between the current temperature and the average of the previous 24 hours, which represents heat stored in the walls.</p>
+  <figure>
+    <svg viewBox="0 0 640 270" role="img" aria-label="Mean forecast error by horizon: constant loss 0.31, 0.46 and 0.86 °C; simple physical model 0.30, 0.35 and 0.50 °C; model with walls 0.29, 0.33 and 0.41 °C, at 2, 4 and 8 hours">
+      <g font-size="13" fill="#5f5f5f">
+        <line x1="60" y1="230" x2="520" y2="230" stroke="#151515"/>
+        <line x1="60" y1="30" x2="60" y2="230" stroke="#d9d5cc"/>
+        <line x1="60" y1="130" x2="520" y2="130" stroke="#d9d5cc"/>
+        <line x1="60" y1="30" x2="520" y2="30" stroke="#d9d5cc"/>
+        <text x="52" y="234" text-anchor="end">0</text>
+        <text x="52" y="134" text-anchor="end">0.5</text>
+        <text x="52" y="34" text-anchor="end">1 °C</text>
+        <text x="80" y="252" text-anchor="middle">2 h</text>
+        <text x="200" y="252" text-anchor="middle">4 h</text>
+        <text x="440" y="252" text-anchor="middle">8 h</text>
+        <text x="290" y="268" text-anchor="middle">forecast horizon</text>
+      </g>
+      <polyline points="80,168 200,138 440,58" fill="none" stroke="#c3cad3" stroke-width="2.5"/>
+      <polyline points="80,170 200,160 440,130" fill="none" stroke="#5f5f5f" stroke-width="2" stroke-dasharray="5 4"/>
+      <polyline points="80,172 200,164 440,148" fill="none" stroke="#34495e" stroke-width="3"/>
+      <g font-size="13">
+        <circle cx="440" cy="58" r="4" fill="#c3cad3"/><text x="452" y="62" fill="#151515">constant loss · 0.86</text>
+        <circle cx="440" cy="130" r="4" fill="#5f5f5f"/><text x="452" y="126" fill="#151515">simple physical · 0.50</text>
+        <circle cx="440" cy="148" r="4" fill="#34495e"/><text x="452" y="156" fill="#34495e" font-weight="600">with walls · 0.41</text>
+      </g>
+    </svg>
+    <figcaption>Mean absolute error of the forecast temperature, by forecast horizon (cross-validation over 47 nights).</figcaption>
+  </figure>
+  <p>The eight-hour error falls from 0.86 °C to 0.41 °C. Just after a heating period, where the constant-loss assumption was most wrong, it falls from 1.22 °C to 0.26 °C. The model has been used by the night plan since 21 December 2026.</p>
+
+  <h2 id="s6">6. Limitations</h2>
+  <ul>
+    <li>Heating electricity is not measured directly: everything goes through compressor time, whereas an hour at full power uses much more than an hour of gradual warm-up. The advantage of gradual warm-up remains to be shown, since an hour at full power also produces more heat. The right indicator is the energy spent to reach the same temperature at 6 am, which will be metered this winter over several comparable nights. Uncertainty is about ±35% on kWh and euros; percentage gains are more reliable than amounts.</li>
+    <li>The calibration rests on only 11 days, and the signature on a mild autumn (no day below 0 °C on average), during which the strategy changed three times. Extrapolation to very cold weather remains fragile.</li>
+    <li>The scenarios assume the same total energy whatever the strategy. Yet preheating at night keeps the house warmer, and so increases losses: at comparable outdoor temperature, compressor time rose from 2.7 to 4.6 hours a day (+70%, over only 7 days for the current strategy), beyond the +38% break-even threshold. It cannot be ruled out that the current strategy uses more energy than it saves in price. This is the main limitation of the study at this stage; metering and the supplier's day-by-day readings will settle it.</li>
+    <li>Standing charges are excluded from the comparisons, and the Base and peak/off-peak prices are still to be confirmed against the official schedule.</li>
+  </ul>
+
+  <h2 id="s7">7. Next steps</h2>
+  <ol class="next">
+    <li><b>Metering.</b> A meter reading module, installed this winter, will measure consumption directly: actual energy per compressor hour, and comparison of gradual warm-up and full power over several comparable nights.</li>
+    <li><b>Comparison with the <span class="nw">2025-2026</span> winter.</b> Using the supplier's day-by-day readings, compare manual control and automation at equal outdoor temperature and by day colour.</li>
+    <li><b>End of season.</b> Results for the 22 red days, measurements in cold weather (below 0 °C) and assessment of the forecasting model in real conditions.</li>
+    <li><b>Constrained optimisation of the night plan.</b> Today, the night plan combines a forecast with fixed rules. The next step is to formulate it as an optimisation problem (model predictive control): minimise the cost of electricity over the night, subject to constraints on the temperature at 6 am and during the day, heating in off-peak hours and the units' maximum power, with the temperature model as the state equation. The Lagrange multiplier on the comfort constraint will give the marginal cost of one extra degree at wake-up time. To be carried out once metered data are available.</li>
+  </ol>
+  <p class="note">Tools<br>Measurement and control: Home Assistant, ESPHome.<br>Data analysis, regressions and simulation: Python (pandas, statsmodels).</p>
+    </div>
+  </div>
+<nav class="pager" aria-label="Other projects"><a class="prev" href="renault.html"><span>← Previous project</span>Household car demand after Dieselgate</a><a class="next" href="le-plein.html"><span>Next project →</span>Le Plein: tracking the running cost of a vehicle</a></nav>
+</article>
+
+<footer id="contact"><a href="../../cv/nathan-francois-cv-en.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></footer>
+</div>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="../../js/count.js"></script>
+</body>
+</html>

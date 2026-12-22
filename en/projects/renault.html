@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car demand and Dieselgate</title>
+<meta name="description" content="Graduate internship at Renault Group: Kantar Parc Auto panel 2005-2024, household typology and logit demand model (Berry, 1994) with instrumental variables.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/en/projects/renault.html">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/projets/renault.html">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/projects/renault.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://nathanfrancois.com/en/projects/renault.html">
+<meta property="og:title" content="Household car demand after Dieselgate · Nathan François">
+<meta property="og:description" content="Graduate internship at Renault Group: Kantar Parc Auto panel 2005-2024, household typology and logit demand model (Berry, 1994) with instrumental variables.">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, quantitative economist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=1">
+<link rel="stylesheet" href="../../css/site.css?v=v2t">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#work">Work</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a><a class="lang" href="../../projets/renault.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></header>
+
+<article class="article">
+  <a class="back" href="../index.html#work">← All work</a>
+  <h1>Household car demand after Dieselgate</h1>
+  <p class="meta">Renault Group · graduate internship and Master's thesis · April to November 2025</p>
+
+  <section class="summary card">
+    <h2>Summary</h2>
+    <ul>
+      <li><b>The question.</b> After the 2015 diesel scandal, do changes in household purchases come from diesel cars becoming more expensive to run, or from a change in what households look for?</li>
+      <li>Twenty years of the Kantar Parc Auto panel harmonised into a single database. Since the panel is a sample, its representativeness was checked by comparing its volumes with ADEME statistics.</li>
+      <li>A typology of households in three profiles, learned before Dieselgate and kept stable over time.</li>
+      <li>A demand model (Berry's 1994 logit) that separates the effect of price from that of preferences, profile by profile.</li>
+      <li>Dashboards for strategy departments. The data and numerical results are confidential: only the method is described here.</li>
+    </ul>
+  </section>
+
+  <div class="doc">
+    <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Data</a></li><li><a href="#s3">3. Household typology</a></li><li><a href="#s4">4. Demand model</a></li><li><a href="#s5">5. Reporting and next steps</a></li></ol></nav>
+    <div class="doc-body">
+      <h2 id="s1">1. Question</h2>
+      <p>In September 2015, the diesel emissions scandal hit the entire European car market. The study seeks to understand how French households adjusted their purchases in the following years, and to distinguish two mechanisms: a response to price, or a change in what households look for in a vehicle.</p>
+      <p>The issue goes beyond diesel: the same approach helps anticipate how households respond to public policies (bonus-malus scheme, low-emission zones, fuel prices).</p>
+
+      <h2 id="s2">2. Data</h2>
+      <p>The study relies on the Kantar Parc Auto panel: about 10,000 households surveyed every year on their vehicles, their use and their opinions, from 2005 to 2024. Each year is delivered in several files whose identifiers and variables change from one wave to the next.</p>
+      <ul>
+        <li>Harmonisation of the five annual files into a single twenty-year database, based on an automatically built variable dictionary.</li>
+        <li>Enrichment of each vehicle: CO₂ emissions by model and fuel, Euro standard, segment, engine size.</li>
+        <li>Consistency checks and filters (outliers, panel weights), then comparison of the main fleet trends with ADEME statistics to validate the database.</li>
+      </ul>
+<figure>
+        <svg viewBox="0 0 640 110" role="img" aria-label="Processing chain: Kantar panel, harmonised database, typology, demand model, reporting">
+          <rect x="4" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+          <text x="60" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Kantar panel</text>
+          <text x="60" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">2005-2024</text>
+          <path d="M118 55 l10 0" stroke="#151515"/><path d="M124 51 l5 4 -5 4" fill="none" stroke="#151515"/>
+          <rect x="132" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+          <text x="188" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Harmonised data</text>
+          <text x="188" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">single dictionary</text>
+          <path d="M246 55 l10 0" stroke="#151515"/><path d="M252 51 l5 4 -5 4" fill="none" stroke="#151515"/>
+          <rect x="260" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+          <text x="316" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Typology</text>
+          <text x="316" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">3 household profiles</text>
+          <path d="M374 55 l10 0" stroke="#151515"/><path d="M380 51 l5 4 -5 4" fill="none" stroke="#151515"/>
+          <rect x="388" y="20" width="112" height="70" rx="10" fill="#34495e" stroke="#34495e"/>
+          <text x="444" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#fff">Demand model</text>
+          <text x="444" y="70" font-size="12" text-anchor="middle" fill="#e3e7ec">instrumented logit</text>
+          <path d="M502 55 l10 0" stroke="#151515"/><path d="M508 51 l5 4 -5 4" fill="none" stroke="#151515"/>
+          <rect x="516" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+          <text x="572" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Reporting</text>
+          <text x="572" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">dashboards</text>
+
+        </svg>
+        <figcaption>Stages of the study, from the raw panel files to the dashboards.</figcaption>
+      </figure>
+
+      <h2 id="s3">3. Household typology</h2>
+      <p>Households do not all respond in the same way. A factor analysis suited to mixed data (FAMD), followed by hierarchical clustering (HCPC), groups households into three profiles based on their car use and equipment: low-mileage urban users, working suburban households and high-mileage diesel drivers.</p>
+      <p>The typology is learned on 2014, before the scandal, then applied unchanged to the following years: each household is assigned to the closest profile. The groups thus remain comparable over time, which makes it possible to follow their choices before and after 2015.</p>
+
+      <h2 id="s4">4. Demand model</h2>
+      <p>The question put to the model: at a given price, did diesel become less attractive after 2015, and for which households?</p>
+      <p>The model links the market share of each vehicle type to its price and characteristics, separately for each profile and each year, between 2014 and 2019. A vehicle type is defined by brand, segment, fuel, Euro standard and engine size class.</p>
+      <ul>
+        <li>Aggregate logit (Berry, 1994): inversion of market shares, then two-stage least squares estimation.</li>
+        <li>Price is endogenous: it also reflects qualities the econometrician does not observe. It is therefore instrumented by the power and emissions of competing vehicles in the same segment, from other brands.</li>
+        <li>Year fixed effects; tests of instrument relevance and validity (first-stage F, Sargan, Wu-Hausman), and a stability check dropping one instrument at a time.</li>
+        <li>An interaction between diesel and the periods before and after 2015 measures the change in the appeal of diesel, at a given price.</li>
+      </ul>
+      <p>The numerical results belong to Renault Group and are not disclosed.</p>
+
+      <h2 id="s5">5. Reporting and next steps</h2>
+      <ul>
+        <li>Power BI dashboards for strategy departments, and a profile visualisation page usable without statistical software.</li>
+        <li>Numbered and documented R scripts, with a procedure to add the 2025 wave of the panel.</li>
+        <li>Presentation of the work to senior executives.</li>
+        <li>Possible improvements: instruments based on production costs (steel, exchange rates, freight), and finer treatment of outliers.</li>
+      </ul>
+
+      <p class="note">Tools<br>Data and models: R (FactoMineR, fixest, ivreg), DuckDB, Git.<br>Reporting: Power BI.</p>
+    </div>
+  </div>
+<nav class="pager" aria-label="Other projects"><a class="next" href="tempo.html"><span>Next project →</span>Heating control under dynamic electricity pricing</a></nav>
+</article>
+
+<footer id="contact"><a href="../../cv/nathan-francois-cv-en.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></footer>
+</div>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="../../js/count.js"></script>
+</body>
+</html>

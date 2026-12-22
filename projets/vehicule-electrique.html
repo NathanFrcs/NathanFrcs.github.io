@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achat d'un véhicule électrique</title>
+<meta name="description" content="Projet d'économétrie de Master 1 : enquête de 30 questions et régression logistique sur l'intention d'achat d'un véhicule électrique.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/projets/vehicule-electrique.html">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/projets/vehicule-electrique.html">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/projects/electric-vehicle.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://nathanfrancois.com/projets/vehicule-electrique.html">
+<meta property="og:title" content="Déterminants de l'achat d'un véhicule électrique · Nathan François">
+<meta property="og:description" content="Projet d'économétrie de Master 1 : enquête de 30 questions et régression logistique sur l'intention d'achat d'un véhicule électrique.">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, économiste quantitatif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=v2t">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#travaux">Travaux</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a><a class="lang" href="../en/projects/electric-vehicle.html" hreflang="en" lang="en" title="English version">EN</a></nav></header>
+
+<article class="article">
+  <a class="back" href="../index.html#travaux">← Tous les travaux</a>
+  <h1>Déterminants de l'achat d'un véhicule électrique</h1>
+  <p class="meta">Projet d'économétrie · Master 1</p>
+
+  <section class="summary card">
+    <h2>Résumé</h2>
+    <ul>
+      <li>Une enquête de 30 questions, 48 réponses exploitables sur 64.</li>
+      <li>Une régression logistique sur l'intention d'achat dans les cinq ans, après sélection de 8 facteurs parmi 28.</li>
+      <li>Deux facteurs significatifs : juger l'usage écologique (rapport de cotes 3,25) et reconnaître l'influence des aides (3,84).</li>
+      <li>Un échantillon petit et peu représentatif, qui invite à la prudence.</li>
+    </ul>
+  </section>
+
+  <div class="doc">
+    <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Enquête</a></li><li><a href="#s3">3. Méthode</a></li><li><a href="#s4">4. Résultats</a></li><li><a href="#s5">5. Limites</a></li></ol></nav>
+    <div class="doc-body">
+      <h2 id="s1">1. Question</h2>
+      <p>Le véhicule électrique progresse, mais son adoption reste inégale. L'étude cherche à identifier les facteurs qui distinguent les personnes prêtes à en acheter un dans les cinq ans.</p>
+
+      <h2 id="s2">2. Enquête</h2>
+      <p>Un questionnaire de 30 questions a été conçu et diffusé. Sur 64 réponses, 48 sont exploitables après retrait des réponses incomplètes ou mal saisies. 58 % des répondants envisagent l'achat d'un véhicule électrique dans les cinq ans.</p>
+
+      <h2 id="s3">3. Méthode</h2>
+      <p>En résumé : parmi les réponses au questionnaire, retenir celles qui distinguent le mieux les personnes prêtes à acheter, puis mesurer l'effet de chacune.</p>
+      <p>La variable expliquée est l'intention d'achat dans les cinq ans. Parmi 28 facteurs candidats, 16 sont retenus, puis 8 dans le modèle final, estimé par régression logistique. Le modèle final classe correctement 72,9 % des répondants (aire sous la courbe ROC de 0,79 ; pseudo-R² de McFadden de 0,25).</p>
+
+      <h2 id="s4">4. Résultats</h2>
+      <p>Deux facteurs ressortent significativement. Les répondants qui jugent l'usage d'un véhicule électrique écologique ont une propension à envisager l'achat environ 3,3 fois plus élevée ; ceux qui reconnaissent l'influence des aides à l'achat, environ 3,8 fois plus élevée.</p>
+<figure>
+        <svg viewBox="0 0 560 150" role="img" aria-label="Propension à envisager l'achat : 3,3 fois plus élevée chez ceux qui jugent l'usage écologique, 3,8 fois chez ceux qui reconnaissent l'influence des aides">
+          <text x="0" y="14" font-size="14" font-weight="600" fill="#151515">Propension à envisager l'achat dans les cinq ans</text>
+          <text x="0" y="40" font-size="14" fill="#151515">Jugent l'usage écologique</text>
+          <rect x="0" y="47" width="119" height="16" fill="#c3cad3"/><rect x="119" y="47" width="268" height="16" fill="#34495e"/><text x="393" y="60" font-size="14" font-weight="600" fill="#151515">× 3,3</text>
+          <text x="0" y="86" font-size="14" fill="#151515">Reconnaissent l'influence des aides</text>
+          <rect x="0" y="93" width="119" height="16" fill="#c3cad3"/><rect x="119" y="93" width="338" height="16" fill="#34495e"/><text x="463" y="106" font-size="14" font-weight="600" fill="#151515">× 3,8</text>
+          <line x1="119" y1="45" x2="119" y2="65" stroke="#8a2c3b" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="119" y1="91" x2="119" y2="116" stroke="#8a2c3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="115" y="132" font-size="12.5" fill="#8a2c3b">×1 : répondants sans cette opinion</text>
+        </svg>
+        <figcaption>Lecture : chez les répondants qui jugent l'usage écologique, la propension à envisager l'achat est 3,3 fois plus élevée que chez les autres. Rapports de cotes du modèle final : 3,25 et 3,84.</figcaption>
+      </figure>
+      <p>Les aides publiques apparaissent ainsi comme un levier d'adoption, à côté de la perception environnementale.</p>
+
+      <h2 id="s5">5. Limites</h2>
+      <ul>
+        <li>Échantillon petit et peu représentatif, composé surtout d'étudiants et de cadres : les résultats ne se généralisent pas à la population.</li>
+        <li>Questionnaire long, qui a pu décourager certains répondants.</li>
+        <li>Intention déclarée et non achat observé.</li>
+      </ul>
+
+    </div>
+  </div>
+<nav class="pager" aria-label="Autres projets"><a class="prev" href="logicout.html"><span>← Projet précédent</span>Coûts et émissions de la logistique en circuit court</a></nav>
+</article>
+
+<footer id="contact"><a href="../cv/nathan-francois-cv.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></footer>
+</div>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="../js/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Plein : coût d'un véhicule</title>
+<meta name="description" content="Le Plein, application de suivi du coût d'usage d'un véhicule : consommation mesurée entre pleins complets, coût de possession, décote, étalement des dépenses et estimation des données manquantes à partir des prix Insee.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/projets/le-plein.html">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/projets/le-plein.html">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/projects/le-plein.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://nathanfrancois.com/projets/le-plein.html">
+<meta property="og:title" content="Le Plein : suivi du coût d'usage d'un véhicule · Nathan François">
+<meta property="og:description" content="Le Plein, application de suivi du coût d'usage d'un véhicule : consommation mesurée entre pleins complets, coût de possession, décote, étalement des dépenses et estimation des données manquantes à partir des prix Insee.">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, économiste quantitatif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=v2t">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#travaux">Travaux</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a><a class="lang" href="../en/projects/le-plein.html" hreflang="en" lang="en" title="English version">EN</a></nav></header>
+
+<article class="article">
+  <a class="back" href="../index.html#travaux">← Tous les travaux</a>
+  <h1>Le Plein : suivi du coût d'usage d'un véhicule</h1>
+  <p class="meta">Application web installable sur téléphone, utilisable hors ligne · conçue et utilisée depuis octobre 2026</p>
+
+  <section class="summary card">
+    <h2>Résumé</h2>
+    <ul>
+      <li>Une application pour mesurer le coût réel d'un véhicule au kilomètre : carburant ou électricité, entretien, assurance et perte de valeur.</li>
+      <li>Des règles de calcul explicites pour les cas qui faussent habituellement les chiffres : pleins partiels ou oubliés, grosses dépenses ponctuelles, kilomètres sans plein noté.</li>
+      <li>Utilisée au quotidien depuis octobre 2026. Énergies prises en charge : essence, diesel, superéthanol E85, électrique, hybride rechargeable.</li>
+      <li>Plus de 300 tests automatiques vérifient les calculs à chaque nouvelle version.</li>
+    </ul>
+  </section>
+
+  <div class="doc">
+    <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Objectif</a></li><li><a href="#s2">2. Méthode de calcul</a></li><li><a href="#s3">3. Usages</a></li><li><a href="#s4">4. Conduite du projet</a></li></ol></nav>
+    <div class="doc-body">
+  <h2 id="s1">1. Objectif</h2>
+  <p>Le coût d'un véhicule est presque toujours ramené au prix du carburant. Or l'entretien, l'assurance et surtout la perte de valeur pèsent autant, voire davantage. Le Plein rassemble ces postes pour donner un coût au kilomètre complet, comparable d'un véhicule à l'autre et situé face à des repères : véhicule moyen en France et barème kilométrique fiscal.</p>
+  <div class="shots">
+    <figure><img class="shot" src="../img/le-plein/cout-possession-app.png?v=2" width="450" height="850" alt="Écran du coût de possession : coût au kilomètre, comparaison avec la moyenne française et répartition par poste (données de démonstration)" loading="lazy"><figcaption>Coût de possession et répartition par poste (données de démonstration).</figcaption></figure>
+    <figure><img class="shot" src="../img/le-plein/consommation-app.png?v=2" width="450" height="935" alt="Écran de consommation : chaque plein complet, tendance, moyenne et comparaison par saison (données de démonstration)" loading="lazy"><figcaption>Consommation par plein complet et par saison (données de démonstration).</figcaption></figure>
+  </div>
+
+  <h2 id="s2">2. Méthode de calcul</h2>
+  <p><b>Consommation.</b> Elle se mesure entre deux pleins complets : tout le carburant versé entre les deux a été consommé sur la distance parcourue. Les pleins partiels sont cumulés jusqu'au plein complet suivant ; les écarts anormaux de kilométrage, signe d'un plein non noté, sont repérés et exclus du calcul. Les véhicules électriques sont traités à part, à partir des kWh rechargés et, lorsqu'ils sont connus, des niveaux de batterie avant et après la recharge.</p>
+  <p><b>Coût de possession.</b> Il additionne quatre postes, dont la somme retombe toujours sur le total affiché :</p>
+  <ul>
+    <li><b>Énergie</b> : carburant et recharges payés. Pour les kilomètres parcourus sans plein enregistré, le carburant est estimé au prix moyen national du trimestre (séries de prix à la pompe de l'Insee, <span class="nw">2010-2026</span>), recalé sur les prix réellement payés par le conducteur. Cette estimation est signalée et peut être désactivée.</li>
+    <li><b>Entretien et réparations.</b></li>
+    <li><b>Assurance et frais administratifs.</b></li>
+    <li><b>Perte de valeur</b> : décote annuelle selon l'âge et le type de véhicule, ajustée au kilométrage, avec un plancher ; elle est remplacée par le prix de revente réel lorsque le véhicule est vendu.</li>
+  </ul>
+  <p>Les grosses dépenses (pneus, distribution, carte grise, assurance annuelle) sont réparties sur leur durée de vie, en mois ou en kilomètres, jusqu'au remplacement suivant : un mois n'apparaît pas artificiellement coûteux parce qu'une facture y tombe.</p>
+  <p><b>Effet du superéthanol.</b> Pour un véhicule flex E85, l'effet de la part d'E85 sur la consommation et le coût est estimé par une régression sur les tronçons entre pleins, pondérée par les kilomètres, avec un indicateur de fiabilité.</p>
+  <p><b>Lecture des tickets.</b> La photo du ticket de carburant est lue sur le téléphone, sans envoi à un service extérieur. Parmi les nombres reconnus, l'application retient le trio qui vérifie litres × prix au litre = total : cette contrainte corrige les erreurs de lecture et écarte les montants trompeurs (TVA, pré-autorisation des automates).</p>
+
+  <h2 id="s3">3. Usages</h2>
+  <ul>
+    <li>Suivi des dépenses et des échéances d'entretien (vidange, contrôle technique, pneus), avec rappels selon le temps et le kilométrage.</li>
+    <li>Comparaison de la consommation par saison, type de trajet et conditions de conduite.</li>
+    <li>Partage des frais entre copropriétaires d'un véhicule et calcul du coût d'un trajet partagé.</li>
+    <li>Rapport de vente en PDF : historique d'entretien, factures et coûts du véhicule.</li>
+    <li>Import de l'historique depuis les applications Fuelio et Spritmonitor.</li>
+    <li>Installable sur l'écran d'accueil du téléphone (application web progressive) ; utilisable sans réseau : les données restent consultables, et un plein saisi dans une station sans couverture est gardé sur le téléphone puis envoyé plus tard.</li>
+  </ul>
+
+  <h2 id="s4">4. Conduite du projet</h2>
+  <p>L'application a été conçue à partir de besoins réels, puis améliorée en continu au fil des retours d'utilisation : environ 230 versions entre octobre et décembre 2026. Les calculs sont isolés et vérifiés par plus de 300 tests automatiques ; chaque nouvelle version n'est mise en service que si l'ensemble des tests réussit. L'interface est entièrement en français et pensée pour des utilisateurs non spécialistes.</p>
+  <p class="note">Outils<br>Application : SvelteKit, TypeScript, application web progressive (PWA).<br>Données : PocketBase ; prix des carburants de l'Insee.<br>Hébergement : serveur personnel (Docker).</p>
+    </div>
+  </div>
+<nav class="pager" aria-label="Autres projets"><a class="prev" href="tempo.html"><span>← Projet précédent</span>Pilotage du chauffage sous tarification dynamique</a><a class="next" href="logicout.html"><span>Projet suivant →</span>Coûts et émissions de la logistique en circuit court</a></nav>
+</article>
+
+<footer id="contact"><a href="../cv/nathan-francois-cv.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></footer>
+</div>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="../js/count.js"></script>
+</body>
+</html>

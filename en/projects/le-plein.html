@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Plein: vehicle running cost</title>
+<meta name="description" content="Le Plein, an application tracking the running cost of a vehicle: fuel economy measured between full tanks, cost of ownership, depreciation, spreading of expenses and estimation of missing data from Insee prices.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/en/projects/le-plein.html">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/projets/le-plein.html">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/projects/le-plein.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://nathanfrancois.com/en/projects/le-plein.html">
+<meta property="og:title" content="Le Plein: tracking the running cost of a vehicle · Nathan François">
+<meta property="og:description" content="Le Plein, an application tracking the running cost of a vehicle: fuel economy measured between full tanks, cost of ownership, depreciation, spreading of expenses and estimation of missing data from Insee prices.">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, quantitative economist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=1">
+<link rel="stylesheet" href="../../css/site.css?v=v2t">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#work">Work</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a><a class="lang" href="../../projets/le-plein.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></header>
+
+<article class="article">
+  <a class="back" href="../index.html#work">← All work</a>
+  <h1>Le Plein: tracking the running cost of a vehicle</h1>
+  <p class="meta">Web application, installable on phones and usable offline · designed and in use since October 2026</p>
+
+  <section class="summary card">
+    <h2>Summary</h2>
+    <ul>
+      <li>An application that measures the real cost of a vehicle per kilometre: fuel or electricity, maintenance, insurance and depreciation.</li>
+      <li>Explicit calculation rules for the cases that usually distort the figures: partial or forgotten fill-ups, large one-off expenses, kilometres without a recorded fill-up.</li>
+      <li>In daily use since October 2026. Supported energies: petrol, diesel, E85 bioethanol, electric, plug-in hybrid.</li>
+      <li>More than 300 automated tests check the calculations with every new version.</li>
+    </ul>
+  </section>
+
+  <div class="doc">
+    <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Purpose</a></li><li><a href="#s2">2. Calculation method</a></li><li><a href="#s3">3. Uses</a></li><li><a href="#s4">4. Project management</a></li></ol></nav>
+    <div class="doc-body">
+  <h2 id="s1">1. Purpose</h2>
+  <p>The cost of a vehicle is almost always reduced to the price of fuel. Yet maintenance, insurance and above all depreciation weigh as much, or more. Le Plein brings these items together to give a full cost per kilometre, comparable from one vehicle to another and set against benchmarks: the average vehicle in France and the French tax mileage allowance scale.</p>
+  <div class="shots">
+    <figure><img class="shot" src="../../img/le-plein/en/cout-possession-app-en.png" width="450" height="850" alt="Cost of ownership screen: cost per kilometre, comparison with the French average and breakdown by item (demo data)" loading="lazy"><figcaption>Cost of ownership and breakdown by item (demo data; screen text translated for this page).</figcaption></figure>
+    <figure><img class="shot" src="../../img/le-plein/en/consommation-app-en.png" width="450" height="935" alt="Fuel economy screen: each full tank, trend, average and comparison by season (demo data)" loading="lazy"><figcaption>Fuel economy per full tank and by season (demo data; screen text translated for this page).</figcaption></figure>
+  </div>
+
+  <h2 id="s2">2. Calculation method</h2>
+  <p><b>Fuel economy.</b> It is measured between two full tanks: all the fuel added in between was used over the distance driven. Partial fill-ups are added up until the next full tank; abnormal mileage gaps, a sign of an unrecorded fill-up, are detected and excluded from the calculation. Electric vehicles are handled separately, from the kWh charged and, when known, the battery levels before and after charging.</p>
+  <p><b>Cost of ownership.</b> It adds up four items, whose sum always matches the displayed total:</p>
+  <ul>
+    <li><b>Energy</b>: fuel and charging paid. For kilometres driven without a recorded fill-up, fuel is estimated at the national average price for the quarter (Insee pump price series, <span class="nw">2010-2026</span>), adjusted to the prices actually paid by the driver. This estimate is flagged and can be switched off.</li>
+    <li><b>Maintenance and repairs.</b></li>
+    <li><b>Insurance and administrative fees.</b></li>
+    <li><b>Depreciation</b>: annual rate by age and vehicle type, adjusted for mileage, with a floor; it is replaced by the actual resale price when the vehicle is sold.</li>
+  </ul>
+  <p>Large expenses (tyres, timing belt, registration, annual insurance) are spread over their useful life, in months or kilometres, until the next replacement: a month does not look artificially expensive just because a bill falls in it.</p>
+  <p><b>Effect of E85.</b> For a flex-fuel vehicle, the effect of the E85 share on consumption and cost is estimated by a regression on the stretches between fill-ups, weighted by kilometres, with a reliability indicator.</p>
+  <p><b>Receipt reading.</b> The photo of the fuel receipt is read on the phone, without sending it to an external service. Among the numbers recognised, the application keeps the trio that satisfies litres × price per litre = total: this constraint corrects reading errors and rules out misleading amounts (VAT, pre-authorisation at automated pumps).</p>
+
+  <h2 id="s3">3. Uses</h2>
+  <ul>
+    <li>Tracking of expenses and maintenance deadlines (oil change, roadworthiness test, tyres), with reminders based on time and mileage.</li>
+    <li>Comparison of fuel economy by season, trip type and driving conditions.</li>
+    <li>Cost sharing between co-owners of a vehicle, and cost of a shared trip.</li>
+    <li>PDF sale report: maintenance history, invoices and vehicle costs.</li>
+    <li>Import of history from the Fuelio and Spritmonitor apps.</li>
+    <li>Installable on the phone's home screen (progressive web app); usable without a network: data remain available, and a fill-up entered at a station with no coverage is kept on the phone and sent later.</li>
+  </ul>
+
+  <h2 id="s4">4. Project management</h2>
+  <p>The application was designed from real needs, then improved continuously based on user feedback: about 230 versions between October and December 2026. The calculations are isolated and checked by more than 300 automated tests; each new version goes live only if all tests pass. The interface is entirely in French and designed for non-specialist users.</p>
+  <p class="note">Tools<br>Application: SvelteKit, TypeScript, progressive web app (PWA).<br>Data: PocketBase; Insee fuel prices.<br>Hosting: personal server (Docker).</p>
+    </div>
+  </div>
+<nav class="pager" aria-label="Other projects"><a class="prev" href="tempo.html"><span>← Previous project</span>Heating control under dynamic electricity pricing</a><a class="next" href="logicout.html"><span>Next project →</span>Costs and emissions of short food supply chain logistics</a></nav>
+</article>
+
+<footer id="contact"><a href="../../cv/nathan-francois-cv-en.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></footer>
+</div>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="../../js/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistique en circuit court</title>
+<meta name="description" content="Mémoire de Master 1 : déterminants du coût et des émissions des tournées de livraison des producteurs en circuit court, à partir des simulations de l'outil Logicout du Cerema.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/projets/logicout.html">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/projets/logicout.html">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/projects/logicout.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://nathanfrancois.com/projets/logicout.html">
+<meta property="og:title" content="Coûts et émissions de la logistique en circuit court · Nathan François">
+<meta property="og:description" content="Mémoire de Master 1 : déterminants du coût et des émissions des tournées de livraison des producteurs en circuit court, à partir des simulations de l'outil Logicout du Cerema.">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, économiste quantitatif">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=v2t">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#travaux">Travaux</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a><a class="lang" href="../en/projects/logicout.html" hreflang="en" lang="en" title="English version">EN</a></nav></header>
+
+<article class="article">
+  <a class="back" href="../index.html#travaux">← Tous les travaux</a>
+  <h1>Coûts et émissions de la logistique en circuit court</h1>
+  <p class="meta">Mémoire de Master 1</p>
+
+  <section class="summary card">
+    <h2>Résumé</h2>
+    <ul>
+      <li>Base de 19 000 simulations de l'outil Logicout du Cerema, dont 887 retenues après nettoyage (535 utilisateurs distincts).</li>
+      <li>Un modèle statistique qui explique 93 % des écarts de coût entre tournées (R² de 0,93), vérifié par des arbres de décision.</li>
+      <li>À distance égale, le transport frigorifique augmente le coût d'environ 18 %, et chaque point de livraison supplémentaire d'environ 11 %.</li>
+      <li>Les résultats sont traduits en recommandations concrètes pour les producteurs (matrice d'action).</li>
+    </ul>
+  </section>
+
+  <div class="doc">
+    <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Données</a></li><li><a href="#s3">3. Méthode</a></li><li><a href="#s4">4. Résultats</a></li><li><a href="#s5">5. Limites</a></li></ol></nav>
+    <div class="doc-body">
+      <h2 id="s1">1. Question</h2>
+      <p>Les producteurs qui vendent en circuit court livrent souvent eux-mêmes leurs clients. Le transport représente alors une part importante de leurs coûts et de leurs émissions, sans qu'ils sachent toujours ce qui pèse le plus. Le mémoire cherche à identifier les leviers qui font varier le coût et les émissions d'une tournée.</p>
+
+      <h2 id="s2">2. Données</h2>
+      <p>L'étude s'appuie sur Logicout, outil en ligne du Cerema (organisme public d'expertise en transports et aménagement) qui permet à un producteur de simuler le coût et les émissions de ses tournées de livraison. La base brute compte environ 19 000 simulations. Après nettoyage (simulations complètes, véhicules utilitaires légers, trajets renseignés), 887 simulations, réalisées par 535 utilisateurs distincts, sont retenues.</p>
+      <p>Il s'agit de simulations déclarées par les utilisateurs et non de tournées observées : les résultats décrivent les situations simulées. Les données du Cerema ne sont pas diffusées.</p>
+
+      <h2 id="s3">3. Méthode</h2>
+      <p>En résumé : repérer les caractéristiques des tournées qui vont ensemble, puis mesurer l'effet propre de chacune sur le coût et les émissions, à distance égale.</p>
+      <ul>
+        <li>Analyse exploratoire : analyse en composantes principales et corrélations entre les caractéristiques des tournées.</li>
+        <li>Régressions linéaires multiples en logarithmes sur le coût et sur les émissions, avec transformation de Box-Cox ; correction de l'autocorrélation des résidus.</li>
+        <li>Modèle avec interactions, sélectionné pas à pas selon le critère d'Akaike ; arbres de décision pour vérifier la hiérarchie des facteurs.</li>
+        <li>Matrice d'action pour traduire les résultats en recommandations aux producteurs.</li>
+      </ul>
+
+      <h2 id="s4">4. Résultats</h2>
+      <p>Le modèle sur le coût explique l'essentiel des variations entre simulations (R² de 0,93). Le kilométrage reste le premier déterminant : 1 % de kilomètres en plus augmente le coût d'environ 0,6 %. À distance égale, deux facteurs ressortent nettement : le transport frigorifique et le nombre de points de livraison.</p>
+<figure>
+        <svg viewBox="0 0 640 140" role="img" aria-label="Effet sur le coût de la tournée : véhicule frigorifique +18 %, point de livraison supplémentaire +11 %, fourgonnette −6 %">
+          <line x1="300" y1="10" x2="300" y2="134" stroke="#151515"/>
+          <g font-size="14" fill="#151515">
+          <text x="0" y="30">Véhicule frigorifique</text><rect x="300" y="17" width="216" height="18" fill="#34495e"/><text x="524" y="31">+18 %</text>
+          <text x="0" y="70">Point de livraison en plus</text><rect x="300" y="57" width="132" height="18" fill="#34495e"/><text x="440" y="71">+11 %</text>
+          <text x="0" y="110">Fourgonnette</text><rect x="228" y="97" width="72" height="18" fill="#c3cad3"/><text x="220" y="111" text-anchor="end">−6 %</text>
+          </g>
+        </svg>
+        <figcaption>Effet estimé sur le coût de la tournée pour le producteur, toutes choses égales par ailleurs.</figcaption>
+      </figure>
+      <p>Les leviers les plus efficaces portent donc sur l'organisation des tournées, en particulier le nombre de points de livraison, et sur le recours au transport frigorifique.</p>
+
+      <h2 id="s5">5. Limites</h2>
+      <ul>
+        <li>Les données sont des simulations déclarées : elles reflètent les hypothèses des utilisateurs de l'outil plus que des tournées mesurées.</li>
+        <li>Les utilisateurs de Logicout ne sont pas un échantillon représentatif des producteurs en circuit court.</li>
+        <li>Les recommandations de la matrice d'action reposent sur des hypothèses à nuancer selon les filières.</li>
+      </ul>
+
+      <p class="note">Outils<br>Analyse : R (régressions, analyse factorielle, arbres de décision).</p>
+    </div>
+  </div>
+<nav class="pager" aria-label="Autres projets"><a class="prev" href="le-plein.html"><span>← Projet précédent</span>Le Plein : suivi du coût d'usage d'un véhicule</a><a class="next" href="vehicule-electrique.html"><span>Projet suivant →</span>Déterminants de l'achat d'un véhicule électrique</a></nav>
+</article>
+
+<footer id="contact"><a href="../cv/nathan-francois-cv.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></footer>
+</div>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="../js/count.js"></script>
+</body>
+</html>

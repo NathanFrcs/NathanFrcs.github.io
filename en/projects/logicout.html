@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short supply chain logistics</title>
+<meta name="description" content="First-year Master&#x27;s thesis: drivers of the cost and emissions of producers&#x27; delivery rounds in short food supply chains, based on simulations from Cerema&#x27;s Logicout tool.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/en/projects/logicout.html">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/projets/logicout.html">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/projects/logicout.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://nathanfrancois.com/en/projects/logicout.html">
+<meta property="og:title" content="Costs and emissions of short food supply chain logistics · Nathan François">
+<meta property="og:description" content="First-year Master&#x27;s thesis: drivers of the cost and emissions of producers&#x27; delivery rounds in short food supply chains, based on simulations from Cerema&#x27;s Logicout tool.">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, quantitative economist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=1">
+<link rel="stylesheet" href="../../css/site.css?v=v2t">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#work">Work</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a><a class="lang" href="../../projets/logicout.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></header>
+
+<article class="article">
+  <a class="back" href="../index.html#work">← All work</a>
+  <h1>Costs and emissions of short food supply chain logistics</h1>
+  <p class="meta">Master's thesis (first year)</p>
+
+  <section class="summary card">
+    <h2>Summary</h2>
+    <ul>
+      <li>A database of 19,000 simulations from Cerema's Logicout tool, 887 of which were kept after cleaning (535 distinct users).</li>
+      <li>A statistical model that explains 93% of the cost differences between delivery rounds (R² of 0.93), checked with decision trees.</li>
+      <li>For the same distance, refrigerated transport raises cost by about 18%, and each additional delivery point by about 11%.</li>
+      <li>The results are turned into practical recommendations for producers (action matrix).</li>
+    </ul>
+  </section>
+
+  <div class="doc">
+    <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Data</a></li><li><a href="#s3">3. Method</a></li><li><a href="#s4">4. Results</a></li><li><a href="#s5">5. Limitations</a></li></ol></nav>
+    <div class="doc-body">
+      <h2 id="s1">1. Question</h2>
+      <p>Producers who sell through short supply chains often deliver to their customers themselves. Transport then accounts for a large share of their costs and emissions, without them always knowing what weighs most. The thesis seeks to identify the levers that drive the cost and emissions of a delivery round.</p>
+
+      <h2 id="s2">2. Data</h2>
+      <p>The study draws on Logicout, an online tool from Cerema, a French public agency for transport and planning expertise, that lets a producer simulate the cost and emissions of their delivery rounds. The raw database contains about 19,000 simulations. After cleaning (complete simulations, light commercial vehicles, routes filled in), 887 simulations, run by 535 distinct users, are kept.</p>
+      <p>These are simulations entered by users, not observed delivery rounds: the results describe the simulated situations. Cerema's data are not disclosed.</p>
+
+      <h2 id="s3">3. Method</h2>
+      <p>In short: identify which characteristics of delivery rounds go together, then measure the specific effect of each on cost and emissions, for the same distance.</p>
+      <ul>
+        <li>Exploratory analysis: principal component analysis and correlations between the characteristics of the rounds.</li>
+        <li>Multiple linear regressions in logarithms on cost and on emissions, with a Box-Cox transformation; correction for residual autocorrelation.</li>
+        <li>Model with interactions, selected stepwise using the Akaike criterion; decision trees to check the ranking of factors.</li>
+        <li>Action matrix to turn the results into recommendations for producers.</li>
+      </ul>
+
+      <h2 id="s4">4. Results</h2>
+      <p>The cost model explains most of the variation between simulations (R² of 0.93). Mileage remains the main driver: 1% more kilometres raises cost by about 0.6%. For the same distance, two factors clearly stand out: refrigerated transport and the number of delivery points.</p>
+<figure>
+        <svg viewBox="0 0 640 140" role="img" aria-label="Effect on the cost of a delivery round: refrigerated vehicle +18%, additional delivery point +11%, small van −6%">
+          <line x1="300" y1="10" x2="300" y2="134" stroke="#151515"/>
+          <g font-size="14" fill="#151515">
+          <text x="0" y="30">Refrigerated vehicle</text><rect x="300" y="17" width="216" height="18" fill="#34495e"/><text x="524" y="31">+18%</text>
+          <text x="0" y="70">Additional delivery point</text><rect x="300" y="57" width="132" height="18" fill="#34495e"/><text x="440" y="71">+11%</text>
+          <text x="0" y="110">Small van</text><rect x="228" y="97" width="72" height="18" fill="#c3cad3"/><text x="220" y="111" text-anchor="end">−6%</text>
+          </g>
+        </svg>
+        <figcaption>Estimated effect on the cost of a delivery round for the producer, all else being equal.</figcaption>
+      </figure>
+      <p>The most effective levers therefore concern how rounds are organised, in particular the number of delivery points, and the use of refrigerated transport.</p>
+
+      <h2 id="s5">5. Limitations</h2>
+      <ul>
+        <li>The data are user-entered simulations: they reflect the assumptions of the tool's users more than measured delivery rounds.</li>
+        <li>Logicout users are not a representative sample of short supply chain producers.</li>
+        <li>The recommendations of the action matrix rest on assumptions that vary across sectors.</li>
+      </ul>
+
+      <p class="note">Tools<br>Analysis: R (regressions, factor analysis, decision trees).</p>
+    </div>
+  </div>
+<nav class="pager" aria-label="Other projects"><a class="prev" href="le-plein.html"><span>← Previous project</span>Le Plein: tracking the running cost of a vehicle</a><a class="next" href="electric-vehicle.html"><span>Next project →</span>Determinants of electric vehicle purchase</a></nav>
+</article>
+
+<footer id="contact"><a href="../../cv/nathan-francois-cv-en.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></footer>
+</div>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="../../js/count.js"></script>
+</body>
+</html>

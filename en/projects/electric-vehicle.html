@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric vehicle purchase</title>
+<meta name="description" content="First-year Master&#x27;s econometrics project: 30-question survey and logistic regression on the intention to buy an electric vehicle.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="canonical" href="https://nathanfrancois.com/en/projects/electric-vehicle.html">
+<link rel="alternate" hreflang="fr" href="https://nathanfrancois.com/projets/vehicule-electrique.html">
+<link rel="alternate" hreflang="en" href="https://nathanfrancois.com/en/projects/electric-vehicle.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nathan François">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://nathanfrancois.com/en/projects/electric-vehicle.html">
+<meta property="og:title" content="Determinants of electric vehicle purchase · Nathan François">
+<meta property="og:description" content="First-year Master&#x27;s econometrics project: 30-question survey and logistic regression on the intention to buy an electric vehicle.">
+<meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nathan François, quantitative economist">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/fonts.css?v=1">
+<link rel="stylesheet" href="../../css/site.css?v=v2t">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#work">Work</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a><a class="lang" href="../../projets/vehicule-electrique.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></header>
+
+<article class="article">
+  <a class="back" href="../index.html#work">← All work</a>
+  <h1>Determinants of electric vehicle purchase</h1>
+  <p class="meta">Econometrics project · Master 1</p>
+
+  <section class="summary card">
+    <h2>Summary</h2>
+    <ul>
+      <li>A 30-question survey, 48 usable responses out of 64.</li>
+      <li>A logistic regression on the intention to buy within five years, after selecting 8 factors out of 28.</li>
+      <li>Two significant factors: seeing the use as environmentally friendly (odds ratio 3.25) and acknowledging the influence of subsidies (3.84).</li>
+      <li>A small, unrepresentative sample, which calls for caution.</li>
+    </ul>
+  </section>
+
+  <div class="doc">
+    <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Survey</a></li><li><a href="#s3">3. Method</a></li><li><a href="#s4">4. Results</a></li><li><a href="#s5">5. Limitations</a></li></ol></nav>
+    <div class="doc-body">
+      <h2 id="s1">1. Question</h2>
+      <p>Electric vehicles are gaining ground, but adoption remains uneven. The study seeks to identify the factors that distinguish people ready to buy one within five years.</p>
+
+      <h2 id="s2">2. Survey</h2>
+      <p>A 30-question survey was designed and distributed. Of 64 responses, 48 are usable after removing incomplete or incorrectly entered answers. 58% of respondents are considering buying an electric vehicle within five years.</p>
+
+      <h2 id="s3">3. Method</h2>
+      <p>In short: among the survey answers, keep those that best distinguish people ready to buy, then measure the effect of each.</p>
+      <p>The dependent variable is the intention to buy within five years. Of 28 candidate factors, 16 are kept, then 8 in the final model, estimated by logistic regression. The final model correctly classifies 72.9% of respondents (area under the ROC curve of 0.79; McFadden pseudo-R² of 0.25).</p>
+
+      <h2 id="s4">4. Results</h2>
+      <p>Two factors are significant. Respondents who see the use of an electric vehicle as environmentally friendly have about 3.3 times higher odds of considering a purchase; those who acknowledge the influence of purchase subsidies, about 3.8 times higher.</p>
+<figure>
+        <svg viewBox="0 0 560 150" role="img" aria-label="Odds of considering a purchase: 3.3 times higher for those who see the use as green, 3.8 times for those who acknowledge the influence of subsidies">
+          <text x="0" y="14" font-size="14" font-weight="600" fill="#151515">Odds of considering a purchase within five years</text>
+          <text x="0" y="40" font-size="14" fill="#151515">See the use as green</text>
+          <rect x="0" y="47" width="119" height="16" fill="#c3cad3"/><rect x="119" y="47" width="268" height="16" fill="#34495e"/><text x="393" y="60" font-size="14" font-weight="600" fill="#151515">× 3.3</text>
+          <text x="0" y="86" font-size="14" fill="#151515">Acknowledge the influence of subsidies</text>
+          <rect x="0" y="93" width="119" height="16" fill="#c3cad3"/><rect x="119" y="93" width="338" height="16" fill="#34495e"/><text x="463" y="106" font-size="14" font-weight="600" fill="#151515">× 3.8</text>
+          <line x1="119" y1="45" x2="119" y2="65" stroke="#8a2c3b" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="119" y1="91" x2="119" y2="116" stroke="#8a2c3b" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="115" y="132" font-size="12.5" fill="#8a2c3b">×1: respondents without this view</text>
+        </svg>
+        <figcaption>How to read: respondents who see the use as green have 3.3 times higher odds of considering a purchase than the others. Odds ratios of the final model: 3.25 and 3.84.</figcaption>
+      </figure>
+      <p>Public subsidies thus appear as a lever for adoption, alongside environmental perception.</p>
+
+      <h2 id="s5">5. Limitations</h2>
+      <ul>
+        <li>Small, unrepresentative sample, mostly students and managers: the results do not generalise to the population.</li>
+        <li>A long questionnaire, which may have discouraged some respondents.</li>
+        <li>Stated intention, not observed purchase.</li>
+      </ul>
+
+    </div>
+  </div>
+<nav class="pager" aria-label="Other projects"><a class="prev" href="logicout.html"><span>← Previous project</span>Costs and emissions of short food supply chain logistics</a></nav>
+</article>
+
+<footer id="contact"><a href="../../cv/nathan-francois-cv-en.pdf">CV (PDF)</a><span class="sep"> · </span><a href="https://www.linkedin.com/in/nathanfrcs/">LinkedIn</a><span class="sep"> · </span><a href="mailto:contact@nathanfrancois.com">contact@nathanfrancois.com</a></footer>
+</div>
+<script data-goatcounter="https://nathanfrancois.goatcounter.com/count" async src="../../js/count.js"></script>
+</body>
+</html>
