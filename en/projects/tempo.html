@@ -43,7 +43,7 @@
     <ul>
       <li><b>Question.</b> Under EDF's Tempo tariff, a peak-hour kWh costs 4.4 times more on a red day than on a blue day. Does a household respond to this signal, at what times, and what does the response earn it?</li>
       <li><b>Result.</b> On a red day, the home cuts about a quarter of its peak-hour consumption compared with a comparable blue day (−1.1 kWh), mostly in the afternoon and evening. A white day makes no measurable difference. Part may be shifted to the night before: no energy saving is demonstrated.</li>
-      <li><b>Value.</b> Tempo costs about €71 a year less than the peak/off-peak tariff. Most of this gain comes from the low prices of blue days: the red-day response accounts for only about €17.</li>
+      <li><b>Value.</b> Over the year studied, Tempo cost about €99 less than the peak/off-peak tariff, subscription included (about €72 at current prices). Most of this gain comes from the low prices of blue days: the red-day response accounts for only about €16.</li>
       <li><b>Scope.</b> A single household, and a red-day effect whose size depends on the method: the results describe this home, not the population.</li>
     </ul>
   </section>
@@ -78,7 +78,7 @@
   <p>The case studied is a home heated by a Hitachi air-to-air heat pump with three indoor units, on the Tempo tariff, with a 6 kVA subscribed capacity. In the <span class="nw">2025-2026</span> winter, heating was controlled by hand, with close attention to the colours. In autumn 2026 it was automated (section 8).</p>
   <ul class="facts">
     <li><b>Home electricity meter</b>Average power per half hour, from August 2025 to 21 December 2026 (two days missing, one of them a red day), and meter readings by colour and period.</li>
-    <li><b>Public data</b>Tempo colour of each day (RTE); price schedule as of 1 August 2026.</li>
+    <li><b>Public data</b>Tempo colour of each day (RTE); successive price schedules (1 August 2025, 1 February 2026, 1 August 2026).</li>
     <li><b>Weather</b>Outdoor temperature from a nearby station.</li>
   </ul>
   <p>The unit of analysis is the Tempo day, from 6 am to 6 am. The <span class="nw">2025-2026</span> winter has 142 usable days: 85 blue, 36 white and 21 red. The meter measures the whole home: heating, cooking and other appliances combined.</p>
@@ -89,7 +89,7 @@
     <li><b>Comparing like with like.</b> Red days are colder and fall on weekdays. A linear regression isolates the effect of the colour at equal outdoor temperature and type of day (weekday, Saturday, Sunday), for each time slot and for the night before.</li>
     <li><b>Uncertainty.</b> 95% confidence intervals, corrected for dependence between consecutive days (Newey-West, 7 days). An interval that contains zero means no effect is demonstrated.</li>
     <li><b>Robustness.</b> The effect of a red day is re-estimated under six variants of the model.</li>
-    <li><b>Value.</b> Actual consumption over a full year (September 2025 to August 2026, 3,589 kWh) is costed under each tariff, at prices including tax as of 1 August 2026, then without the red-day response.</li>
+    <li><b>Value.</b> Actual consumption over a full year (September 2025 to August 2026, 3,589 kWh) is costed under each tariff, at the prices including tax in force in each period (schedules of 1 August 2025, 1 February 2026 and 1 August 2026), 6 kVA subscription included, then without the red-day response.</li>
   </ul>
 
   <h2 id="s4">4. Results</h2>
@@ -187,39 +187,40 @@
   </figure>
 
   <h2 id="s5">5. Economic value</h2>
-  <p><b>Tempo is the cheapest tariff for this home.</b> Over an actual year, consumption cost €586 under Tempo. The same consumption would have cost €658 under the peak/off-peak tariff and €718 under the Base tariff, a gain of about €71 and €132 a year.</p>
+  <p><b>Tempo is the cheapest tariff for this home.</b> Over an actual year, at the prices in force in each period, consumption cost €740 under Tempo, subscription included. The same consumption would have cost €840 under the peak/off-peak tariff and €887 under the Base tariff, a gain of about €99 and €146.</p>
+  <p><b>The gain also depends on the price schedule.</b> Prices changed twice during the year. For the same consumption, the gain over the peak/off-peak tariff would have been about €130 at August 2025 prices, and about €73 at the prices in force since February 2026 (€72 at current prices).</p>
   <figure>
-    <svg viewBox="0 0 640 196" role="img" aria-label="Annual cost of the same consumption: Base 718 euros, peak/off-peak 658, Tempo without red-day effort about 604, actual Tempo 586">
+    <svg viewBox="0 0 640 196" role="img" aria-label="Annual cost of the same consumption, prices in force in each period: Base 887 euros, peak/off-peak 840, Tempo without red-day response about 757, actual Tempo 740, subscription included">
     <text x="0" y="30" font-size="14" fill="#151515">Base</text>
     <rect x="300" y="14" width="270" height="22" rx="3" fill="#c3cad3"/>
-    <text x="578" y="30" font-size="14" fill="#151515" font-weight="600">€718</text>
+    <text x="578" y="30" font-size="14" fill="#151515" font-weight="600">€887</text>
     <text x="0" y="76" font-size="14" fill="#151515">Peak / off-peak</text>
-    <rect x="300" y="60" width="247" height="22" rx="3" fill="#c3cad3"/>
-    <text x="555" y="76" font-size="14" fill="#151515" font-weight="600">€658</text>
+    <rect x="300" y="60" width="256" height="22" rx="3" fill="#c3cad3"/>
+    <text x="564" y="76" font-size="14" fill="#151515" font-weight="600">€840</text>
     <text x="0" y="122" font-size="14" fill="#151515">Tempo, no red-day response</text>
-    <rect x="300" y="106" width="227" height="22" rx="3" fill="#c3cad3"/>
-    <text x="535" y="122" font-size="14" fill="#151515" font-weight="600">≈ €604</text>
+    <rect x="300" y="106" width="230" height="22" rx="3" fill="#c3cad3"/>
+    <text x="538" y="122" font-size="14" fill="#151515" font-weight="600">≈ €757</text>
     <text x="0" y="168" font-size="14" fill="#151515" font-weight="600">Tempo, actual consumption</text>
-    <rect x="300" y="152" width="220" height="22" rx="3" fill="#34495e"/>
-    <text x="528" y="168" font-size="14" fill="#151515" font-weight="600">€586</text>
+    <rect x="300" y="152" width="225" height="22" rx="3" fill="#34495e"/>
+    <text x="533" y="168" font-size="14" fill="#151515" font-weight="600">€740</text>
     </svg>
-    <figcaption>Annual cost of the same consumption by tariff, September 2025 to August 2026, 3,589 kWh (energy only, prices including tax as of 1 August 2026, subscriptions excluded). "No red-day response": simulation, €594 to €616 depending on the effect used.</figcaption>
+    <figcaption>Annual cost of the same consumption by tariff, September 2025 to August 2026, 3,589 kWh (prices including tax in force in each period, 6 kVA subscription included). "No red-day response": simulation, €747 to €768 depending on the effect used.</figcaption>
   </figure>
-  <p><b>The gain comes mainly from blue days.</b> With no response at all to red days, Tempo would still be about €54 cheaper than the peak/off-peak tariff. The red-day response earns only about €17 a year (€7 to €29 depending on the effect used). Peak hours on red days account for 1.8% of kWh but 8% of spending.</p>
+  <p><b>The gain comes mainly from blue days.</b> With no response at all to red days, Tempo would still be about €83 cheaper than the peak/off-peak tariff. The red-day response earns only about €16 a year (€7 to €27 depending on the effect used). Peak hours on red days account for 1.8% of kWh but 6% of the bill, subscription included.</p>
   <p><b>Cutting is not saving.</b> Night before and peak hours combined, the balance is +0.6 kWh (interval: −2.5 to +3.7): neither an energy saving nor extra consumption is demonstrated. What matters for the grid is when electricity is used, not how much.</p>
   <p><b>The response is likely but modest.</b> With a 16% price rise, nothing moves; at 4.4 times the price, the reduction is clear. Relative to the price rise, it corresponds to an elasticity of around −0.1 to −0.2.</p>
-  <p><b>The risk is asymmetric.</b> One extra peak-hour kWh on each red day costs about €16 a year and reduces the advantage over the peak/off-peak tariff by about €11. Beyond about 9 kWh per red day, Tempo becomes more expensive than the peak/off-peak tariff; this home uses 2.9. A home heated electrically during the day would quickly cross this threshold.</p>
+  <p><b>The risk is asymmetric.</b> At current prices, one extra peak-hour kWh on each red day costs about €16 a year and reduces the advantage over the peak/off-peak tariff by about €11. Beyond about 12 kWh per red day at the prices of the year studied (about 9 kWh at current prices), Tempo becomes more expensive than the peak/off-peak tariff; this home uses 2.9. A home heated electrically during the day would quickly cross this threshold.</p>
   <figure>
-    <svg viewBox="0 0 640 290" role="img" aria-label="Annual gain of Tempo over peak/off-peak by peak-hour consumption on a red day: 71 euros at the actual 2.9 kWh, zero around 9 kWh, negative beyond">
+    <svg viewBox="0 0 640 290" role="img" aria-label="Annual gain of Tempo over peak/off-peak by peak-hour consumption on a red day: 99 euros at the actual 2.9 kWh, zero around 12 kWh at the prices of the year studied, around 9 kWh at current prices">
     <g font-size="13" fill="#5f5f5f">
-    <line x1="70" y1="200.0" x2="610" y2="200.0" stroke="#e3e3e3"/>
-    <text x="62" y="204.0" text-anchor="end">−€50</text>
-    <line x1="70" y1="150.0" x2="610" y2="150.0" stroke="#151515" stroke-width="1.5"/>
-    <text x="62" y="154.0" text-anchor="end">0</text>
-    <line x1="70" y1="100.0" x2="610" y2="100.0" stroke="#e3e3e3"/>
-    <text x="62" y="104.0" text-anchor="end">+€50</text>
-    <line x1="70" y1="50.0" x2="610" y2="50.0" stroke="#e3e3e3"/>
-    <text x="62" y="54.0" text-anchor="end">+€100</text>
+    <line x1="70" y1="202.7" x2="610" y2="202.7" stroke="#e3e3e3"/>
+    <text x="62" y="206.7" text-anchor="end">−€50</text>
+    <line x1="70" y1="157.3" x2="610" y2="157.3" stroke="#151515" stroke-width="1.5"/>
+    <text x="62" y="161.3" text-anchor="end">0</text>
+    <line x1="70" y1="111.8" x2="610" y2="111.8" stroke="#e3e3e3"/>
+    <text x="62" y="115.8" text-anchor="end">+€50</text>
+    <line x1="70" y1="66.4" x2="610" y2="66.4" stroke="#e3e3e3"/>
+    <text x="62" y="70.4" text-anchor="end">+€100</text>
     <text x="70.0" y="252" text-anchor="middle">0</text>
     <text x="205.0" y="252" text-anchor="middle">4</text>
     <text x="340.0" y="252" text-anchor="middle">8</text>
@@ -227,13 +228,16 @@
     <text x="610.0" y="252" text-anchor="middle">16</text>
     <text x="340" y="276" text-anchor="middle">peak-hour kWh per red day</text>
     <text x="70" y="16">annual gain of Tempo</text></g>
-    <polyline points="70.0,45.6 137.5,68.2 205.0,90.9 272.5,113.6 340.0,136.2 407.5,158.9 475.0,181.6 542.5,204.3 610.0,226.9" fill="none" stroke="#34495e" stroke-width="2.5"/>
-    <circle cx="167.9" cy="79.0" r="6" fill="#8a2c3b"/>
-    <text x="179.9" y="71.0" font-size="13" fill="#151515" font-weight="600">2.9 kWh: ≈ €71 gain</text>
-    <line x1="380.5" y1="142.0" x2="380.5" y2="158.0" stroke="#151515" stroke-width="2"/>
-    <text x="388.5" y="140.0" font-size="13" fill="#151515">threshold ≈ 9 kWh</text>
+    <polyline points="70.0,61.7 137.5,82.3 205.0,102.9 272.5,123.5 340.0,144.1 407.5,164.7 475.0,186.0 542.5,206.0 610.0,226.6" fill="none" stroke="#8e98a3" stroke-width="2" stroke-dasharray="6 5"/>
+    <polyline points="70.0,39.2 137.5,58.3 205.0,77.4 272.5,96.5 340.0,115.6 407.5,134.7 475.0,153.8 542.5,172.9 610.0,192.0" fill="none" stroke="#34495e" stroke-width="2.5"/>
+    <text x="238.8" y="135.8" font-size="13" fill="#5f5f5f" text-anchor="end">current prices</text>
+    <text x="313.0" y="95.5" font-size="13" fill="#151515">prices of the year studied</text>
+    <circle cx="167.9" cy="67.3" r="6" fill="#8a2c3b"/>
+    <text x="179.9" y="59.3" font-size="13" fill="#151515" font-weight="600">2.9 kWh: ≈ €99 gain</text>
+    <line x1="481.8" y1="149.3" x2="481.8" y2="165.3" stroke="#151515" stroke-width="2"/>
+    <text x="489.8" y="147.3" font-size="13" fill="#151515">threshold ≈ 12 kWh</text>
     </svg>
-    <figcaption>Annual gain of Tempo over the peak/off-peak tariff, by peak-hour consumption on a red day, with the rest of consumption unchanged. Dot: actual level in the <span class="nw">2025-2026</span> winter (64 kWh over 22 days).</figcaption>
+    <figcaption>Annual gain of Tempo over the peak/off-peak tariff, by peak-hour consumption on a red day, with the rest of consumption unchanged. Solid line: prices in force in each period; dashed: current prices all year. Dot: actual level in the <span class="nw">2025-2026</span> winter (64 kWh over 22 days).</figcaption>
   </figure>
 
   <h2 id="s6">6. Second winter, early signs</h2>
@@ -256,7 +260,7 @@
     <li><b>Colours are not assigned at random.</b> The regression adjusts for temperature and day of the week, not for everything else.</li>
     <li><b>The whole home is measured</b>, not each appliance: it is impossible to say what was switched off or shifted. What the occupants say about their attention is testimony, not measurement.</li>
     <li><b>Second winter</b>: three red days so far, so no conclusion on whether the response wears off.</li>
-    <li><b>Prices</b>: Base and peak/off-peak prices are still to be confirmed against the official schedule. Subscriptions are excluded (almost identical at 6 kVA), and consumption is assumed to be the same under each tariff, whereas another tariff would have changed habits.</li>
+    <li><b>Prices</b>: the August 2026 schedule is EDF's official one. The February 2026 schedule comes from the regulated schedule published by a local distributor, the August 2025 one from a comparison site citing EDF. Consumption is assumed to be the same under each tariff, whereas another tariff would have changed habits.</li>
   </ul>
 
   <h2 id="s8">8. Automated heating control</h2>
@@ -276,7 +280,7 @@
   <h2 id="s9">9. Next steps</h2>
   <ol class="next">
     <li><b>End of season (March 2027).</b> Rerun the analysis with the 22 red days of the second winter: has the response worn off?</li>
-    <li><b>Prices.</b> Confirm Base and peak/off-peak prices against the official schedule.</li>
+    <li><b>Prices.</b> Find EDF's official August 2025 schedule.</li>
     <li><b>Heating.</b> Separate heating from the rest of consumption, if a dedicated meter is installed.</li>
   </ol>
   <p class="note">Tools<br>Measurement and control: Home Assistant, ESPHome.<br>Data analysis and regressions: Python (pandas, statsmodels).</p>
