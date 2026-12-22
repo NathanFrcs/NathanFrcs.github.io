@@ -11,3 +11,5 @@ Contact : contact@nathanfrancois.com
 ---
 
 Personal website of Nathan François, quantitative economist in energy, transport and environment. Selected work, background and CV, in French and English.
+
+Crédits : icônes Tabler Icons (licence MIT) ; logo R © The R Foundation (CC BY-SA 4.0). Les autres logos d'outils appartiennent à leurs propriétaires.

@@ -379,3 +379,36 @@ a.more:hover{text-decoration:underline}
 .pager a:hover span{text-decoration:none}
 @media(max-width:640px){.pager{flex-direction:column;gap:20px}.pager a{max-width:none}.pager a.next{text-align:left;margin-left:0}}
 .pager a,.pager a.next,.pager a.prev{padding:0;border:0;background:none}
+/* Encadrés du bas : icônes, pastilles, logos (22/12/2026) */
+.strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.strip{grid-template-columns:1fr}}
+.strip>div{justify-content:flex-start;padding:22px 22px 20px}
+.strip .ico{width:26px;height:26px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.strip .pills,.strip .tools{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
+.strip .pills{gap:6px}
+.strip .pills li{font-size:14px;line-height:1.2;padding:5px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--rule)}
+.strip .tools{gap:10px 4px}
+.strip .tools li{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;font-size:13px;color:var(--mute)}
+.strip .tools img{width:30px;height:30px;object-fit:contain;filter:grayscale(1);opacity:.65;transition:filter .2s ease,opacity .2s ease}
+.strip>div:hover .tools img{filter:none;opacity:1}
+@media(hover:none){.strip .tools img{filter:none;opacity:1}}
+.strip>div{padding:0;align-items:flex-start;text-align:left}
+.strip .pills,.strip .tools{justify-content:flex-start}
+.strip .tools{display:grid;grid-template-columns:repeat(3,64px);gap:12px 8px}
+.strip .tools li{width:auto}
+/* 22/12/2026 : encadrés centrés, sans icônes, logos en couleur */
+.strip>div{align-items:center;text-align:center}
+.strip .pills,.strip .tools{justify-content:center}
+.strip .tools img{filter:none;opacity:1;transition:transform .2s ease}
+.strip>div:hover .tools img{transform:none}
+.strip .tools li:hover img{transform:translateY(-3px) scale(1.12)}
+/* 22/12/2026 : encadrés colorés alignés sur la colonne (plus de débord à gauche et à droite) */
+.toc li.card.tint{margin:0;padding:30px 28px}
+@media(max-width:640px){.toc li.card.tint{padding:24px 18px}}
+/* 22/12/2026 : explication des méthodes au survol */
+.strip .pills li[data-tip]{position:relative;cursor:help;transition:border-color .15s ease,color .15s ease}
+.strip .pills li[data-tip]:hover,.strip .pills li[data-tip]:focus{border-color:var(--acc);color:var(--acc);outline:none}
+.strip .pills li[data-tip]::after{content:attr(data-tip);display:none;position:absolute;z-index:20;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:250px;padding:9px 12px;border-radius:8px;background:var(--ink);color:#fff;font-size:13.5px;line-height:1.4;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+.strip .pills li[data-tip]:hover::after,.strip .pills li[data-tip]:focus::after{display:block}
+@media(max-width:640px){.strip .pills{position:relative}.strip .pills li[data-tip]{position:static}.strip .pills li[data-tip]::after{left:0;right:0;width:auto;transform:none}}
