@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Household response to Tempo red days</title>
-<meta name="description" content="Personal project: measuring, from a home&#x27;s electricity meter, how a household responds to the prices of EDF&#x27;s Tempo tariff. Effect of a red day by time slot, shift to the night before, economic value of that response.">
+<title>Household demand response and load shifting under critical peak pricing (Tempo)</title>
+<meta name="description" content="Personal project: measuring, from a home&#x27;s electricity meter, how a household responds to the prices of EDF&#x27;s Tempo tariff. Red-day demand response by time slot, possible shift to the night before, economic value of that response.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -15,8 +15,8 @@
 <meta property="og:site_name" content="Nathan François">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://nathanfrancois.com/en/projects/tempo.html">
-<meta property="og:title" content="Household response to Tempo red days · Nathan François">
-<meta property="og:description" content="Personal project: measuring, from a home&#x27;s electricity meter, how a household responds to the prices of EDF&#x27;s Tempo tariff. Effect of a red day by time slot, shift to the night before, economic value of that response.">
+<meta property="og:title" content="Household demand response and load shifting under critical peak pricing (Tempo) · Nathan François">
+<meta property="og:description" content="Personal project: measuring, from a home&#x27;s electricity meter, how a household responds to the prices of EDF&#x27;s Tempo tariff. Red-day demand response by time slot, possible shift to the night before, economic value of that response.">
 <meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,15 +35,15 @@
 
 <article class="article">
   <a class="back" href="../index.html#work">← All work</a>
-  <h1>Household response to Tempo red days</h1>
+  <h1>Household demand response and load shifting under critical peak pricing (Tempo)</h1>
   <p class="meta">Personal project · two winters of measurements · December 2026 version, next update planned for late March 2027</p>
 
   <section class="summary card">
     <h2>Summary</h2>
     <ul>
       <li><b>Question.</b> Under EDF's Tempo tariff, a peak-hour kWh costs 4.4 times more on a red day than on a blue day. Does a household respond to this signal, at what times, and what does the response earn it?</li>
-      <li><b>Result.</b> On a red day, the home uses about a quarter less electricity in peak hours than on a comparable blue day (−1.1 kWh), mostly in the afternoon and evening. A white day makes no measurable difference. Part of the reduction is shifted to the night before.</li>
-      <li><b>Value.</b> Tempo costs about €71 a year less than the peak/off-peak tariff. Most of this gain comes from the low prices of blue days: the red-day effort accounts for only about €17.</li>
+      <li><b>Result.</b> On a red day, the home cuts about a quarter of its peak-hour consumption compared with a comparable blue day (−1.1 kWh), mostly in the afternoon and evening. A white day makes no measurable difference. Part may be shifted to the night before: no energy saving is demonstrated.</li>
+      <li><b>Value.</b> Tempo costs about €71 a year less than the peak/off-peak tariff. Most of this gain comes from the low prices of blue days: the red-day response accounts for only about €17.</li>
       <li><b>Scope.</b> A single household, and a red-day effect whose size depends on the method: the results describe this home, not the population.</li>
     </ul>
   </section>
@@ -53,6 +53,7 @@
     <div class="doc-body">
   <h2 id="s1">1. Question</h2>
   <p>EDF's Tempo tariff sets the price of a kWh according to the colour of the day and the time (off-peak from 10 pm to 6 am, peak from 6 am to 10 pm). RTE, the grid operator, announces the colour the day before, depending on expected pressure on the grid: 22 red days a year, on weekdays, between November and March. In peak hours, a kWh costs 16.54 cents on a blue day, 16% more on a white day, and 4.4 times more on a red day.</p>
+  <p>Tempo is a form of <b>critical peak pricing</b>: a small number of very expensive days, announced shortly beforehand, combined with peak and off-peak hours. It is not a price that follows the wholesale market hour by hour. The drop in consumption in response to this signal is <b>demand response</b>, here price-based. Consumption simply moved to other hours is <b>load shifting</b>: it saves no energy.</p>
   <figure>
     <svg viewBox="0 0 640 228" role="img" aria-label="Tempo price per kWh: blue 13.56 and 16.54; white 15.36 and 19.21; red 16.15 and 72.95 euro cents">
       <g font-size="14" fill="#151515">
@@ -88,11 +89,11 @@
     <li><b>Comparing like with like.</b> Red days are colder and fall on weekdays. A linear regression isolates the effect of the colour at equal outdoor temperature and type of day (weekday, Saturday, Sunday), for each time slot and for the night before.</li>
     <li><b>Uncertainty.</b> 95% confidence intervals, corrected for dependence between consecutive days (Newey-West, 7 days). An interval that contains zero means no effect is demonstrated.</li>
     <li><b>Robustness.</b> The effect of a red day is re-estimated under six variants of the model.</li>
-    <li><b>Value.</b> Actual consumption over a full year (September 2025 to August 2026, 3,589 kWh) is costed under each tariff, at prices including tax as of 1 August 2026, then without the red-day effort.</li>
+    <li><b>Value.</b> Actual consumption over a full year (September 2025 to August 2026, 3,589 kWh) is costed under each tariff, at prices including tax as of 1 August 2026, then without the red-day response.</li>
   </ul>
 
   <h2 id="s4">4. Results</h2>
-  <p><b>On a red day, peak-hour consumption falls by about a quarter.</b> At equal temperature and type of day, it is 1.1 kWh lower than on a blue day (95% interval: −1.8 to −0.3), against an average of 4.1 kWh. On a white day, the difference is +0.4 kWh (−0.4 to +1.1): no response is demonstrated.</p>
+  <p><b>On a red day, the home cuts about a quarter of its peak-hour consumption.</b> At equal temperature and type of day, it is 1.1 kWh lower than on a blue day (95% interval: −1.8 to −0.3), against an average of 4.1 kWh. On a white day, the difference is +0.4 kWh (−0.4 to +1.1): no response is demonstrated.</p>
   <figure>
     <svg viewBox="0 0 640 370" role="img" aria-label="Difference in consumption from a blue day, by time slot, with 95% intervals: red day −1.1 kWh over all peak hours, −0.4 between 2 pm and 6 pm, −0.6 between 6 pm and 10 pm; white day, no demonstrated effect">
     <g font-size="13" fill="#5f5f5f">
@@ -144,9 +145,9 @@
     </svg>
     <figcaption>Difference in consumption from a blue day, at equal temperature and type of day, by time slot. Dot: estimate; line: 95% confidence interval. <span class="nw">2025-2026</span> winter, 142 days, whole home.</figcaption>
   </figure>
-  <p><b>The effort is concentrated in the afternoon and evening.</b> Between 2 pm and 6 pm, the reduction reaches 0.4 kWh (−41%); between 6 pm and 10 pm, 0.6 kWh (−37%). Before 2 pm, nothing clear. The evening peak is also when the grid is under most pressure.</p>
-  <p><b>On the night before a red day, consumption rises by 3.3 kWh</b> (interval: +0.9 to +5.8). The home is preheated in off-peak hours, at the low price: part of the daytime reduction is therefore a shift, not an energy saving.</p>
-  <p><b>The result depends on the method.</b> Five variants out of six give a reduction of 1.0 to 1.4 kWh. The most demanding one, which compares days within the same month, gives only −0.4 kWh, and its interval contains zero. The likely reason: 12 of the 22 red days fell between 13 and 31 March, so the effect of the colour and that of the season are mixed. The reduction is likely; its size is uncertain.</p>
+  <p><b>The response is concentrated in the afternoon and evening.</b> Between 2 pm and 6 pm, the reduction reaches 0.4 kWh (−41%); between 6 pm and 10 pm, 0.6 kWh (−37%). Before 2 pm, nothing clear. The evening peak is also when the grid is under most pressure.</p>
+  <p><b>Part may be shifted to the night before.</b> On the night before a red day, consumption appears to rise by 1.7 kWh, which would fit with preheating in off-peak hours. But the interval (−1.5 to +4.8) contains zero: this shift is possible, not demonstrated.</p>
+  <p><b>The size depends on the method.</b> Five variants out of six give a reduction of 1.0 to 1.4 kWh. The most demanding one, which compares days within the same month, gives only −0.4 kWh, and its interval contains zero. The likely reason: 12 of the 22 red days fell between 13 and 31 March, so the effect of the colour and that of the season are mixed. The reduction is likely; its size is uncertain.</p>
   <figure>
     <svg viewBox="0 0 640 264" role="img" aria-label="Effect of a red day on peak-hour consumption under six methods: −1.0 to −1.4 kWh for five of them; −0.45 kWh, not significant, with a month effect">
     <g font-size="13" fill="#5f5f5f">
@@ -195,18 +196,19 @@
     <text x="0" y="76" font-size="14" fill="#151515">Peak / off-peak</text>
     <rect x="300" y="60" width="247" height="22" rx="3" fill="#c3cad3"/>
     <text x="555" y="76" font-size="14" fill="#151515" font-weight="600">€658</text>
-    <text x="0" y="122" font-size="14" fill="#151515">Tempo, no red-day effort</text>
+    <text x="0" y="122" font-size="14" fill="#151515">Tempo, no red-day response</text>
     <rect x="300" y="106" width="227" height="22" rx="3" fill="#c3cad3"/>
     <text x="535" y="122" font-size="14" fill="#151515" font-weight="600">≈ €604</text>
     <text x="0" y="168" font-size="14" fill="#151515" font-weight="600">Tempo, actual consumption</text>
     <rect x="300" y="152" width="220" height="22" rx="3" fill="#34495e"/>
     <text x="528" y="168" font-size="14" fill="#151515" font-weight="600">€586</text>
     </svg>
-    <figcaption>Annual cost of the same consumption by tariff, September 2025 to August 2026, 3,589 kWh (energy only, prices including tax as of 1 August 2026, subscriptions excluded). "No red-day effort": simulation, €594 to €616 depending on the effect used.</figcaption>
+    <figcaption>Annual cost of the same consumption by tariff, September 2025 to August 2026, 3,589 kWh (energy only, prices including tax as of 1 August 2026, subscriptions excluded). "No red-day response": simulation, €594 to €616 depending on the effect used.</figcaption>
   </figure>
-  <p><b>The gain comes mainly from blue days.</b> With no response at all to red days, Tempo would still be about €54 cheaper than the peak/off-peak tariff. The red-day effort earns only about €17 a year (€7 to €29 depending on the effect used). Peak hours on red days account for 1.8% of kWh but 8% of spending.</p>
-  <p><b>The response is real but modest.</b> With a 16% price rise, nothing moves; at 4.4 times the price, the reduction is clear. Relative to the price rise, it corresponds to an elasticity of around −0.1 to −0.2.</p>
-  <p><b>The risk is asymmetric.</b> Each extra peak-hour kWh per red day costs about €11 a year. Beyond about 9 kWh per red day, Tempo becomes more expensive than the peak/off-peak tariff; this home uses 2.9. A home heated electrically during the day would quickly cross this threshold.</p>
+  <p><b>The gain comes mainly from blue days.</b> With no response at all to red days, Tempo would still be about €54 cheaper than the peak/off-peak tariff. The red-day response earns only about €17 a year (€7 to €29 depending on the effect used). Peak hours on red days account for 1.8% of kWh but 8% of spending.</p>
+  <p><b>Cutting is not saving.</b> Night before and peak hours combined, the balance is +0.6 kWh (interval: −2.5 to +3.7): neither an energy saving nor extra consumption is demonstrated. What matters for the grid is when electricity is used, not how much.</p>
+  <p><b>The response is likely but modest.</b> With a 16% price rise, nothing moves; at 4.4 times the price, the reduction is clear. Relative to the price rise, it corresponds to an elasticity of around −0.1 to −0.2.</p>
+  <p><b>The risk is asymmetric.</b> One extra peak-hour kWh on each red day costs about €16 a year and reduces the advantage over the peak/off-peak tariff by about €11. Beyond about 9 kWh per red day, Tempo becomes more expensive than the peak/off-peak tariff; this home uses 2.9. A home heated electrically during the day would quickly cross this threshold.</p>
   <figure>
     <svg viewBox="0 0 640 290" role="img" aria-label="Annual gain of Tempo over peak/off-peak by peak-hour consumption on a red day: 71 euros at the actual 2.9 kWh, zero around 9 kWh, negative beyond">
     <g font-size="13" fill="#5f5f5f">
@@ -249,7 +251,8 @@
   <h2 id="s7">7. Limitations</h2>
   <ul>
     <li><b>A single household</b>, which chose Tempo and takes an interest in energy. Nothing can be generalised to the population.</li>
-    <li><b>The red-day effect is fragile</b>: with a month effect, it falls to −0.4 kWh and is no longer significant.</li>
+    <li><b>The red-day response is fragile</b>: with a month effect, it falls to −0.4 kWh and is no longer significant.</li>
+    <li><b>Demand response is estimated</b> by comparison with blue days, in the economic sense: it is not certified or sold on electricity markets.</li>
     <li><b>Colours are not assigned at random.</b> The regression adjusts for temperature and day of the week, not for everything else.</li>
     <li><b>The whole home is measured</b>, not each appliance: it is impossible to say what was switched off or shifted. What the occupants say about their attention is testimony, not measurement.</li>
     <li><b>Second winter</b>: three red days so far, so no conclusion on whether the response wears off.</li>
