@@ -41,10 +41,10 @@
   <section class="summary card">
     <h2>Résumé</h2>
     <ul>
-      <li><b>Question.</b> Avec l'option Tempo d'EDF, le kWh en heures pleines coûte 4,4 fois plus cher un jour rouge qu'un jour bleu. Un foyer réagit-il à ce signal, à quelles heures, et que lui rapporte cette réaction ?</li>
-      <li><b>Résultat.</b> Un jour rouge, le logement efface environ un quart de sa consommation en heures pleines par rapport à un jour bleu comparable (−1,1 kWh selon l'estimation principale), surtout l'après-midi et le soir. Un jour blanc, aucune baisse n'apparaît. Une partie est peut-être reportée sur la nuit d'avant : aucune économie d'énergie n'est démontrée.</li>
-      <li><b>Valeur.</b> Sur l'année étudiée, Tempo a coûté environ 99 € de moins que l'option heures pleines / heures creuses, abonnement compris (environ 72 € aux prix actuels). L'essentiel de ce gain vient des prix bas des jours bleus : l'effacement des jours rouges n'en explique qu'environ 16 €.</li>
-      <li><b>Portée.</b> Un seul foyer, et un effacement dont l'ampleur dépend de la méthode : les résultats décrivent ce logement, pas la population.</li>
+      <li><b>Question :</b> avec l'option Tempo d'EDF, le kWh en heures pleines coûte 4,4 fois plus cher un jour rouge qu'un jour bleu. Un foyer réagit-il à ce signal, à quelles heures, et que lui rapporte cette réaction ?</li>
+      <li><b>Résultat :</b> un jour rouge, le logement efface environ un quart de sa consommation en heures pleines par rapport à un jour bleu comparable (−1,1 kWh selon l'estimation principale), surtout l'après-midi et le soir. Un jour blanc, aucune baisse n'apparaît. Une partie est peut-être reportée sur la nuit d'avant : aucune économie d'énergie n'est démontrée.</li>
+      <li><b>Valeur :</b> sur l'année étudiée, Tempo a coûté environ 99 € de moins que l'option heures pleines / heures creuses, abonnement compris (environ 72 € aux prix actuels). L'essentiel de ce gain vient des prix bas des jours bleus : l'effacement des jours rouges n'en explique qu'environ 16 €.</li>
+      <li><b>Portée :</b> un seul foyer, et un effacement dont l'ampleur dépend de la méthode. Les résultats décrivent ce logement, pas la population.</li>
     </ul>
   </section>
 
@@ -106,14 +106,14 @@
   <h2 id="s3">3. Méthode</h2>
   <p>En résumé : comparer chaque jour blanc ou rouge à un jour bleu comparable, puis chiffrer ce que vaut l'écart.</p>
   <ul>
-    <li><b>Comparer ce qui est comparable.</b> Les jours rouges sont plus froids et tombent en semaine. Une régression linéaire estime l'écart lié à la couleur à température extérieure et type de jour égaux (semaine, samedi, dimanche), pour chaque plage horaire et pour la nuit précédente.</li>
-    <li><b>Incertitude.</b> Intervalles de confiance à 95 %, corrigés de la dépendance entre jours successifs (Newey-West, 7 jours). Un intervalle qui contient zéro signifie qu'aucun effet n'est démontré.</li>
-    <li><b>Robustesse.</b> L'effet d'un jour rouge est réestimé selon six variantes du modèle.</li>
-    <li><b>Valeur.</b> La consommation réelle d'une année entière (septembre 2025 à août 2026, 3 589 kWh) est valorisée dans chaque option tarifaire, aux prix TTC en vigueur à chaque période (grilles du 1<sup>er</sup> août 2025, du 1<sup>er</sup> février 2026 et du 1<sup>er</sup> août 2026), abonnement 6 kVA compris, puis sans l'effacement des jours rouges.</li>
+    <li><b>Comparer ce qui est comparable :</b> les jours rouges sont plus froids et tombent en semaine. Une régression linéaire estime l'écart lié à la couleur à température extérieure et type de jour égaux (semaine, samedi, dimanche), pour chaque plage horaire et pour la nuit précédente.</li>
+    <li><b>Incertitude :</b> intervalles de confiance à 95 %, corrigés de la dépendance entre jours successifs (Newey-West, 7 jours). Un intervalle qui contient zéro signifie qu'aucun effet n'est démontré.</li>
+    <li><b>Robustesse :</b> l'effet d'un jour rouge est réestimé selon six variantes du modèle.</li>
+    <li><b>Valeur :</b> la consommation réelle d'une année entière (septembre 2025 à août 2026, 3 589 kWh) est valorisée dans chaque option tarifaire, aux prix TTC en vigueur à chaque période (grilles du 1<sup>er</sup> août 2025, du 1<sup>er</sup> février 2026 et du 1<sup>er</sup> août 2026), abonnement 6 kVA compris, puis sans l'effacement des jours rouges.</li>
   </ul>
 
   <h2 id="s4">4. Résultats</h2>
-  <p><b>Un jour rouge, le logement efface environ un quart de sa consommation en heures pleines.</b> À température et type de jour égaux, elle est inférieure de 1,1 kWh à celle d'un jour bleu (intervalle à 95 % : −1,8 à −0,3), pour une moyenne de 4,1 kWh. Un jour blanc, l'écart est de +0,4 kWh (−0,4 à +1,1) : aucune réaction n'est démontrée.</p>
+  <p><b>Un jour rouge, le logement efface environ un quart de sa consommation en heures pleines :</b> à température et type de jour égaux, elle est inférieure de 1,1 kWh à celle d'un jour bleu (intervalle à 95 % : −1,8 à −0,3), pour une moyenne de 4,1 kWh. Un jour blanc, l'écart est de +0,4 kWh (−0,4 à +1,1) : aucune réaction n'est démontrée.</p>
   <figure>
     <svg class="large" viewBox="0 0 640 370" role="img" aria-label="Écart de consommation avec un jour bleu, par plage horaire, avec intervalles à 95 % : jour rouge −1,1 kWh sur toutes les heures pleines, −0,4 entre 14 h et 18 h, −0,6 entre 18 h et 22 h ; jour blanc sans baisse, +0,3 kWh entre 11 h et 14 h">
     <g font-size="13" fill="#5f5f5f">
@@ -236,9 +236,9 @@
     </svg>
     <figcaption>Écart de consommation avec un jour bleu, à température et type de jour égaux, par plage horaire. Point : estimation ; trait : intervalle de confiance à 95 %. Hiver <span class="nw">2025-2026</span>, 140 jours (température incomplète pour 2 des 142), tout le logement.</figcaption>
   </figure>
-  <p><b>L'effacement porte sur l'après-midi et le soir.</b> Entre 14 h et 18 h, la baisse atteint 0,4 kWh (−41 %) ; entre 18 h et 22 h, 0,6 kWh (−37 %). Avant 14 h, rien de net. Entre 11 h et 14 h, la consommation d'un jour blanc est même un peu plus élevée (+0,3 kWh) : cet écart va à l'inverse du signal et, isolé parmi une dizaine de comparaisons, il peut relever du hasard. La pointe du soir est aussi le moment où le réseau est le plus tendu.</p>
-  <p><b>Une partie est peut-être reportée sur la nuit d'avant.</b> La nuit qui précède un jour rouge, la consommation semble augmenter de 1,7 kWh, ce qui irait avec un préchauffage en heures creuses. Mais l'intervalle (−1,5 à +4,8) contient zéro : ce report est possible, pas démontré. Deux autres modèles donnent un report plus fort et significatif (+3,1 à +3,3 kWh) : là aussi, le résultat dépend de la méthode.</p>
-  <p><b>L'ampleur dépend de la méthode.</b> Cinq variantes sur six donnent une baisse de 1,0 à 1,4 kWh. La plus exigeante, qui compare les jours à l'intérieur d'un même mois, ne donne plus que −0,4 kWh, et l'intervalle contient zéro. Raison probable : 13 des 22 jours rouges sont tombés entre le 13 et le 31 mars, si bien que l'effet de la couleur et celui de la saison se mélangent. La baisse est probable ; son ampleur est incertaine.</p>
+  <p><b>L'effacement porte sur l'après-midi et le soir :</b> entre 14 h et 18 h, la baisse atteint 0,4 kWh (−41 %) ; entre 18 h et 22 h, 0,6 kWh (−37 %). Avant 14 h, rien de net. Entre 11 h et 14 h, la consommation d'un jour blanc est même un peu plus élevée (+0,3 kWh) : cet écart va à l'inverse du signal et, isolé parmi une dizaine de comparaisons, il peut relever du hasard. La pointe du soir est aussi le moment où le réseau est le plus tendu.</p>
+  <p><b>Une partie est peut-être reportée sur la nuit d'avant :</b> la nuit qui précède un jour rouge, la consommation semble augmenter de 1,7 kWh, ce qui irait avec un préchauffage en heures creuses. Mais l'intervalle (−1,5 à +4,8) contient zéro : ce report est possible, pas démontré. Deux autres modèles donnent un report plus fort et significatif (+3,1 à +3,3 kWh) : là aussi, le résultat dépend de la méthode.</p>
+  <p><b>L'ampleur dépend de la méthode :</b> cinq variantes sur six donnent une baisse de 1,0 à 1,4 kWh. La plus exigeante, qui compare les jours à l'intérieur d'un même mois, ne donne plus que −0,4 kWh, et l'intervalle contient zéro. Raison probable : 13 des 22 jours rouges sont tombés entre le 13 et le 31 mars, si bien que l'effet de la couleur et celui de la saison se mélangent. La baisse est probable ; son ampleur est incertaine.</p>
   <figure>
     <svg class="large" viewBox="0 0 640 264" role="img" aria-label="Effet d'un jour rouge sur les heures pleines selon six méthodes : de −1,0 à −1,4 kWh pour cinq d'entre elles ; −0,45 kWh, non significatif, avec un effet par mois">
     <g font-size="13" fill="#5f5f5f">
@@ -345,8 +345,8 @@
   </figure>
 
   <h2 id="s5">5. Valeur économique</h2>
-  <p><b>Tempo est l'option la moins chère pour ce logement.</b> Sur une année réelle, aux prix en vigueur à chaque période, la consommation a coûté 740 € avec Tempo, abonnement compris. La même consommation aurait coûté 840 € avec l'option heures pleines / heures creuses et 887 € avec l'option Base, soit un gain d'environ 99 € et 146 € (montants arrondis).</p>
-  <p><b>Le gain dépend aussi de la grille.</b> Les prix ont changé deux fois sur l'année. À consommation identique, le gain face à l'option heures pleines / heures creuses aurait été d'environ 130 € aux prix d'août 2025, et d'environ 73 € à ceux de février 2026 (72 € aux prix actuels).</p>
+  <p><b>Tempo est l'option la moins chère pour ce logement :</b> sur une année réelle, aux prix en vigueur à chaque période, la consommation a coûté 740 € avec Tempo, abonnement compris. La même consommation aurait coûté 840 € avec l'option heures pleines / heures creuses et 887 € avec l'option Base, soit un gain d'environ 99 € et 146 € (montants arrondis).</p>
+  <p><b>Le gain dépend aussi de la grille :</b> les prix ont changé deux fois sur l'année. À consommation identique, le gain face à l'option heures pleines / heures creuses aurait été d'environ 130 € aux prix d'août 2025, et d'environ 73 € à ceux de février 2026 (72 € aux prix actuels).</p>
   <figure>
     <svg class="large" viewBox="0 0 640 196" role="img" aria-label="Coût annuel de la même consommation, prix en vigueur à chaque période : Base 887 euros, heures pleines heures creuses 840, Tempo sans effacement les jours rouges 757 environ, Tempo réel 740, abonnement compris">
     <text x="0" y="30" font-size="14" fill="#151515">Base</text>
@@ -378,10 +378,10 @@
     </svg>
     <figcaption>Coût annuel de la même consommation selon l'option, septembre 2025 à août 2026, 3 589 kWh (prix TTC en vigueur à chaque période, abonnement 6 kVA compris). « Sans effacement les jours rouges » : simulation, de 747 à 768 € selon l'effet retenu.</figcaption>
   </figure>
-  <p><b>Le gain vient d'abord des jours bleus.</b> Sans aucune réaction aux jours rouges, Tempo resterait moins cher que l'option heures pleines / heures creuses d'environ 83 €. L'effacement des jours rouges ne rapporte qu'environ 16 € par an (de 7 à 27 € selon l'effet retenu). Les heures pleines des jours rouges pèsent 1,8 % des kWh, mais 6 % de la facture, abonnement compris.</p>
-  <p><b>Effacer n'est pas économiser.</b> Nuit d'avant et heures pleines réunies, le bilan est de +0,6 kWh (intervalle : −2,5 à +3,7) : aucune économie d'énergie n'est démontrée. Le signe du bilan dépend même de la méthode : hausse significative si l'on tient compte aussi du mois (+2,8 kWh ; intervalle : +0,4 à +5,1), baisse significative si l'on compte la nuit d'après au lieu de la nuit d'avant (−2,4 kWh ; −4,1 à −0,7). L'intérêt pour le réseau tient au moment de la consommation, pas à sa quantité.</p>
-  <p><b>La réaction est probable mais modeste.</b> À 16 % de hausse de prix, aucune baisse n'apparaît ; à 4,4 fois le prix, une baisse apparaît avec les six méthodes, mais elle n'est pas significative avec la plus exigeante. Rapportée à la hausse de prix, elle correspond à une élasticité de l'ordre de −0,1 à −0,2.</p>
-  <p><b>Le risque est asymétrique.</b> Aux prix actuels, un kWh de plus en heures pleines chaque jour rouge coûte environ 16 € par an et réduit d'environ 11 € l'avantage sur l'option heures pleines / heures creuses. Au-delà d'environ 12 kWh par jour rouge aux prix de l'année étudiée (environ 9 kWh aux prix actuels), Tempo devient plus cher que l'option heures pleines / heures creuses ; ce logement en consomme 2,9. Ce seuil est propre à ce logement ; un chauffage électrique en journée les jours rouges pourrait suffire à le franchir.</p>
+  <p><b>Le gain vient d'abord des jours bleus :</b> sans aucune réaction aux jours rouges, Tempo resterait moins cher que l'option heures pleines / heures creuses d'environ 83 €. L'effacement des jours rouges ne rapporte qu'environ 16 € par an (de 7 à 27 € selon l'effet retenu). Les heures pleines des jours rouges pèsent 1,8 % des kWh, mais 6 % de la facture, abonnement compris.</p>
+  <p><b>Effacer n'est pas économiser :</b> nuit d'avant et heures pleines réunies, le bilan est de +0,6 kWh (intervalle : −2,5 à +3,7). Aucune économie d'énergie n'est démontrée. Le signe du bilan dépend même de la méthode : hausse significative si l'on tient compte aussi du mois (+2,8 kWh ; intervalle : +0,4 à +5,1), baisse significative si l'on compte la nuit d'après au lieu de la nuit d'avant (−2,4 kWh ; −4,1 à −0,7). L'intérêt pour le réseau tient au moment de la consommation, pas à sa quantité.</p>
+  <p><b>La réaction est probable mais modeste :</b> à 16 % de hausse de prix, aucune baisse n'apparaît ; à 4,4 fois le prix, une baisse apparaît avec les six méthodes, mais elle n'est pas significative avec la plus exigeante. Rapportée à la hausse de prix, elle correspond à une élasticité de l'ordre de −0,1 à −0,2.</p>
+  <p><b>Le risque est asymétrique :</b> aux prix actuels, un kWh de plus en heures pleines chaque jour rouge coûte environ 16 € par an et réduit d'environ 11 € l'avantage sur l'option heures pleines / heures creuses. Au-delà d'environ 12 kWh par jour rouge aux prix de l'année étudiée (environ 9 kWh aux prix actuels), Tempo devient plus cher que l'option heures pleines / heures creuses ; ce logement en consomme 2,9. Ce seuil est propre à ce logement ; un chauffage électrique en journée les jours rouges pourrait suffire à le franchir.</p>
   <figure>
     <svg class="large" viewBox="0 0 640 290" role="img" aria-label="Gain annuel de Tempo face à l'option heures pleines heures creuses selon la consommation en heures pleines d'un jour rouge : 99 euros au niveau réel de 2,9 kWh, nul vers 12 kWh aux prix de l'année étudiée, vers 9 kWh aux prix actuels">
     <g font-size="13" fill="#5f5f5f">
@@ -455,7 +455,7 @@
     <li><b>Un seul foyer</b>, qui a choisi Tempo et s'intéresse à l'énergie. Rien n'est généralisable à la population.</li>
     <li><b>L'effacement est fragile</b> : avec un effet par mois, il tombe à −0,4 kWh et n'est plus significatif.</li>
     <li><b>Effacement estimé</b> par comparaison avec des jours bleus, au sens économique : ce n'est pas un effacement certifié ni vendu sur les marchés.</li>
-    <li><b>Les couleurs ne sont pas tirées au hasard.</b> La régression corrige la température et le jour de la semaine, pas tout le reste.</li>
+    <li><b>Les couleurs ne sont pas tirées au hasard :</b> la régression corrige la température et le jour de la semaine, pas tout le reste.</li>
     <li><b>Tout le logement est mesuré</b>, pas chaque appareil : impossible de dire ce qui a été éteint ou décalé. Ce que les occupants disent de leur attention est un témoignage, pas une mesure.</li>
     <li><b>Deuxième hiver</b> : trois jours rouges exploitables à ce stade, donc aucune conclusion sur une éventuelle usure de la réaction. Les jours rouges n'y sont plus choisis selon la même règle, ce qui complique la comparaison.</li>
     <li><b>Prix</b> : la grille d'août 2026 est la grille officielle d'EDF. Celle de février 2026 vient de la grille réglementée publiée par un distributeur local, celle d'août 2025 d'un comparateur citant EDF. La consommation est supposée la même dans chaque option, alors qu'un autre tarif aurait changé les habitudes.</li>
@@ -472,14 +472,14 @@
     <li><span class="d">6 décembre 2026</span><span class="t">Montée en température douce.</span></li>
     <li><span class="d">10 décembre 2026</span><span class="t">Stratégie actuelle, sans maintien en température pendant la journée.</span></li>
   </ol>
-  <p><b>Aucune économie n'est démontrée à ce stade.</b> Sur la même période des deux années (1<sup>er</sup> novembre – 20 décembre), à météo égale, le logement a consommé 1,1 kWh de plus par jour cet hiver que l'hiver précédent (intervalle : −0,4 à +2,7), soit 0,20 € de plus par jour (−0,03 à +0,42), sur 42 et 44 jours. Ces écarts ne sont pas significatifs ; seule la hausse en heures pleines l'est (+1,2 kWh par jour ; +0,1 à +2,3). Rien de cela ne peut être attribué à l'automatisation : les autres usages du logement ont augmenté dans le même temps, et le compteur ne permet pas de les séparer du chauffage. La stratégie actuelle fait à peu près jeu égal avec le pilotage manuel, mais sur sept jours seulement. L'avantage supposé de la montée douce n'est pas démontré non plus.</p>
+  <p><b>Aucune économie n'est démontrée à ce stade :</b> sur la même période des deux années (1<sup>er</sup> novembre – 20 décembre), à météo égale, le logement a consommé 1,1 kWh de plus par jour cet hiver que l'hiver précédent (intervalle : −0,4 à +2,7), soit 0,20 € de plus par jour (−0,03 à +0,42), sur 42 et 44 jours. Ces écarts ne sont pas significatifs ; seule la hausse en heures pleines l'est (+1,2 kWh par jour ; +0,1 à +2,3). Rien de cela ne peut être attribué à l'automatisation : les autres usages du logement ont augmenté dans le même temps, et le compteur ne permet pas de les séparer du chauffage. La stratégie actuelle fait à peu près jeu égal avec le pilotage manuel, mais sur sept jours seulement. L'avantage supposé de la montée douce n'est pas démontré non plus.</p>
   <p>L'hiver précédent, le pilotage manuel plaçait déjà les deux tiers de la consommation en heures creuses et limitait la consommation en heures pleines des jours rouges : il restait peu à gagner. L'intérêt de l'automatisation est surtout de protéger le gain de Tempo sans intervention quotidienne.</p>
 
   <h2 id="s9">9. À suivre</h2>
   <ol class="next">
-    <li><b>Fin de saison (mars 2027).</b> Refaire l'analyse avec les 22 jours rouges du deuxième hiver : la réaction s'est-elle usée ?</li>
-    <li><b>Prix.</b> Retrouver la grille officielle d'EDF d'août 2025.</li>
-    <li><b>Chauffage.</b> Séparer le chauffage du reste de la consommation, si un compteur dédié est installé.</li>
+    <li><b>Fin de saison (mars 2027) :</b> refaire l'analyse avec les 22 jours rouges du deuxième hiver. La réaction s'est-elle usée ?</li>
+    <li><b>Prix :</b> retrouver la grille officielle d'EDF d'août 2025.</li>
+    <li><b>Chauffage :</b> séparer le chauffage du reste de la consommation, si un compteur dédié est installé.</li>
   </ol>
   <p class="note">Outils<br>Mesure et pilotage : Home Assistant, ESPHome.<br>Analyse des données et régressions : Python.</p>
     </div>
