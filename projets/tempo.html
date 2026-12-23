@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Effacement et report de consommation d'un foyer sous un tarif à pointe mobile (option Tempo)</title>
-<meta name="description" content="Projet personnel : mesure, à partir du compteur électrique d'un logement, de la réaction d'un foyer aux prix de l'option Tempo. Effacement un jour rouge par plage horaire, report éventuel sur la nuit, valeur économique de cet effacement.">
+<title>Effacement en option Tempo</title>
+<meta name="description" content="Projet personnel : réaction d'un foyer aux prix de l'option Tempo, mesurée au compteur. Effacement les jours rouges, report éventuel, valeur économique.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://nathanfrancois.com/projets/tempo.html">
 <meta property="og:title" content="Effacement et report de consommation d'un foyer sous un tarif à pointe mobile (option Tempo) · Nathan François">
-<meta property="og:description" content="Projet personnel : mesure, à partir du compteur électrique d'un logement, de la réaction d'un foyer aux prix de l'option Tempo. Effacement un jour rouge par plage horaire, report éventuel sur la nuit, valeur économique de cet effacement.">
+<meta property="og:description" content="Projet personnel : réaction d'un foyer aux prix de l'option Tempo, mesurée au compteur. Effacement les jours rouges, report éventuel, valeur économique.">
 <meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <link rel="preload" href="../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/fonts.css?v=1">
-<link rel="stylesheet" href="../css/site.css?v=v3c">
+<link rel="stylesheet" href="../css/site.css?v=v3d">
 </head>
 <body>
 <div class="wrap">
@@ -65,7 +65,7 @@
         <text x="0" y="202">Rouge, heures pleines</text><rect x="190" y="189" width="420" height="18" fill="#34495e"/><text x="602" y="203" text-anchor="end" fill="#fff">72,95</text>
       </g>
     </svg>
-    <figcaption>Prix du kWh de l'option Tempo utilisés dans l'étude, en centimes d'euro.</figcaption>
+    <figcaption>Prix du kWh de l'option Tempo depuis le 1<sup>er</sup> août 2026, en centimes d'euro TTC. Les coûts de la section 5 tiennent compte des trois grilles successives.</figcaption>
   </figure>
   <p>Trois questions :</p>
   <ul>
@@ -147,7 +147,7 @@
   </figure>
   <p><b>L'effacement porte sur l'après-midi et le soir.</b> Entre 14 h et 18 h, la baisse atteint 0,4 kWh (−41 %) ; entre 18 h et 22 h, 0,6 kWh (−37 %). Avant 14 h, rien de net. La pointe du soir est aussi le moment où le réseau est le plus tendu.</p>
   <p><b>Une partie est peut-être reportée sur la nuit d'avant.</b> La nuit qui précède un jour rouge, la consommation semble augmenter de 1,7 kWh, ce qui irait avec un préchauffage en heures creuses. Mais l'intervalle (−1,5 à +4,8) contient zéro : ce report est possible, pas démontré.</p>
-  <p><b>L'ampleur dépend de la méthode.</b> Cinq variantes sur six donnent une baisse de 1,0 à 1,4 kWh. La plus exigeante, qui compare les jours à l'intérieur d'un même mois, ne donne plus que −0,4 kWh, et l'intervalle contient zéro. Raison probable : 12 des 22 jours rouges sont tombés entre le 13 et le 31 mars, si bien que l'effet de la couleur et celui de la saison se mélangent. La baisse est probable ; son ampleur est incertaine.</p>
+  <p><b>L'ampleur dépend de la méthode.</b> Cinq variantes sur six donnent une baisse de 1,0 à 1,4 kWh. La plus exigeante, qui compare les jours à l'intérieur d'un même mois, ne donne plus que −0,4 kWh, et l'intervalle contient zéro. Raison probable : 13 des 22 jours rouges sont tombés entre le 13 et le 31 mars, si bien que l'effet de la couleur et celui de la saison se mélangent. La baisse est probable ; son ampleur est incertaine.</p>
   <figure>
     <svg viewBox="0 0 640 264" role="img" aria-label="Effet d'un jour rouge sur les heures pleines selon six méthodes : de −1,0 à −1,4 kWh pour cinq d'entre elles ; −0,45 kWh, non significatif, avec un effet par mois">
     <g font-size="13" fill="#5f5f5f">
@@ -187,7 +187,7 @@
   </figure>
 
   <h2 id="s5">5. Valeur économique</h2>
-  <p><b>Tempo est l'option la moins chère pour ce logement.</b> Sur une année réelle, aux prix en vigueur à chaque période, la consommation a coûté 740 € avec Tempo, abonnement compris. La même consommation aurait coûté 840 € avec l'option heures pleines / heures creuses et 887 € avec l'option Base, soit un gain d'environ 99 € et 146 €.</p>
+  <p><b>Tempo est l'option la moins chère pour ce logement.</b> Sur une année réelle, aux prix en vigueur à chaque période, la consommation a coûté 740 € avec Tempo, abonnement compris. La même consommation aurait coûté 840 € avec l'option heures pleines / heures creuses et 887 € avec l'option Base, soit un gain d'environ 99 € et 146 € (montants arrondis).</p>
   <p><b>Le gain dépend aussi de la grille.</b> Les prix ont changé deux fois sur l'année. À consommation identique, le gain face à l'option heures pleines / heures creuses aurait été d'environ 130 € aux prix d'août 2025, et d'environ 73 € aux prix en vigueur depuis février 2026 (72 € aux prix actuels).</p>
   <figure>
     <svg viewBox="0 0 640 196" role="img" aria-label="Coût annuel de la même consommation, prix en vigueur à chaque période : Base 887 euros, heures pleines heures creuses 840, Tempo sans effacement les jours rouges 757 environ, Tempo réel 740, abonnement compris">
@@ -241,7 +241,8 @@
   </figure>
 
   <h2 id="s6">6. Deuxième hiver, premiers signes</h2>
-  <p>Jusqu'au 20 décembre 2026, le logement consomme plus en heures pleines quelle que soit la couleur. Les occupants disent cuisiner davantage, avoir plus d'appareils et faire moins attention aux couleurs ; le compteur va dans ce sens. Le jour rouge reste en dessous du jour bleu, malgré des journées bien plus froides : l'effort relatif n'a pas disparu. Avec trois jours rouges seulement, aucune conclusion n'est possible avant la fin de l'hiver.</p>
+  <p>Jusqu'au 20 décembre 2026, le logement consomme plus en heures pleines quelle que soit la couleur. Les occupants disent cuisiner davantage, avoir plus d'appareils et faire moins attention aux couleurs ; le compteur va dans ce sens. Le jour rouge reste en dessous du jour bleu, malgré des journées bien plus froides : l'effacement n'a pas disparu. Avec trois jours rouges seulement, aucune conclusion n'est possible avant la fin de l'hiver.</p>
+  <p>La règle a aussi changé entre les deux hivers. Depuis le 1<sup>er</sup> novembre 2026, les jours rouges sont les jours de pointe du mécanisme de capacité, avec un minimum et un maximum par mois et sans les 24 et 31 décembre (<a href="https://www.cre.fr/fileadmin/Documents/Deliberations/2026/261021_2026-189_algorithme_de_tirage_jours_Tempo.pdf" target="_blank" rel="noopener">délibération de la CRE du 21 octobre 2026</a>). L'un des motifs est la série de 13 jours rouges de mars 2026, qui n'étaient pas des jours de forte consommation résiduelle (consommation nette des énergies renouvelables).</p>
   <table class="data">
     <thead><tr><th>Heures pleines, kWh par jour</th><th>Hiver <span class="nw">2025-2026</span></th><th>Hiver <span class="nw">2026-2027</span>, jusqu'au 20 décembre</th></tr></thead>
     <tbody>
@@ -259,7 +260,7 @@
     <li><b>Effacement estimé</b> par comparaison avec des jours bleus, au sens économique : ce n'est pas un effacement certifié ni vendu sur les marchés.</li>
     <li><b>Les couleurs ne sont pas tirées au hasard.</b> La régression corrige la température et le jour de la semaine, pas tout le reste.</li>
     <li><b>Tout le logement est mesuré</b>, pas chaque appareil : impossible de dire ce qui a été éteint ou décalé. Ce que les occupants disent de leur attention est un témoignage, pas une mesure.</li>
-    <li><b>Deuxième hiver</b> : trois jours rouges à ce stade, donc aucune conclusion sur une éventuelle usure de la réaction.</li>
+    <li><b>Deuxième hiver</b> : trois jours rouges à ce stade, donc aucune conclusion sur une éventuelle usure de la réaction. Les jours rouges n'y sont plus choisis selon la même règle, ce qui complique la comparaison.</li>
     <li><b>Prix</b> : la grille d'août 2026 est la grille officielle d'EDF. Celle de février 2026 vient de la grille réglementée publiée par un distributeur local, celle d'août 2025 d'un comparateur citant EDF. La consommation est supposée la même dans chaque option, alors qu'un autre tarif aurait changé les habitudes.</li>
   </ul>
 

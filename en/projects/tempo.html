@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Household demand response and load shifting under critical peak pricing (Tempo)</title>
-<meta name="description" content="Personal project: measuring, from a home&#x27;s electricity meter, how a household responds to the prices of EDF&#x27;s Tempo tariff. Red-day demand response by time slot, possible shift to the night before, economic value of that response.">
+<title>Tempo tariff demand response</title>
+<meta name="description" content="Personal project: how a household responds to EDF&#x27;s Tempo prices, measured at the meter. Red-day response, possible shift to the night, economic value.">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://nathanfrancois.com/en/projects/tempo.html">
 <meta property="og:title" content="Household demand response and load shifting under critical peak pricing (Tempo) · Nathan François">
-<meta property="og:description" content="Personal project: measuring, from a home&#x27;s electricity meter, how a household responds to the prices of EDF&#x27;s Tempo tariff. Red-day demand response by time slot, possible shift to the night before, economic value of that response.">
+<meta property="og:description" content="Personal project: how a household responds to EDF&#x27;s Tempo prices, measured at the meter. Red-day response, possible shift to the night, economic value.">
 <meta property="og:image" content="https://nathanfrancois.com/img/apercu-partage-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/fonts.css?v=1">
-<link rel="stylesheet" href="../../css/site.css?v=v3c">
+<link rel="stylesheet" href="../../css/site.css?v=v3d">
 </head>
 <body>
 <div class="wrap">
@@ -65,7 +65,7 @@
         <text x="0" y="202">Red, peak</text><rect x="190" y="189" width="420" height="18" fill="#34495e"/><text x="602" y="203" text-anchor="end" fill="#fff">72.95</text>
       </g>
     </svg>
-    <figcaption>Tempo prices per kWh used in the study, in euro cents.</figcaption>
+    <figcaption>Tempo prices per kWh since 1 August 2026, in euro cents, including tax. The costs in section 5 use the three successive schedules.</figcaption>
   </figure>
   <p>Three questions:</p>
   <ul>
@@ -147,7 +147,7 @@
   </figure>
   <p><b>The response is concentrated in the afternoon and evening.</b> Between 2 pm and 6 pm, the reduction reaches 0.4 kWh (−41%); between 6 pm and 10 pm, 0.6 kWh (−37%). Before 2 pm, nothing clear. The evening peak is also when the grid is under most pressure.</p>
   <p><b>Part may be shifted to the night before.</b> On the night before a red day, consumption appears to rise by 1.7 kWh, which would fit with preheating in off-peak hours. But the interval (−1.5 to +4.8) contains zero: this shift is possible, not demonstrated.</p>
-  <p><b>The size depends on the method.</b> Five variants out of six give a reduction of 1.0 to 1.4 kWh. The most demanding one, which compares days within the same month, gives only −0.4 kWh, and its interval contains zero. The likely reason: 12 of the 22 red days fell between 13 and 31 March, so the effect of the colour and that of the season are mixed. The reduction is likely; its size is uncertain.</p>
+  <p><b>The size depends on the method.</b> Five variants out of six give a reduction of 1.0 to 1.4 kWh. The most demanding one, which compares days within the same month, gives only −0.4 kWh, and its interval contains zero. The likely reason: 13 of the 22 red days fell between 13 and 31 March, so the effect of the colour and that of the season are mixed. The reduction is likely; its size is uncertain.</p>
   <figure>
     <svg viewBox="0 0 640 264" role="img" aria-label="Effect of a red day on peak-hour consumption under six methods: −1.0 to −1.4 kWh for five of them; −0.45 kWh, not significant, with a month effect">
     <g font-size="13" fill="#5f5f5f">
@@ -187,7 +187,7 @@
   </figure>
 
   <h2 id="s5">5. Economic value</h2>
-  <p><b>Tempo is the cheapest tariff for this home.</b> Over an actual year, at the prices in force in each period, consumption cost €740 under Tempo, subscription included. The same consumption would have cost €840 under the peak/off-peak tariff and €887 under the Base tariff, a gain of about €99 and €146.</p>
+  <p><b>Tempo is the cheapest tariff for this home.</b> Over an actual year, at the prices in force in each period, consumption cost €740 under Tempo, subscription included. The same consumption would have cost €840 under the peak/off-peak tariff and €887 under the Base tariff, a gain of about €99 and €146 (rounded amounts).</p>
   <p><b>The gain also depends on the price schedule.</b> Prices changed twice during the year. For the same consumption, the gain over the peak/off-peak tariff would have been about €130 at August 2025 prices, and about €73 at the prices in force since February 2026 (€72 at current prices).</p>
   <figure>
     <svg viewBox="0 0 640 196" role="img" aria-label="Annual cost of the same consumption, prices in force in each period: Base 887 euros, peak/off-peak 840, Tempo without red-day response about 757, actual Tempo 740, subscription included">
@@ -241,7 +241,8 @@
   </figure>
 
   <h2 id="s6">6. Second winter, early signs</h2>
-  <p>Up to 20 December 2026, the home uses more electricity in peak hours whatever the colour. The occupants say they cook more, have more appliances and pay less attention to the colours; the meter points the same way. The red day remains below the blue day, despite much colder days: the relative effort has not disappeared. With only three red days, no conclusion is possible before the end of the winter.</p>
+  <p>Up to 20 December 2026, the home uses more electricity in peak hours whatever the colour. The occupants say they cook more, have more appliances and pay less attention to the colours; the meter points the same way. The red day remains below the blue day, despite much colder days: the response has not disappeared. With only three red days, no conclusion is possible before the end of the winter.</p>
+  <p>The rule also changed between the two winters. Since 1 November 2026, red days are the peak days of the French capacity mechanism, with a monthly minimum and maximum and excluding 24 and 31 December (<a href="https://www.cre.fr/fileadmin/Documents/Deliberations/2026/261021_2026-189_algorithme_de_tirage_jours_Tempo.pdf" target="_blank" rel="noopener">decision of the French energy regulator, CRE, 21 October 2026, in French</a>). One of the reasons is the run of 13 red days in March 2026, which were not days of high residual demand (demand net of renewables).</p>
   <table class="data">
     <thead><tr><th>Peak hours, kWh per day</th><th><span class="nw">2025-2026</span> winter</th><th><span class="nw">2026-2027</span> winter, up to 20 December</th></tr></thead>
     <tbody>
@@ -259,7 +260,7 @@
     <li><b>Demand response is estimated</b> by comparison with blue days, in the economic sense: it is not certified or sold on electricity markets.</li>
     <li><b>Colours are not assigned at random.</b> The regression adjusts for temperature and day of the week, not for everything else.</li>
     <li><b>The whole home is measured</b>, not each appliance: it is impossible to say what was switched off or shifted. What the occupants say about their attention is testimony, not measurement.</li>
-    <li><b>Second winter</b>: three red days so far, so no conclusion on whether the response wears off.</li>
+    <li><b>Second winter</b>: three red days so far, so no conclusion on whether the response wears off. Red days are no longer chosen under the same rule, which complicates the comparison.</li>
     <li><b>Prices</b>: the August 2026 schedule is EDF's official one. The February 2026 schedule comes from the regulated schedule published by a local distributor, the August 2025 one from a comparison site citing EDF. Consumption is assumed to be the same under each tariff, whereas another tariff would have changed habits.</li>
   </ul>
 
