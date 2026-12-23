@@ -49,10 +49,10 @@
   </section>
 
   <div class="doc">
-    <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Objectif</a></li><li><a href="#s2">2. Méthode de calcul</a></li><li><a href="#s3">3. Usages</a></li><li><a href="#s4">4. Conduite du projet</a></li></ol></nav>
+    <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Objectif</a></li><li><a href="#s2">2. Méthode de calcul</a></li><li><a href="#s3">3. Usages</a></li><li><a href="#s4">4. Limites</a></li><li><a href="#s5">5. Conduite du projet</a></li></ol></nav>
     <div class="doc-body">
   <h2 id="s1">1. Objectif</h2>
-  <p>Le coût d'un véhicule est presque toujours ramené au prix du carburant. Or l'entretien, l'assurance et surtout la perte de valeur pèsent autant, voire davantage. Le Plein rassemble ces postes pour donner un coût au kilomètre complet, comparable d'un véhicule à l'autre et situé face à des repères : véhicule moyen en France et barème kilométrique fiscal.</p>
+  <p>Le coût d'un véhicule est presque toujours ramené au prix du carburant. Or l'entretien, l'assurance et la perte de valeur en représentent aussi une part importante. Le Plein rassemble ces postes pour approcher le <b>coût total de possession</b>, ramené au kilomètre, comparable d'un véhicule à l'autre et situé face à des repères : véhicule moyen en France et barème kilométrique fiscal.</p>
   <div class="shots">
     <figure><img class="shot" src="../img/le-plein/cout-possession-app.png?v=2" width="450" height="850" alt="Écran du coût de possession : coût au kilomètre, comparaison avec la moyenne française et répartition par poste (données de démonstration)" loading="lazy"><figcaption>Coût de possession et répartition par poste (données de démonstration).</figcaption></figure>
     <figure><img class="shot" src="../img/le-plein/consommation-app.png?v=2" width="450" height="935" alt="Écran de consommation : chaque plein complet, tendance, moyenne et comparaison par saison (données de démonstration)" loading="lazy"><figcaption>Consommation par plein complet et par saison (données de démonstration).</figcaption></figure>
@@ -78,10 +78,17 @@
     <li>Partage des frais entre copropriétaires d'un véhicule et calcul du coût d'un trajet partagé.</li>
     <li>Rapport de vente en PDF : historique d'entretien, factures et coûts du véhicule.</li>
     <li>Import de l'historique depuis les applications Fuelio et Spritmonitor.</li>
-    <li>Installable sur l'écran d'accueil du téléphone (application web progressive) ; utilisable sans réseau : les données restent consultables, et un plein saisi dans une station sans couverture est gardé sur le téléphone puis envoyé plus tard.</li>
+    <li>Installable sur l'écran d'accueil du téléphone (application web progressive) ; utilisable sans réseau : les données restent consultables, et un plein saisi dans une station sans couverture est gardé sur le téléphone puis envoyé plus tard.</li>
   </ul>
 
-  <h2 id="s4">4. Conduite du projet</h2>
+  <h2 id="s4">4. Limites</h2>
+  <ul>
+    <li>La perte de valeur est estimée à partir de taux moyens par âge et par type de véhicule, pas du modèle précis. Une cote saisie ou le prix de revente réel la remplace.</li>
+    <li>Le coût ne compte ni les intérêts d'un crédit, ni ce qu'aurait rapporté l'argent immobilisé dans l'achat.</li>
+    <li>L'effet du superéthanol est mesuré sur les pleins d'un seul véhicule : il peut se confondre avec celui de la saison ou du type de trajet.</li>
+  </ul>
+
+  <h2 id="s5">5. Conduite du projet</h2>
   <p>L'application a été conçue à partir de besoins réels, puis améliorée en continu au fil des retours d'utilisation : environ 230 versions entre octobre et décembre 2026. Les calculs sont isolés et vérifiés par plus de 300 tests automatiques ; chaque nouvelle version n'est mise en service que si l'ensemble des tests réussit. L'interface est entièrement en français et pensée pour des utilisateurs non spécialistes.</p>
   <p class="note">Outils<br>Application : SvelteKit, TypeScript, application web progressive (PWA).<br>Données : PocketBase ; prix des carburants de l'Insee.<br>Hébergement : serveur personnel (Docker).</p>
     </div>

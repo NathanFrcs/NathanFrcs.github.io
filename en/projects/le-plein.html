@@ -49,10 +49,10 @@
   </section>
 
   <div class="doc">
-    <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Purpose</a></li><li><a href="#s2">2. Calculation method</a></li><li><a href="#s3">3. Uses</a></li><li><a href="#s4">4. Project management</a></li></ol></nav>
+    <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Purpose</a></li><li><a href="#s2">2. Calculation method</a></li><li><a href="#s3">3. Uses</a></li><li><a href="#s4">4. Limitations</a></li><li><a href="#s5">5. Project management</a></li></ol></nav>
     <div class="doc-body">
   <h2 id="s1">1. Purpose</h2>
-  <p>The cost of a vehicle is almost always reduced to the price of fuel. Yet maintenance, insurance and above all depreciation weigh as much, or more. Le Plein brings these items together to give a full cost per kilometre, comparable from one vehicle to another and set against benchmarks: the average vehicle in France and the French tax mileage allowance scale.</p>
+  <p>The cost of a vehicle is almost always reduced to the price of fuel. Yet maintenance, insurance and depreciation also account for a large share. Le Plein brings these items together to approximate the <b>total cost of ownership</b>, expressed per kilometre, comparable from one vehicle to another and set against benchmarks: the average vehicle in France and the French tax mileage allowance scale.</p>
   <div class="shots">
     <figure><img class="shot" src="../../img/le-plein/en/cout-possession-app-en.png" width="450" height="850" alt="Cost of ownership screen: cost per kilometre, comparison with the French average and breakdown by item (demo data)" loading="lazy"><figcaption>Cost of ownership and breakdown by item (demo data; screen text translated for this page).</figcaption></figure>
     <figure><img class="shot" src="../../img/le-plein/en/consommation-app-en.png" width="450" height="935" alt="Fuel economy screen: each full tank, trend, average and comparison by season (demo data)" loading="lazy"><figcaption>Fuel economy per full tank and by season (demo data; screen text translated for this page).</figcaption></figure>
@@ -81,7 +81,14 @@
     <li>Installable on the phone's home screen (progressive web app); usable without a network: data remain available, and a fill-up entered at a station with no coverage is kept on the phone and sent later.</li>
   </ul>
 
-  <h2 id="s4">4. Project management</h2>
+  <h2 id="s4">4. Limitations</h2>
+  <ul>
+    <li>Depreciation is estimated from average rates by age and type of vehicle, not from the exact model. An entered market value or the actual resale price replaces it.</li>
+    <li>The cost includes neither loan interest nor what the money tied up in the purchase could have earned.</li>
+    <li>The effect of E85 is measured on the fill-ups of a single vehicle: it may be confounded with that of the season or the type of trip.</li>
+  </ul>
+
+  <h2 id="s5">5. Project management</h2>
   <p>The application was designed from real needs, then improved continuously based on user feedback: about 230 versions between October and December 2026. The calculations are isolated and checked by more than 300 automated tests; each new version goes live only if all tests pass. The interface is entirely in French and designed for non-specialist users.</p>
   <p class="note">Tools<br>Application: SvelteKit, TypeScript, progressive web app (PWA).<br>Data: PocketBase; Insee fuel prices.<br>Hosting: personal server (Docker).</p>
     </div>

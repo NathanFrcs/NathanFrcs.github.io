@@ -41,7 +41,7 @@
   <section class="summary card">
     <h2>Résumé</h2>
     <ul>
-      <li><b>La question.</b> Après le scandale du diesel de 2015, les changements d'achat des ménages viennent-ils d'un diesel devenu plus cher à l'usage, ou d'un changement de ce qu'ils recherchent ?</li>
+      <li><b>La question.</b> Après le scandale du diesel de 2015, les changements d'achat des ménages s'expliquent-ils par le prix des véhicules, ou par un changement de ce qu'ils recherchent ?</li>
       <li>Vingt ans du panel Kantar Parc Auto harmonisés en une base unique. Le panel étant un échantillon, sa représentativité a été vérifiée en comparant ses volumes aux statistiques de l'ADEME.</li>
       <li>Une typologie des ménages en trois profils, apprise avant le Dieselgate et maintenue stable dans le temps.</li>
       <li>Un modèle de demande (logit de Berry, 1994) qui sépare l'effet du prix de celui des préférences, profil par profil.</li>
@@ -50,10 +50,10 @@
   </section>
 
   <div class="doc">
-    <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Données</a></li><li><a href="#s3">3. Typologie des ménages</a></li><li><a href="#s4">4. Modèle de demande</a></li><li><a href="#s5">5. Restitution et prolongements</a></li></ol></nav>
+    <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Données</a></li><li><a href="#s3">3. Typologie des ménages</a></li><li><a href="#s4">4. Modèle de demande</a></li><li><a href="#s5">5. Portée et limites</a></li><li><a href="#s6">6. Restitution et prolongements</a></li></ol></nav>
     <div class="doc-body">
       <h2 id="s1">1. Question</h2>
-      <p>En septembre 2015, le scandale des émissions des moteurs diesel a touché tout le marché automobile européen. L'étude cherche à comprendre comment les ménages français ont ajusté leurs achats dans les années suivantes, et à distinguer deux mécanismes : une réaction au prix, ou un changement de ce que les ménages recherchent dans un véhicule.</p>
+      <p>En septembre 2015, le scandale des émissions des moteurs diesel a touché tout le marché automobile européen. L'étude cherche à comprendre comment les ménages français ont ajusté leurs achats dans les années suivantes, et à distinguer deux mécanismes : une réaction au prix d'achat, ou un changement de ce que les ménages recherchent dans un véhicule.</p>
       <p>L'enjeu dépasse le diesel : la même démarche sert à anticiper la réponse des ménages aux politiques publiques (bonus-malus, zones à faibles émissions, prix des carburants).</p>
 
       <h2 id="s2">2. Données</h2>
@@ -94,17 +94,25 @@
       <p>La typologie est apprise sur l'année 2014, avant le scandale, puis appliquée telle quelle aux années suivantes : chaque foyer est rattaché au profil le plus proche. Les groupes restent ainsi comparables dans le temps, ce qui permet de suivre leurs choix avant et après 2015.</p>
 
       <h2 id="s4">4. Modèle de demande</h2>
-      <p>La question posée au modèle : à prix égal, le diesel est-il devenu moins attractif après 2015, et pour quels ménages ?</p>
+      <p>La question posée au modèle : à prix égal, le diesel est-il devenu moins attractif après 2015, et pour quels ménages ?</p>
       <p>Le modèle relie les parts de marché de chaque type de véhicule à son prix et à ses caractéristiques. Ces parts sont calculées pour chaque profil et chaque année, de 2014 à 2019. Un type de véhicule est défini par la marque, le segment, le carburant, la norme Euro et la classe de cylindrée.</p>
       <ul>
         <li>Logit agrégé (Berry, 1994) : inversion des parts de marché, puis estimation par doubles moindres carrés.</li>
         <li>Le prix est endogène : il reflète aussi des qualités que l'économètre n'observe pas. Il est donc instrumenté par la puissance et les émissions des véhicules concurrents du même segment, d'autres marques.</li>
         <li>Effets fixes d'année ; tests de pertinence et de validité des instruments (F de première étape, Sargan, Wu-Hausman) et vérification de la stabilité en retirant un instrument à la fois.</li>
-        <li>Une interaction entre le diesel et les périodes avant et après 2015 mesure l'évolution de l'attrait du diesel, à prix donné.</li>
+        <li>Une interaction entre le diesel et la période (<span class="nw">2014-2015</span>, <span class="nw">2016-2017</span>, <span class="nw">2018-2019</span>) mesure l'évolution de l'attrait du diesel, à prix donné.</li>
       </ul>
       <p>Les résultats chiffrés appartiennent à Renault Group et ne sont pas diffusés.</p>
 
-      <h2 id="s5">5. Restitution et prolongements</h2>
+      <h2 id="s5">5. Portée et limites</h2>
+      <ul>
+        <li><b>Une évolution, pas l'effet du seul scandale.</b> Tous les ménages ont connu le Dieselgate : il n'existe pas de groupe témoin. Après 2015, la fiscalité des carburants et les restrictions de circulation ont aussi changé.</li>
+        <li><b>Des profils liés au carburant.</b> La motorisation fait partie des critères de la typologie. La fixer en 2014 évite que les profils changent avec les achats étudiés, sans supprimer ce lien.</li>
+        <li><b>Un modèle simple.</b> Dans un logit agrégé, quand un véhicule perd de son attrait, ses acheteurs se reportent sur les autres en proportion de leurs parts de marché, même s'ils se ressemblent peu.</li>
+        <li><b>Des instruments indirects.</b> Ils reposent sur les caractéristiques des concurrents, faute de données sur les coûts de production.</li>
+      </ul>
+
+      <h2 id="s6">6. Restitution et prolongements</h2>
       <ul>
         <li>Tableaux de bord Power BI destinés aux directions stratégiques, et page de visualisation des profils utilisable sans logiciel statistique.</li>
         <li>Scripts R numérotés et documentés, avec une procédure pour intégrer l'année 2025 du panel.</li>

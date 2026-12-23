@@ -42,8 +42,8 @@
     <h2>Résumé</h2>
     <ul>
       <li>Base de 19 000 simulations de l'outil Logicout du Cerema, dont 887 retenues après nettoyage (535 utilisateurs distincts).</li>
-      <li>Un modèle statistique qui explique 93 % des écarts de coût entre tournées (R² de 0,93), vérifié par des arbres de décision.</li>
-      <li>À distance égale, le transport frigorifique augmente le coût d'environ 18 %, et chaque point de livraison supplémentaire d'environ 11 %.</li>
+      <li>Deux modèles statistiques, l'un sur le coût, l'autre sur les émissions. Dans les deux, la distance parcourue est le premier déterminant.</li>
+      <li>À distance et temps de travail égaux, le transport frigorifique augmente le coût d'une tournée d'environ 19 %, et chaque point de livraison supplémentaire d'environ 11 %.</li>
       <li>Les résultats sont traduits en recommandations concrètes pour les producteurs (matrice d'action).</li>
     </ul>
   </section>
@@ -59,37 +59,42 @@
       <p>Il s'agit de simulations déclarées par les utilisateurs et non de tournées observées : les résultats décrivent les situations simulées. Les données du Cerema ne sont pas diffusées.</p>
 
       <h2 id="s3">3. Méthode</h2>
-      <p>En résumé : repérer les caractéristiques des tournées qui vont ensemble, puis mesurer l'effet propre de chacune sur le coût et les émissions, à distance égale.</p>
+      <p>En résumé : repérer les caractéristiques des tournées qui vont ensemble, puis mesurer l'effet propre de chacune sur le coût et les émissions, les autres étant égales.</p>
       <ul>
         <li>Analyse exploratoire : analyse en composantes principales et corrélations entre les caractéristiques des tournées.</li>
-        <li>Régressions linéaires multiples en logarithmes sur le coût et sur les émissions, avec transformation de Box-Cox ; correction de l'autocorrélation des résidus.</li>
-        <li>Modèle avec interactions, sélectionné pas à pas selon le critère d'Akaike ; arbres de décision pour vérifier la hiérarchie des facteurs.</li>
-        <li>Matrice d'action pour traduire les résultats en recommandations aux producteurs.</li>
+        <li>Régressions linéaires multiples en logarithmes sur le coût et sur les émissions, avec estimations robustes et correction de l'autocorrélation des résidus. Le modèle de coût tient compte des kilomètres, des temps de manutention et de préparation, du froid, du nombre de points de livraison, du type de véhicule et de la norme Euro.</li>
+        <li>Modèle avec interactions, sélectionné pas à pas selon le critère d'Akaike.</li>
+        <li>Arbres de décision et matrice d'action, pour traduire les résultats en recommandations aux producteurs.</li>
       </ul>
 
       <h2 id="s4">4. Résultats</h2>
-      <p>Le modèle sur le coût explique l'essentiel des variations entre simulations (R² de 0,93). Le kilométrage reste le premier déterminant : 1 % de kilomètres en plus augmente le coût d'environ 0,6 %. À distance égale, deux facteurs ressortent nettement : le transport frigorifique et le nombre de points de livraison.</p>
+      <p><b>Coût.</b> Le kilométrage est le premier déterminant : 1 % de kilomètres en plus augmente le coût d'environ 0,6 %. À distance et temps de travail égaux, deux facteurs ressortent nettement : le transport frigorifique et le nombre de points de livraison. Le modèle reproduit 93 % des écarts de coût entre simulations (R² de 0,93), un niveau en partie attendu (voir les limites).</p>
 <figure>
-        <svg viewBox="0 0 640 140" role="img" aria-label="Effet sur le coût de la tournée : véhicule frigorifique +18 %, point de livraison supplémentaire +11 %, fourgonnette −6 %">
+        <svg viewBox="0 0 640 140" role="img" aria-label="Effet sur le coût de la tournée : véhicule frigorifique +19 %, point de livraison supplémentaire +11 %, fourgonnette −6 %">
           <line x1="300" y1="10" x2="300" y2="134" stroke="#151515"/>
           <g font-size="14" fill="#151515">
-          <text x="0" y="30">Véhicule frigorifique</text><rect x="300" y="17" width="216" height="18" fill="#34495e"/><text x="524" y="31">+18 %</text>
+          <text x="0" y="30">Véhicule frigorifique</text><rect x="300" y="17" width="228" height="18" fill="#34495e"/><text x="536" y="31">+19 %</text>
           <text x="0" y="70">Point de livraison en plus</text><rect x="300" y="57" width="132" height="18" fill="#34495e"/><text x="440" y="71">+11 %</text>
           <text x="0" y="110">Fourgonnette</text><rect x="228" y="97" width="72" height="18" fill="#c3cad3"/><text x="220" y="111" text-anchor="end">−6 %</text>
           </g>
         </svg>
-        <figcaption>Effet estimé sur le coût de la tournée pour le producteur, toutes choses égales par ailleurs.</figcaption>
+        <figcaption>Effet estimé sur le coût total de la tournée pour le producteur, toutes choses égales par ailleurs. Fourgonnette : par rapport à un fourgon.</figcaption>
       </figure>
-      <p>Les leviers les plus efficaces portent donc sur l'organisation des tournées, en particulier le nombre de points de livraison, et sur le recours au transport frigorifique.</p>
+      <p>Un point de livraison de plus augmente le coût total de la tournée, mais il permet aussi de répartir ce coût sur davantage de livraisons : le coût par livraison peut donc baisser.</p>
+      <p><b>Émissions.</b> Elles suivent presque exactement la distance : 1 % de kilomètres en plus augmente les émissions d'environ 1 %. À distance égale, un point de livraison supplémentaire n'ajoute qu'environ 1 %.</p>
+      <p><b>Recommandations.</b> Pour réduire le coût, la matrice d'action classe les leviers selon leur effet et leur facilité de mise en œuvre. En tête : couper le moteur à chaque arrêt, puis réduire les kilomètres et le temps de manutention par point de livraison, puis choisir un véhicule adapté au trajet. Se passer du froid réduirait nettement le coût, mais n'est possible que pour les produits qui n'en ont pas besoin.</p>
 
       <h2 id="s5">5. Limites</h2>
       <ul>
         <li>Les données sont des simulations déclarées : elles reflètent les hypothèses des utilisateurs de l'outil plus que des tournées mesurées.</li>
+        <li>L'outil calcule le coût à partir des caractéristiques mêmes que le modèle utilise : un R² élevé est donc en partie mécanique. L'intérêt du modèle est de classer les facteurs, pas de prédire le coût d'une tournée réelle.</li>
+        <li>Un même utilisateur a pu enregistrer plusieurs simulations, qui ne sont alors pas indépendantes les unes des autres.</li>
+        <li>Les émissions additionnent plusieurs gaz selon des pondérations discutables. L'effet de la norme Euro, qui en dépend fortement, n'est donc pas chiffré ici.</li>
         <li>Les utilisateurs de Logicout ne sont pas un échantillon représentatif des producteurs en circuit court.</li>
         <li>Les recommandations de la matrice d'action reposent sur des hypothèses à nuancer selon les filières.</li>
       </ul>
 
-      <p class="note">Outils<br>Analyse : R (régressions, analyse factorielle, arbres de décision).</p>
+      <p class="note">Outils<br>Analyse : R (régressions, analyse en composantes principales).</p>
     </div>
   </div>
 <nav class="pager" aria-label="Autres projets"><a class="prev" href="le-plein.html"><span>← Projet précédent</span>Le Plein : suivi du coût d'usage d'un véhicule</a><a class="next" href="vehicule-electrique.html"><span>Projet suivant →</span>Déterminants de l'achat d'un véhicule électrique</a></nav>

@@ -41,7 +41,7 @@
   <section class="summary card">
     <h2>Summary</h2>
     <ul>
-      <li><b>The question.</b> After the 2015 diesel scandal, do changes in household purchases come from diesel cars becoming more expensive to run, or from a change in what households look for?</li>
+      <li><b>The question.</b> After the 2015 diesel scandal, are changes in household purchases explained by vehicle prices, or by a change in what households look for?</li>
       <li>Twenty years of the Kantar Parc Auto panel harmonised into a single database. Since the panel is a sample, its representativeness was checked by comparing its volumes with ADEME statistics.</li>
       <li>A typology of households in three profiles, learned before Dieselgate and kept stable over time.</li>
       <li>A demand model (Berry's 1994 logit) that separates the effect of price from that of preferences, profile by profile.</li>
@@ -50,10 +50,10 @@
   </section>
 
   <div class="doc">
-    <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Data</a></li><li><a href="#s3">3. Household typology</a></li><li><a href="#s4">4. Demand model</a></li><li><a href="#s5">5. Reporting and next steps</a></li></ol></nav>
+    <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Data</a></li><li><a href="#s3">3. Household typology</a></li><li><a href="#s4">4. Demand model</a></li><li><a href="#s5">5. Scope and limitations</a></li><li><a href="#s6">6. Reporting and next steps</a></li></ol></nav>
     <div class="doc-body">
       <h2 id="s1">1. Question</h2>
-      <p>In September 2015, the diesel emissions scandal hit the entire European car market. The study seeks to understand how French households adjusted their purchases in the following years, and to distinguish two mechanisms: a response to price, or a change in what households look for in a vehicle.</p>
+      <p>In September 2015, the diesel emissions scandal hit the entire European car market. The study seeks to understand how French households adjusted their purchases in the following years, and to distinguish two mechanisms: a response to purchase price, or a change in what households look for in a vehicle.</p>
       <p>The issue goes beyond diesel: the same approach helps anticipate how households respond to public policies (bonus-malus scheme, low-emission zones, fuel prices).</p>
 
       <h2 id="s2">2. Data</h2>
@@ -100,11 +100,19 @@
         <li>Aggregate logit (Berry, 1994): inversion of market shares, then two-stage least squares estimation.</li>
         <li>Price is endogenous: it also reflects qualities the econometrician does not observe. It is therefore instrumented by the power and emissions of competing vehicles in the same segment, from other brands.</li>
         <li>Year fixed effects; tests of instrument relevance and validity (first-stage F, Sargan, Wu-Hausman), and a stability check dropping one instrument at a time.</li>
-        <li>An interaction between diesel and the periods before and after 2015 measures the change in the appeal of diesel, at a given price.</li>
+        <li>An interaction between diesel and the period (<span class="nw">2014-2015</span>, <span class="nw">2016-2017</span>, <span class="nw">2018-2019</span>) measures the change in the appeal of diesel, at a given price.</li>
       </ul>
       <p>The numerical results belong to Renault Group and are not disclosed.</p>
 
-      <h2 id="s5">5. Reporting and next steps</h2>
+      <h2 id="s5">5. Scope and limitations</h2>
+      <ul>
+        <li><b>A trend, not the effect of the scandal alone.</b> Every household lived through Dieselgate: there is no control group. After 2015, fuel taxation and traffic restrictions also changed.</li>
+        <li><b>Profiles linked to fuel type.</b> Fuel type is one of the criteria of the typology. Fixing it in 2014 prevents profiles from changing with the purchases under study, without removing this link.</li>
+        <li><b>A simple model.</b> In an aggregate logit, when a vehicle loses appeal, its buyers switch to the others in proportion to their market shares, even if they have little in common.</li>
+        <li><b>Indirect instruments.</b> They rely on competitors' characteristics, as no production cost data were available.</li>
+      </ul>
+
+      <h2 id="s6">6. Reporting and next steps</h2>
       <ul>
         <li>Power BI dashboards for strategy departments, and a profile visualisation page usable without statistical software.</li>
         <li>Numbered and documented R scripts, with a procedure to add the 2025 wave of the panel.</li>

@@ -42,8 +42,8 @@
     <h2>Summary</h2>
     <ul>
       <li>A database of 19,000 simulations from Cerema's Logicout tool, 887 of which were kept after cleaning (535 distinct users).</li>
-      <li>A statistical model that explains 93% of the cost differences between delivery rounds (R² of 0.93), checked with decision trees.</li>
-      <li>For the same distance, refrigerated transport raises cost by about 18%, and each additional delivery point by about 11%.</li>
+      <li>Two statistical models, one on cost, the other on emissions. In both, distance travelled is the main driver.</li>
+      <li>For the same distance and working time, refrigerated transport raises the cost of a round by about 19%, and each additional delivery point by about 11%.</li>
       <li>The results are turned into practical recommendations for producers (action matrix).</li>
     </ul>
   </section>
@@ -59,37 +59,42 @@
       <p>These are simulations entered by users, not observed delivery rounds: the results describe the simulated situations. Cerema's data are not disclosed.</p>
 
       <h2 id="s3">3. Method</h2>
-      <p>In short: identify which characteristics of delivery rounds go together, then measure the specific effect of each on cost and emissions, for the same distance.</p>
+      <p>In short: identify which characteristics of delivery rounds go together, then measure the specific effect of each on cost and emissions, the others being equal.</p>
       <ul>
         <li>Exploratory analysis: principal component analysis and correlations between the characteristics of the rounds.</li>
-        <li>Multiple linear regressions in logarithms on cost and on emissions, with a Box-Cox transformation; correction for residual autocorrelation.</li>
-        <li>Model with interactions, selected stepwise using the Akaike criterion; decision trees to check the ranking of factors.</li>
-        <li>Action matrix to turn the results into recommendations for producers.</li>
+        <li>Multiple linear regressions in logarithms on cost and on emissions, with robust estimation and a correction for residual autocorrelation. The cost model accounts for kilometres, handling and preparation time, refrigeration, number of delivery points, vehicle type and Euro standard.</li>
+        <li>Model with interactions, selected stepwise using the Akaike criterion.</li>
+        <li>Decision trees and an action matrix, to turn the results into recommendations for producers.</li>
       </ul>
 
       <h2 id="s4">4. Results</h2>
-      <p>The cost model explains most of the variation between simulations (R² of 0.93). Mileage remains the main driver: 1% more kilometres raises cost by about 0.6%. For the same distance, two factors clearly stand out: refrigerated transport and the number of delivery points.</p>
+      <p><b>Cost.</b> Mileage is the main driver: 1% more kilometres raises cost by about 0.6%. For the same distance and working time, two factors clearly stand out: refrigerated transport and the number of delivery points. The model reproduces 93% of the cost differences between simulations (R² of 0.93), a level that is partly to be expected (see limitations).</p>
 <figure>
-        <svg viewBox="0 0 640 140" role="img" aria-label="Effect on the cost of a delivery round: refrigerated vehicle +18%, additional delivery point +11%, small van −6%">
+        <svg viewBox="0 0 640 140" role="img" aria-label="Effect on the cost of a delivery round: refrigerated vehicle +19%, additional delivery point +11%, small van −6%">
           <line x1="300" y1="10" x2="300" y2="134" stroke="#151515"/>
           <g font-size="14" fill="#151515">
-          <text x="0" y="30">Refrigerated vehicle</text><rect x="300" y="17" width="216" height="18" fill="#34495e"/><text x="524" y="31">+18%</text>
+          <text x="0" y="30">Refrigerated vehicle</text><rect x="300" y="17" width="228" height="18" fill="#34495e"/><text x="536" y="31">+19%</text>
           <text x="0" y="70">Additional delivery point</text><rect x="300" y="57" width="132" height="18" fill="#34495e"/><text x="440" y="71">+11%</text>
           <text x="0" y="110">Small van</text><rect x="228" y="97" width="72" height="18" fill="#c3cad3"/><text x="220" y="111" text-anchor="end">−6%</text>
           </g>
         </svg>
-        <figcaption>Estimated effect on the cost of a delivery round for the producer, all else being equal.</figcaption>
+        <figcaption>Estimated effect on the total cost of a delivery round for the producer, all else being equal. Small van: compared with a standard van.</figcaption>
       </figure>
-      <p>The most effective levers therefore concern how rounds are organised, in particular the number of delivery points, and the use of refrigerated transport.</p>
+      <p>One more delivery point raises the total cost of the round, but it also spreads that cost over more deliveries: the cost per delivery may therefore fall.</p>
+      <p><b>Emissions.</b> They follow distance almost exactly: 1% more kilometres raises emissions by about 1%. For the same distance, an additional delivery point adds only about 1%.</p>
+      <p><b>Recommendations.</b> To reduce cost, the action matrix ranks levers by their effect and ease of implementation. At the top: switching off the engine at every stop, then reducing kilometres and handling time per delivery point, then choosing a vehicle suited to the route. Doing without refrigeration would clearly reduce cost, but is only possible for products that do not need it.</p>
 
       <h2 id="s5">5. Limitations</h2>
       <ul>
         <li>The data are user-entered simulations: they reflect the assumptions of the tool's users more than measured delivery rounds.</li>
+        <li>The tool computes cost from the very characteristics the model uses: a high R² is therefore partly mechanical. The model is useful for ranking factors, not for predicting the cost of an actual round.</li>
+        <li>The same user may have saved several simulations, which are then not independent of one another.</li>
+        <li>Emissions add up several gases using debatable weights. The effect of the Euro standard, which depends heavily on them, is therefore not quantified here.</li>
         <li>Logicout users are not a representative sample of short supply chain producers.</li>
         <li>The recommendations of the action matrix rest on assumptions that vary across sectors.</li>
       </ul>
 
-      <p class="note">Tools<br>Analysis: R (regressions, factor analysis, decision trees).</p>
+      <p class="note">Tools<br>Analysis: R (regressions, principal component analysis).</p>
     </div>
   </div>
 <nav class="pager" aria-label="Other projects"><a class="prev" href="le-plein.html"><span>← Previous project</span>Le Plein: tracking the running cost of a vehicle</a><a class="next" href="electric-vehicle.html"><span>Next project →</span>Determinants of electric vehicle purchase</a></nav>
