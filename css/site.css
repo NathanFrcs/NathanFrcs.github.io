@@ -383,6 +383,9 @@ a.more:hover{text-decoration:underline}
 .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.strip{grid-template-columns:1fr}}
+.strip:has(>div:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.strip:has(>div:nth-child(5):last-child)>div{grid-column:span 2}.strip:has(>div:nth-child(5):last-child)>div:nth-child(n+4){grid-column:span 3}
+@media(max-width:900px){.strip:has(>div:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.strip:has(>div:nth-child(5):last-child)>div,.strip:has(>div:nth-child(5):last-child)>div:nth-child(n+4){grid-column:auto}.strip:has(>div:nth-child(5):last-child)>div:last-child{grid-column:1/-1}}
+@media(max-width:560px){.strip:has(>div:nth-child(5):last-child){grid-template-columns:1fr}}
 .strip>div{justify-content:flex-start;padding:22px 22px 20px}
 .strip .ico{width:26px;height:26px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
 .strip .pills,.strip .tools{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
