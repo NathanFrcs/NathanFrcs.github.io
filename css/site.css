@@ -94,7 +94,9 @@ footer{border-top:1px solid var(--ink);padding:22px 0 48px;font-size:15px;color:
 .note{font-size:15px;color:var(--mute)}
 .toc h3 a{color:var(--ink);text-decoration:none}
 .toc h3 a:hover{text-decoration:underline}
-@media(max-width:640px){.article figure{overflow-x:auto}.article figure svg{min-width:540px}}
+.article figure svg.etroit{display:none}
+@media(max-width:640px){.article figure svg.large{display:none}.article figure svg.etroit{display:block}}
+.haut{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
 img.shot{display:block;width:100%;max-width:260px;height:auto;border:1px solid var(--rule);border-radius:14px}
 .article img.shot{max-width:340px}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start;margin:22px 0 8px}
@@ -102,14 +104,14 @@ img.shot{display:block;width:100%;max-width:260px;height:auto;border:1px solid v
 @media(max-width:640px){.shots{grid-template-columns:minmax(0,1fr)}}
 /* Pages projet : sommaire à gauche, texte sur le reste de la largeur */
 .doc{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;align-items:start;margin-top:12px}
-.side{position:sticky;top:24px;font-size:15px;padding-top:44px}
+.side{position:sticky;top:78px;font-size:15px;padding-top:44px}
 .side p{font:600 12.5px/1.2 "Source Sans 3",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .side ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
 .side li{margin:0}
 .side a{display:block;padding:5px 0 5px 14px;color:var(--mute);text-decoration:none;line-height:1.35}
 .side a:hover{color:var(--acc)}
 .doc-body>h2:first-child{margin-top:32px}
-.article h2{scroll-margin-top:20px}
+.article h2{scroll-margin-top:90px}
 @media(max-width:900px){.doc{grid-template-columns:minmax(0,1fr);gap:0}.side{display:none}}
 .article .facts{padding-left:0}
 .toc img.shot{max-width:220px}
@@ -422,3 +424,4 @@ a.more:hover{text-decoration:underline}
 .strip .tools li{flex-direction:row;gap:8px;width:auto;font-size:16px;line-height:26px;color:var(--ink)}
 .strip .tools img{width:22px;height:22px}
 @media(max-width:760px){.strip>div{grid-template-columns:minmax(0,1fr);row-gap:0}.strip>div>h4,.strip>div>:not(h4){grid-column:1;grid-row:auto}.strip>div>h4{margin-bottom:6px}.strip .tools{gap:10px 20px}}
+@media(max-width:360px){.top{flex-wrap:wrap;row-gap:4px}.top nav{margin-left:-5px}}

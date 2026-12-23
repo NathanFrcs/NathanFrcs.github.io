@@ -26,7 +26,7 @@
 <link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/fonts.css?v=1">
-<link rel="stylesheet" href="../../css/site.css?v=v3d">
+<link rel="stylesheet" href="../../css/site.css?v=v3e">
 </head>
 <body>
 <div class="wrap">
@@ -34,16 +34,16 @@
 <header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#work">Work</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a><a class="lang" href="../../projets/tempo.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></header>
 
 <article class="article">
-  <a class="back" href="../index.html#work">← All work</a>
+  <div class="haut"><a class="back" href="../index.html#work">← All work</a><a class="back" href="../../cv/nathan-francois-cv-en.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
   <h1>Household demand response and load shifting under critical peak pricing (Tempo)</h1>
   <p class="meta">Personal project · two winters of measurements · December 2026 version, next update planned for late March 2027</p>
 
   <section class="summary card">
     <h2>Summary</h2>
     <ul>
-      <li><b>Question.</b> Under EDF's Tempo tariff, a peak-hour kWh costs 4.4 times more on a red day than on a blue day. Does a household respond to this signal, at what times, and what does the response earn it?</li>
-      <li><b>Result.</b> On a red day, the home cuts about a quarter of its peak-hour consumption compared with a comparable blue day (−1.1 kWh), mostly in the afternoon and evening. On a white day, no reduction appears. Part may be shifted to the night before: no energy saving is demonstrated.</li>
-      <li><b>Value.</b> Over the year studied, Tempo cost about €99 less than the peak/off-peak tariff, subscription included (about €72 at current prices). Most of this gain comes from the low prices of blue days: the red-day response accounts for only about €16.</li>
+      <li><b>Question.</b> Under EDF's Tempo tariff, a peak-hour kWh costs 4.4 times as much on a red day as on a blue day. Does a household respond to this signal, at what times, and what does the response earn it?</li>
+      <li><b>Result.</b> On a red day, the home cuts about a quarter of its peak-hour consumption compared with a comparable blue day (−1.1 kWh according to the main estimate), mostly in the afternoon and evening. On a white day, no reduction appears. Part may be shifted to the night before: no energy saving is demonstrated.</li>
+      <li><b>Value.</b> Over the year studied, Tempo cost about €99 less than the peak/off-peak tariff, standing charge included (about €72 at current prices). Most of this gain comes from the low prices of blue days: the red-day response accounts for only about €16.</li>
       <li><b>Scope.</b> A single household, and a red-day effect whose size depends on the method: the results describe this home, not the population.</li>
     </ul>
   </section>
@@ -52,10 +52,10 @@
     <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Data</a></li><li><a href="#s3">3. Method</a></li><li><a href="#s4">4. Results</a></li><li><a href="#s5">5. Economic value</a></li><li><a href="#s6">6. Second winter</a></li><li><a href="#s7">7. Limitations</a></li><li><a href="#s8">8. Automated heating control</a></li><li><a href="#s9">9. Next steps</a></li></ol></nav>
     <div class="doc-body">
   <h2 id="s1">1. Question</h2>
-  <p>EDF's Tempo tariff sets the price of a kWh according to the colour of the day and the time (off-peak from 10 pm to 6 am, peak from 6 am to 10 pm). RTE, the grid operator, announces the colour the day before, depending on expected pressure on the grid: 22 red days a year, on weekdays, between November and March. In peak hours, a kWh costs 16.54 cents on a blue day, 16% more on a white day, and 4.4 times more on a red day.</p>
+  <p>The Tempo option of EDF's regulated tariff (Tarif Bleu) sets the price of a kWh according to the colour of the day and the time (off-peak from 10 pm to 6 am, peak from 6 am to 10 pm). RTE, the grid operator, announces the colour the day before, depending on expected pressure on the grid: 22 red days a year, on weekdays, between November and March. In peak hours, a kWh costs 16.54 cents on a blue day, 16% more on a white day, and 4.4 times as much on a red day.</p>
   <p>Tempo is a form of <b>critical peak pricing</b>: a small number of very expensive days, announced shortly beforehand, combined with peak and off-peak hours. It is not a price that follows the wholesale market hour by hour. The drop in consumption in response to this signal is <b>demand response</b>, here price-based. Consumption simply moved to other hours is <b>load shifting</b>: it saves no energy.</p>
   <figure>
-    <svg viewBox="0 0 640 228" role="img" aria-label="Tempo price per kWh: blue 13.56 and 16.54; white 15.36 and 19.21; red 16.15 and 72.95 euro cents">
+    <svg class="large" viewBox="0 0 640 228" role="img" aria-label="Tempo price per kWh: blue 13.56 and 16.54; white 15.36 and 19.21; red 16.15 and 72.95 euro cents">
       <g font-size="14" fill="#151515">
         <text x="0" y="24">Blue, off-peak</text><rect x="190" y="11" width="78" height="18" fill="#c3cad3"/><text x="276" y="25">13.56</text>
         <text x="0" y="58">Blue, peak</text><rect x="190" y="45" width="95" height="18" fill="#c3cad3"/><text x="293" y="59">16.54</text>
@@ -64,6 +64,26 @@
         <text x="0" y="168">Red, off-peak</text><rect x="190" y="155" width="93" height="18" fill="#c3cad3"/><text x="291" y="169">16.15</text>
         <text x="0" y="202">Red, peak</text><rect x="190" y="189" width="420" height="18" fill="#34495e"/><text x="602" y="203" text-anchor="end" fill="#fff">72.95</text>
       </g>
+    </svg>
+    <svg class="etroit" viewBox="0 0 330 282" role="img" aria-label="Tempo price per kWh: blue 13.56 and 16.54; white 15.36 and 19.21; red 16.15 and 72.95 euro cents">
+      <text x="0" y="14" font-size="14" fill="#151515">Blue, off-peak</text>
+      <text x="330" y="14" font-size="14" fill="#151515" text-anchor="end" font-weight="600">13.56</text>
+      <rect x="0" y="21" width="61.3" height="14" fill="#c3cad3"/>
+      <text x="0" y="62" font-size="14" fill="#151515">Blue, peak</text>
+      <text x="330" y="62" font-size="14" fill="#151515" text-anchor="end" font-weight="600">16.54</text>
+      <rect x="0" y="69" width="74.6" height="14" fill="#c3cad3"/>
+      <text x="0" y="110" font-size="14" fill="#151515">White, off-peak</text>
+      <text x="330" y="110" font-size="14" fill="#151515" text-anchor="end" font-weight="600">15.36</text>
+      <rect x="0" y="117" width="69.1" height="14" fill="#c3cad3"/>
+      <text x="0" y="158" font-size="14" fill="#151515">White, peak</text>
+      <text x="330" y="158" font-size="14" fill="#151515" text-anchor="end" font-weight="600">19.21</text>
+      <rect x="0" y="165" width="86.4" height="14" fill="#c3cad3"/>
+      <text x="0" y="206" font-size="14" fill="#151515">Red, off-peak</text>
+      <text x="330" y="206" font-size="14" fill="#151515" text-anchor="end" font-weight="600">16.15</text>
+      <rect x="0" y="213" width="73.1" height="14" fill="#c3cad3"/>
+      <text x="0" y="254" font-size="14" fill="#151515">Red, peak</text>
+      <text x="330" y="254" font-size="14" fill="#151515" text-anchor="end" font-weight="600">72.95</text>
+      <rect x="0" y="261" width="330" height="14" fill="#34495e"/>
     </svg>
     <figcaption>Tempo prices per kWh since 1 August 2026, in euro cents, including tax. The costs in section 5 use the three successive schedules.</figcaption>
   </figure>
@@ -89,13 +109,13 @@
     <li><b>Comparing like with like.</b> Red days are colder and fall on weekdays. A linear regression isolates the effect of the colour at equal outdoor temperature and type of day (weekday, Saturday, Sunday), for each time slot and for the night before.</li>
     <li><b>Uncertainty.</b> 95% confidence intervals, corrected for dependence between consecutive days (Newey-West, 7 days). An interval that contains zero means no effect is demonstrated.</li>
     <li><b>Robustness.</b> The effect of a red day is re-estimated under six variants of the model.</li>
-    <li><b>Value.</b> Actual consumption over a full year (September 2025 to August 2026, 3,589 kWh) is costed under each tariff, at the prices including tax in force in each period (schedules of 1 August 2025, 1 February 2026 and 1 August 2026), 6 kVA subscription included, then without the red-day response.</li>
+    <li><b>Value.</b> Actual consumption over a full year (September 2025 to August 2026, 3,589 kWh) is costed under each tariff, at the prices including tax in force in each period (schedules of 1 August 2025, 1 February 2026 and 1 August 2026), 6 kVA standing charge included, then without the red-day response.</li>
   </ul>
 
   <h2 id="s4">4. Results</h2>
   <p><b>On a red day, the home cuts about a quarter of its peak-hour consumption.</b> At equal temperature and type of day, it is 1.1 kWh lower than on a blue day (95% interval: −1.8 to −0.3), against an average of 4.1 kWh. On a white day, the difference is +0.4 kWh (−0.4 to +1.1): no response is demonstrated.</p>
   <figure>
-    <svg viewBox="0 0 640 370" role="img" aria-label="Difference in consumption from a blue day, by time slot, with 95% intervals: red day −1.1 kWh over all peak hours, −0.4 between 2 pm and 6 pm, −0.6 between 6 pm and 10 pm; white day, no reduction, +0.3 kWh between 11 am and 2 pm">
+    <svg class="large" viewBox="0 0 640 370" role="img" aria-label="Difference in consumption from a blue day, by time slot, with 95% intervals: red day −1.1 kWh over all peak hours, −0.4 between 2 pm and 6 pm, −0.6 between 6 pm and 10 pm; white day, no reduction, +0.3 kWh between 11 am and 2 pm">
     <g font-size="13" fill="#5f5f5f">
     <line x1="230.0" y1="26" x2="230.0" y2="326" stroke="#e3e3e3"/>
     <text x="230.0" y="344" text-anchor="middle">−2</text>
@@ -143,13 +163,84 @@
     <line x1="334.7" y1="292" x2="446.2" y2="292" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/>
     <circle cx="390.5" cy="292" r="5.5" fill="#8a2c3b"/>
     </svg>
+    <svg class="etroit" viewBox="0 0 330 360" role="img" aria-label="Difference in consumption from a blue day, by time slot, with 95% intervals: red day −1.1 kWh over all peak hours, −0.4 between 2 pm and 6 pm, −0.6 between 6 pm and 10 pm; white day, no reduction, +0.3 kWh between 11 am and 2 pm">
+      <circle cx="6" cy="11" r="5" fill="#8e98a3"/>
+      <text x="16" y="15" font-size="13" fill="#151515">white day</text>
+      <circle cx="116" cy="11" r="5" fill="#8a2c3b"/>
+      <text x="126" y="15" font-size="13" fill="#151515">red day</text>
+      <line x1="12" y1="48" x2="12" y2="78" stroke="#e3e3e3"/>
+      <line x1="12" y1="106" x2="12" y2="136" stroke="#e3e3e3"/>
+      <line x1="12" y1="164" x2="12" y2="194" stroke="#e3e3e3"/>
+      <line x1="12" y1="222" x2="12" y2="252" stroke="#e3e3e3"/>
+      <line x1="12" y1="280" x2="12" y2="310" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="48" x2="55.7" y2="78" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="106" x2="55.7" y2="136" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="164" x2="55.7" y2="194" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="222" x2="55.7" y2="252" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="280" x2="55.7" y2="310" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="48" x2="99.4" y2="78" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="106" x2="99.4" y2="136" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="164" x2="99.4" y2="194" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="222" x2="99.4" y2="252" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="280" x2="99.4" y2="310" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="48" x2="143.1" y2="78" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="106" x2="143.1" y2="136" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="164" x2="143.1" y2="194" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="222" x2="143.1" y2="252" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="280" x2="143.1" y2="310" stroke="#e3e3e3"/>
+      <line x1="186.9" y1="48" x2="186.9" y2="78" stroke="#151515" stroke-width="1.5"/>
+      <line x1="186.9" y1="106" x2="186.9" y2="136" stroke="#151515" stroke-width="1.5"/>
+      <line x1="186.9" y1="164" x2="186.9" y2="194" stroke="#151515" stroke-width="1.5"/>
+      <line x1="186.9" y1="222" x2="186.9" y2="252" stroke="#151515" stroke-width="1.5"/>
+      <line x1="186.9" y1="280" x2="186.9" y2="310" stroke="#151515" stroke-width="1.5"/>
+      <line x1="230.6" y1="48" x2="230.6" y2="78" stroke="#e3e3e3"/>
+      <line x1="230.6" y1="106" x2="230.6" y2="136" stroke="#e3e3e3"/>
+      <line x1="230.6" y1="164" x2="230.6" y2="194" stroke="#e3e3e3"/>
+      <line x1="230.6" y1="222" x2="230.6" y2="252" stroke="#e3e3e3"/>
+      <line x1="230.6" y1="280" x2="230.6" y2="310" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="48" x2="274.3" y2="78" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="106" x2="274.3" y2="136" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="164" x2="274.3" y2="194" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="222" x2="274.3" y2="252" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="280" x2="274.3" y2="310" stroke="#e3e3e3"/>
+      <line x1="318" y1="48" x2="318" y2="78" stroke="#e3e3e3"/>
+      <line x1="318" y1="106" x2="318" y2="136" stroke="#e3e3e3"/>
+      <line x1="318" y1="164" x2="318" y2="194" stroke="#e3e3e3"/>
+      <line x1="318" y1="222" x2="318" y2="252" stroke="#e3e3e3"/>
+      <line x1="318" y1="280" x2="318" y2="310" stroke="#e3e3e3"/>
+      <text x="0" y="42" font-size="14" fill="#151515" font-weight="600">All peak hours</text>
+      <text x="330" y="42" font-size="12.5" fill="#5f5f5f" text-anchor="end">blue day: 4.1 kWh</text>
+      <line x1="152.8" y1="56" x2="285.7" y2="56" stroke="#8e98a3" stroke-width="3" stroke-linecap="round"/><circle cx="219.2" cy="56" r="5" fill="#8e98a3"/>
+      <line x1="27.8" y1="70" x2="157.2" y2="70" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="92.4" cy="70" r="5" fill="#8a2c3b"/>
+      <text x="0" y="100" font-size="14" fill="#151515">6 am – 11 am</text>
+      <text x="330" y="100" font-size="12.5" fill="#5f5f5f" text-anchor="end">blue day: 0.9 kWh</text>
+      <line x1="170.3" y1="114" x2="203.4" y2="114" stroke="#8e98a3" stroke-width="3" stroke-linecap="round"/><circle cx="186.9" cy="114" r="5" fill="#8e98a3"/>
+      <line x1="170.3" y1="128" x2="193.9" y2="128" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="181.6" cy="128" r="5" fill="#8a2c3b"/>
+      <text x="0" y="158" font-size="14" fill="#151515">11 am – 2 pm</text>
+      <text x="330" y="158" font-size="12.5" fill="#5f5f5f" text-anchor="end">blue day: 0.8 kWh</text>
+      <line x1="193" y1="172" x2="238.4" y2="172" stroke="#8e98a3" stroke-width="3" stroke-linecap="round"/><circle cx="215.7" cy="172" r="5" fill="#8e98a3"/>
+      <line x1="158.9" y1="186" x2="196.5" y2="186" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="178.1" cy="186" r="5" fill="#8a2c3b"/>
+      <text x="0" y="216" font-size="14" fill="#151515">2 pm – 6 pm</text>
+      <text x="330" y="216" font-size="12.5" fill="#5f5f5f" text-anchor="end">blue day: 0.9 kWh</text>
+      <line x1="174.7" y1="230" x2="215.7" y2="230" stroke="#8e98a3" stroke-width="3" stroke-linecap="round"/><circle cx="194.7" cy="230" r="5" fill="#8e98a3"/>
+      <line x1="140.5" y1="244" x2="169.4" y2="244" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="155.3" cy="244" r="5" fill="#8a2c3b"/>
+      <text x="0" y="274" font-size="14" fill="#151515">6 pm – 10 pm</text>
+      <text x="330" y="274" font-size="12.5" fill="#5f5f5f" text-anchor="end">blue day: 1.5 kWh</text>
+      <line x1="142.2" y1="288" x2="222.7" y2="288" stroke="#8e98a3" stroke-width="3" stroke-linecap="round"/><circle cx="182.5" cy="288" r="5" fill="#8e98a3"/>
+      <line x1="94.1" y1="302" x2="181.6" y2="302" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="137.9" cy="302" r="5" fill="#8a2c3b"/>
+      <text x="12" y="334" font-size="13" fill="#5f5f5f" text-anchor="middle">−2</text>
+      <text x="99.4" y="334" font-size="13" fill="#5f5f5f" text-anchor="middle">−1</text>
+      <text x="186.9" y="334" font-size="13" fill="#5f5f5f" text-anchor="middle">0</text>
+      <text x="274.3" y="334" font-size="13" fill="#5f5f5f" text-anchor="middle">+1</text>
+      <text x="165" y="355" font-size="13" fill="#5f5f5f" text-anchor="middle">kWh difference from a comparable blue day</text>
+    </svg>
     <figcaption>Difference in consumption from a blue day, at equal temperature and type of day, by time slot. Dot: estimate; line: 95% confidence interval. <span class="nw">2025-2026</span> winter, 142 days, whole home.</figcaption>
   </figure>
   <p><b>The response is concentrated in the afternoon and evening.</b> Between 2 pm and 6 pm, the reduction reaches 0.4 kWh (−41%); between 6 pm and 10 pm, 0.6 kWh (−37%). Before 2 pm, nothing clear. Between 11 am and 2 pm, consumption on a white day is even slightly higher (+0.3 kWh): this gap runs against the signal and, as a single case among about ten comparisons, may be due to chance. The evening peak is also when the grid is under most pressure.</p>
-  <p><b>Part may be shifted to the night before.</b> On the night before a red day, consumption appears to rise by 1.7 kWh, which would fit with preheating in off-peak hours. But the interval (−1.5 to +4.8) contains zero: this shift is possible, not demonstrated.</p>
+  <p><b>Part may be shifted to the night before.</b> On the night before a red day, consumption appears to rise by 1.7 kWh, which would fit with preheating in off-peak hours. But the interval (−1.5 to +4.8) contains zero: this shift is possible, not demonstrated. Two other models give a larger, significant shift (+3.1 to +3.3 kWh): here too, the result depends on the method.</p>
   <p><b>The size depends on the method.</b> Five variants out of six give a reduction of 1.0 to 1.4 kWh. The most demanding one, which compares days within the same month, gives only −0.4 kWh, and its interval contains zero. The likely reason: 13 of the 22 red days fell between 13 and 31 March, so the effect of the colour and that of the season are mixed. The reduction is likely; its size is uncertain.</p>
   <figure>
-    <svg viewBox="0 0 640 264" role="img" aria-label="Effect of a red day on peak-hour consumption under six methods: −1.0 to −1.4 kWh for five of them; −0.45 kWh, not significant, with a month effect">
+    <svg class="large" viewBox="0 0 640 264" role="img" aria-label="Effect of a red day on peak-hour consumption under six methods: −1.0 to −1.4 kWh for five of them; −0.45 kWh, not significant, with a month effect">
     <g font-size="13" fill="#5f5f5f">
     <line x1="230.0" y1="10" x2="230.0" y2="226" stroke="#e3e3e3"/>
     <line x1="285.7" y1="10" x2="285.7" y2="226" stroke="#e3e3e3"/>
@@ -183,14 +274,81 @@
     <line x1="349.2" y1="198" x2="568.7" y2="198" stroke="#8e98a3" stroke-width="3" stroke-linecap="round"/>
     <circle cx="458.4" cy="198" r="5.5" fill="#8e98a3"/>
     </svg>
+    <svg class="etroit" viewBox="0 0 330 308" role="img" aria-label="Effect of a red day on peak-hour consumption under six methods: −1.0 to −1.4 kWh for five of them; −0.45 kWh, not significant, with a month effect">
+      <line x1="12" y1="22" x2="12" y2="38" stroke="#e3e3e3"/>
+      <line x1="12" y1="66" x2="12" y2="82" stroke="#e3e3e3"/>
+      <line x1="12" y1="110" x2="12" y2="126" stroke="#e3e3e3"/>
+      <line x1="12" y1="154" x2="12" y2="170" stroke="#e3e3e3"/>
+      <line x1="12" y1="198" x2="12" y2="214" stroke="#e3e3e3"/>
+      <line x1="12" y1="242" x2="12" y2="258" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="22" x2="55.7" y2="38" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="66" x2="55.7" y2="82" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="110" x2="55.7" y2="126" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="154" x2="55.7" y2="170" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="198" x2="55.7" y2="214" stroke="#e3e3e3"/>
+      <line x1="55.7" y1="242" x2="55.7" y2="258" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="22" x2="99.4" y2="38" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="66" x2="99.4" y2="82" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="110" x2="99.4" y2="126" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="154" x2="99.4" y2="170" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="198" x2="99.4" y2="214" stroke="#e3e3e3"/>
+      <line x1="99.4" y1="242" x2="99.4" y2="258" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="22" x2="143.1" y2="38" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="66" x2="143.1" y2="82" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="110" x2="143.1" y2="126" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="154" x2="143.1" y2="170" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="198" x2="143.1" y2="214" stroke="#e3e3e3"/>
+      <line x1="143.1" y1="242" x2="143.1" y2="258" stroke="#e3e3e3"/>
+      <line x1="186.9" y1="22" x2="186.9" y2="38" stroke="#e3e3e3"/>
+      <line x1="186.9" y1="66" x2="186.9" y2="82" stroke="#e3e3e3"/>
+      <line x1="186.9" y1="110" x2="186.9" y2="126" stroke="#e3e3e3"/>
+      <line x1="186.9" y1="154" x2="186.9" y2="170" stroke="#e3e3e3"/>
+      <line x1="186.9" y1="198" x2="186.9" y2="214" stroke="#e3e3e3"/>
+      <line x1="186.9" y1="242" x2="186.9" y2="258" stroke="#e3e3e3"/>
+      <line x1="230.6" y1="22" x2="230.6" y2="38" stroke="#151515" stroke-width="1.5"/>
+      <line x1="230.6" y1="66" x2="230.6" y2="82" stroke="#151515" stroke-width="1.5"/>
+      <line x1="230.6" y1="110" x2="230.6" y2="126" stroke="#151515" stroke-width="1.5"/>
+      <line x1="230.6" y1="154" x2="230.6" y2="170" stroke="#151515" stroke-width="1.5"/>
+      <line x1="230.6" y1="198" x2="230.6" y2="214" stroke="#151515" stroke-width="1.5"/>
+      <line x1="230.6" y1="242" x2="230.6" y2="258" stroke="#151515" stroke-width="1.5"/>
+      <line x1="274.3" y1="22" x2="274.3" y2="38" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="66" x2="274.3" y2="82" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="110" x2="274.3" y2="126" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="154" x2="274.3" y2="170" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="198" x2="274.3" y2="214" stroke="#e3e3e3"/>
+      <line x1="274.3" y1="242" x2="274.3" y2="258" stroke="#e3e3e3"/>
+      <line x1="318" y1="22" x2="318" y2="38" stroke="#e3e3e3"/>
+      <line x1="318" y1="66" x2="318" y2="82" stroke="#e3e3e3"/>
+      <line x1="318" y1="110" x2="318" y2="126" stroke="#e3e3e3"/>
+      <line x1="318" y1="154" x2="318" y2="170" stroke="#e3e3e3"/>
+      <line x1="318" y1="198" x2="318" y2="214" stroke="#e3e3e3"/>
+      <line x1="318" y1="242" x2="318" y2="258" stroke="#e3e3e3"/>
+      <text x="0" y="16" font-size="14" fill="#151515">Main model</text>
+      <line x1="71.5" y1="30" x2="200.9" y2="30" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="136.1" cy="30" r="5" fill="#8a2c3b"/>
+      <text x="0" y="60" font-size="14" fill="#151515">Weekdays only</text>
+      <line x1="76.7" y1="74" x2="200.9" y2="74" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="138.8" cy="74" r="5" fill="#8a2c3b"/>
+      <text x="0" y="104" font-size="14" fill="#151515">Non-linear temperature</text>
+      <line x1="75.8" y1="118" x2="205.3" y2="118" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="140.5" cy="118" r="5" fill="#8a2c3b"/>
+      <text x="0" y="148" font-size="14" fill="#151515">January to March only</text>
+      <line x1="53.1" y1="162" x2="219.2" y2="162" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="136.1" cy="162" r="5" fill="#8a2c3b"/>
+      <text x="0" y="192" font-size="14" fill="#151515">Without very low days</text>
+      <line x1="64.5" y1="206" x2="159.7" y2="206" stroke="#8a2c3b" stroke-width="3" stroke-linecap="round"/><circle cx="112.5" cy="206" r="5" fill="#8a2c3b"/>
+      <text x="0" y="236" font-size="14" fill="#151515">With a month effect</text>
+      <line x1="105.5" y1="250" x2="277.7" y2="250" stroke="#8e98a3" stroke-width="3" stroke-linecap="round"/><circle cx="191.2" cy="250" r="5" fill="#8e98a3"/>
+      <text x="55.7" y="282" font-size="13" fill="#5f5f5f" text-anchor="middle">−2</text>
+      <text x="143.1" y="282" font-size="13" fill="#5f5f5f" text-anchor="middle">−1</text>
+      <text x="230.6" y="282" font-size="13" fill="#5f5f5f" text-anchor="middle">0</text>
+      <text x="318" y="282" font-size="13" fill="#5f5f5f" text-anchor="middle">+1</text>
+      <text x="165" y="303" font-size="13" fill="#5f5f5f" text-anchor="middle">peak-hour kWh, difference from a blue day</text>
+    </svg>
     <figcaption>Effect of a red day on peak-hour consumption, by method. Dot: estimate; line: 95% confidence interval. "Without very low days": days below 1.8 kWh excluded.</figcaption>
   </figure>
 
   <h2 id="s5">5. Economic value</h2>
-  <p><b>Tempo is the cheapest tariff for this home.</b> Over an actual year, at the prices in force in each period, consumption cost €740 under Tempo, subscription included. The same consumption would have cost €840 under the peak/off-peak tariff and €887 under the Base tariff, a gain of about €99 and €146 (rounded amounts).</p>
+  <p><b>Tempo is the cheapest tariff for this home.</b> Over an actual year, at the prices in force in each period, consumption cost €740 under Tempo, standing charge included. The same consumption would have cost €840 under the peak/off-peak tariff and €887 under the Base tariff, a gain of about €99 and €146 (rounded amounts).</p>
   <p><b>The gain also depends on the price schedule.</b> Prices changed twice during the year. For the same consumption, the gain over the peak/off-peak tariff would have been about €130 at August 2025 prices, and about €73 at the prices in force since February 2026 (€72 at current prices).</p>
   <figure>
-    <svg viewBox="0 0 640 196" role="img" aria-label="Annual cost of the same consumption, prices in force in each period: Base 887 euros, peak/off-peak 840, Tempo without red-day response about 757, actual Tempo 740, subscription included">
+    <svg class="large" viewBox="0 0 640 196" role="img" aria-label="Annual cost of the same consumption, prices in force in each period: Base 887 euros, peak/off-peak 840, Tempo without red-day response about 757, actual Tempo 740, standing charge included">
     <text x="0" y="30" font-size="14" fill="#151515">Base</text>
     <rect x="300" y="14" width="270" height="22" rx="3" fill="#c3cad3"/>
     <text x="578" y="30" font-size="14" fill="#151515" font-weight="600">€887</text>
@@ -204,14 +362,28 @@
     <rect x="300" y="152" width="225" height="22" rx="3" fill="#34495e"/>
     <text x="533" y="168" font-size="14" fill="#151515" font-weight="600">€740</text>
     </svg>
-    <figcaption>Annual cost of the same consumption by tariff, September 2025 to August 2026, 3,589 kWh (prices including tax in force in each period, 6 kVA subscription included). "No red-day response": simulation, €747 to €768 depending on the effect used.</figcaption>
+    <svg class="etroit" viewBox="0 0 330 186" role="img" aria-label="Annual cost of the same consumption, prices in force in each period: Base 887 euros, peak/off-peak 840, Tempo without red-day response about 757, actual Tempo 740, standing charge included">
+      <text x="0" y="14" font-size="14" fill="#151515">Base</text>
+      <text x="330" y="14" font-size="14" fill="#151515" text-anchor="end" font-weight="600">€887</text>
+      <rect x="0" y="21" width="330" height="14" fill="#c3cad3"/>
+      <text x="0" y="62" font-size="14" fill="#151515">Peak / off-peak</text>
+      <text x="330" y="62" font-size="14" fill="#151515" text-anchor="end" font-weight="600">€840</text>
+      <rect x="0" y="69" width="312.9" height="14" fill="#c3cad3"/>
+      <text x="0" y="110" font-size="14" fill="#151515">Tempo, no red-day response</text>
+      <text x="330" y="110" font-size="14" fill="#151515" text-anchor="end" font-weight="600">≈ €757</text>
+      <rect x="0" y="117" width="281.1" height="14" fill="#c3cad3"/>
+      <text x="0" y="158" font-size="14" fill="#151515" font-weight="600">Tempo, actual consumption</text>
+      <text x="330" y="158" font-size="14" fill="#151515" text-anchor="end" font-weight="600">€740</text>
+      <rect x="0" y="165" width="275" height="14" fill="#34495e"/>
+    </svg>
+    <figcaption>Annual cost of the same consumption by tariff, September 2025 to August 2026, 3,589 kWh (prices including tax in force in each period, 6 kVA standing charge included). "No red-day response": simulation, €747 to €768 depending on the effect used.</figcaption>
   </figure>
-  <p><b>The gain comes mainly from blue days.</b> With no response at all to red days, Tempo would still be about €83 cheaper than the peak/off-peak tariff. The red-day response earns only about €16 a year (€7 to €27 depending on the effect used). Peak hours on red days account for 1.8% of kWh but 6% of the bill, subscription included.</p>
+  <p><b>The gain comes mainly from blue days.</b> With no response at all to red days, Tempo would still be about €83 cheaper than the peak/off-peak tariff. The red-day response earns only about €16 a year (€7 to €27 depending on the effect used). Peak hours on red days account for 1.8% of kWh but 6% of the bill, standing charge included.</p>
   <p><b>Cutting is not saving.</b> Night before and peak hours combined, the balance is +0.6 kWh (interval: −2.5 to +3.7): neither an energy saving nor extra consumption is demonstrated. What matters for the grid is when electricity is used, not how much.</p>
-  <p><b>The response is likely but modest.</b> With a 16% price rise, nothing moves; at 4.4 times the price, the reduction is clear. Relative to the price rise, it corresponds to an elasticity of around −0.1 to −0.2.</p>
+  <p><b>The response is likely but modest.</b> With a 16% price rise, no reduction appears; at 4.4 times the price, a reduction appears with all six methods, but it is not significant with the most demanding one. Relative to the price rise, it corresponds to an elasticity of around −0.1 to −0.2.</p>
   <p><b>The risk is asymmetric.</b> At current prices, one extra peak-hour kWh on each red day costs about €16 a year and reduces the advantage over the peak/off-peak tariff by about €11. Beyond about 12 kWh per red day at the prices of the year studied (about 9 kWh at current prices), Tempo becomes more expensive than the peak/off-peak tariff; this home uses 2.9. A home heated electrically during the day would quickly cross this threshold.</p>
   <figure>
-    <svg viewBox="0 0 640 290" role="img" aria-label="Annual gain of Tempo over peak/off-peak by peak-hour consumption on a red day: 99 euros at the actual 2.9 kWh, zero around 12 kWh at the prices of the year studied, around 9 kWh at current prices">
+    <svg class="large" viewBox="0 0 640 290" role="img" aria-label="Annual gain of Tempo over peak/off-peak by peak-hour consumption on a red day: 99 euros at the actual 2.9 kWh, zero around 12 kWh at the prices of the year studied, around 9 kWh at current prices">
     <g font-size="13" fill="#5f5f5f">
     <line x1="70" y1="202.7" x2="610" y2="202.7" stroke="#e3e3e3"/>
     <text x="62" y="206.7" text-anchor="end">−€50</text>
@@ -236,6 +408,31 @@
     <text x="179.9" y="59.3" font-size="13" fill="#151515" font-weight="600">2.9 kWh: ≈ €99 gain</text>
     <line x1="481.8" y1="149.3" x2="481.8" y2="165.3" stroke="#151515" stroke-width="2"/>
     <text x="489.8" y="147.3" font-size="13" fill="#151515">threshold ≈ 12 kWh</text>
+    </svg>
+    <svg class="etroit" viewBox="0 0 330 284" role="img" aria-label="Annual gain of Tempo over peak/off-peak by peak-hour consumption on a red day: 99 euros at the actual 2.9 kWh, zero around 12 kWh at the prices of the year studied, around 9 kWh at current prices">
+      <line x1="52" y1="202.7" x2="316" y2="202.7" stroke="#e3e3e3"/>
+      <text x="46" y="206.7" font-size="13" fill="#5f5f5f" text-anchor="end">−€50</text>
+      <line x1="52" y1="157.3" x2="316" y2="157.3" stroke="#151515" stroke-width="1.5"/>
+      <text x="46" y="161.3" font-size="13" fill="#5f5f5f" text-anchor="end">0</text>
+      <line x1="52" y1="111.8" x2="316" y2="111.8" stroke="#e3e3e3"/>
+      <text x="46" y="115.8" font-size="13" fill="#5f5f5f" text-anchor="end">+€50</text>
+      <line x1="52" y1="66.4" x2="316" y2="66.4" stroke="#e3e3e3"/>
+      <text x="46" y="70.4" font-size="13" fill="#5f5f5f" text-anchor="end">+€100</text>
+      <text x="52" y="252" font-size="13" fill="#5f5f5f" text-anchor="middle">0</text>
+      <text x="118" y="252" font-size="13" fill="#5f5f5f" text-anchor="middle">4</text>
+      <text x="184" y="252" font-size="13" fill="#5f5f5f" text-anchor="middle">8</text>
+      <text x="250" y="252" font-size="13" fill="#5f5f5f" text-anchor="middle">12</text>
+      <text x="316" y="252" font-size="13" fill="#5f5f5f" text-anchor="middle">16</text>
+      <text x="184" y="276" font-size="13" fill="#5f5f5f" text-anchor="middle">peak-hour kWh per red day</text>
+      <text x="0" y="16" font-size="13" fill="#5f5f5f">annual gain of Tempo</text>
+      <polyline points="52,61.7 85,82.3 118,102.9 151,123.5 184,144.1 217,164.7 250,186.0 283,206.0 316,226.6" fill="none" stroke="#8e98a3" stroke-width="2" stroke-dasharray="6 5"/>
+      <polyline points="52,39.2 85,58.3 118,77.4 151,96.5 184,115.6 217,134.7 250,153.8 283,172.9 316,192.0" fill="none" stroke="#34495e" stroke-width="2.5"/>
+      <text x="134.5" y="135.8" font-size="13" fill="#5f5f5f" text-anchor="end">current prices</text>
+      <text x="174.8" y="95.5" font-size="13" fill="#151515">prices of the year studied</text>
+      <circle cx="99.9" cy="67.3" r="6" fill="#8a2c3b"/>
+      <text x="110.9" y="59.3" font-size="13" fill="#151515" font-weight="600">2.9 kWh: ≈ €99 gain</text>
+      <line x1="253.3" y1="149.3" x2="253.3" y2="165.3" stroke="#151515" stroke-width="2"/>
+      <text x="330" y="122" font-size="13" fill="#151515" text-anchor="end">threshold ≈ 12 kWh</text>
     </svg>
     <figcaption>Annual gain of Tempo over the peak/off-peak tariff, by peak-hour consumption on a red day, with the rest of consumption unchanged. Solid line: prices in force in each period; dashed: current prices all year. Dot: actual level in the <span class="nw">2025-2026</span> winter (64 kWh over 22 days).</figcaption>
   </figure>
@@ -276,7 +473,7 @@
     <li><span class="d">10 December 2026</span><span class="t">Current strategy, without holding the temperature during the day.</span></li>
   </ol>
   <p><b>No saving is demonstrated at this stage.</b> Over the same period in both years (1 November – 20 December), at equal weather, the difference is +1.1 kWh a day (interval: −0.4 to +2.7) and +€0.20 a day (−0.03 to +0.42), over 44 and 42 days. These differences are not significant, and they cannot be attributed to automation: the home's other uses grew at the same time, and the meter cannot separate them from heating. The current strategy roughly breaks even with manual control, but over only seven days. The assumed advantage of a gradual temperature rise is not demonstrated either.</p>
-  <p>In the previous winter, manual control already placed two thirds of consumption in off-peak hours and avoided peak hours on red days: there was little left to gain. The main value of automation is to protect the Tempo gain without daily intervention.</p>
+  <p>In the previous winter, manual control already placed two thirds of consumption in off-peak hours and limited peak-hour consumption on red days: there was little left to gain. The main value of automation is to protect the Tempo gain without daily intervention.</p>
 
   <h2 id="s9">9. Next steps</h2>
   <ol class="next">

@@ -26,7 +26,7 @@
 <link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/fonts.css?v=1">
-<link rel="stylesheet" href="../../css/site.css?v=v3d">
+<link rel="stylesheet" href="../../css/site.css?v=v3e">
 </head>
 <body>
 <div class="wrap">
@@ -34,7 +34,7 @@
 <header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#work">Work</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a><a class="lang" href="../../projets/logicout.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></header>
 
 <article class="article">
-  <a class="back" href="../index.html#work">← All work</a>
+  <div class="haut"><a class="back" href="../index.html#work">← All work</a><a class="back" href="../../cv/nathan-francois-cv-en.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
   <h1>Costs and emissions of short food supply chain logistics</h1>
   <p class="meta">Master's thesis (first year)</p>
 
@@ -62,7 +62,7 @@
       <p>In short: identify which characteristics of delivery rounds go together, then measure the specific effect of each on cost and emissions, the others being equal.</p>
       <ul>
         <li>Exploratory analysis: principal component analysis and correlations between the characteristics of the rounds.</li>
-        <li>Multiple linear regressions in logarithms on cost and on emissions, with robust estimation and a correction for residual autocorrelation. The cost model accounts for kilometres, handling and preparation time, refrigeration, number of delivery points, vehicle type and Euro standard.</li>
+        <li>Multiple linear regressions in logarithms on cost and on emissions, supplemented by robust estimation. The cost model accounts for kilometres, handling and preparation time, refrigeration, number of delivery points, vehicle type and Euro standard.</li>
         <li>Model with interactions, selected stepwise using the Akaike criterion.</li>
         <li>Decision trees and an action matrix, to turn the results into recommendations for producers.</li>
       </ul>
@@ -70,7 +70,7 @@
       <h2 id="s4">4. Results</h2>
       <p><b>Cost.</b> Mileage is the main driver: 1% more kilometres raises cost by about 0.6%. For the same distance and working time, two factors clearly stand out: refrigerated transport and the number of delivery points. The model reproduces 93% of the cost differences between simulations (R² of 0.93), a level that is partly to be expected (see limitations).</p>
 <figure>
-        <svg viewBox="0 0 640 140" role="img" aria-label="Effect on the cost of a delivery round: refrigerated vehicle +19%, additional delivery point +11%, small van −6%">
+        <svg class="large" viewBox="0 0 640 140" role="img" aria-label="Effect on the cost of a delivery round: refrigerated vehicle +19%, additional delivery point +11%, small van −6%">
           <line x1="300" y1="10" x2="300" y2="134" stroke="#151515"/>
           <g font-size="14" fill="#151515">
           <text x="0" y="30">Refrigerated vehicle</text><rect x="300" y="17" width="228" height="18" fill="#34495e"/><text x="536" y="31">+19%</text>
@@ -78,6 +78,18 @@
           <text x="0" y="110">Small van</text><rect x="228" y="97" width="72" height="18" fill="#c3cad3"/><text x="220" y="111" text-anchor="end">−6%</text>
           </g>
         </svg>
+    <svg class="etroit" viewBox="0 0 330 138" role="img" aria-label="Effect on the cost of a delivery round: refrigerated vehicle +19%, additional delivery point +11%, small van −6%">
+      <text x="0" y="14" font-size="14" fill="#151515">Refrigerated vehicle</text>
+      <text x="330" y="14" font-size="14" fill="#151515" text-anchor="end" font-weight="600">+19%</text>
+      <rect x="79.2" y="21" width="250.8" height="14" fill="#34495e"/>
+      <text x="0" y="62" font-size="14" fill="#151515">Additional delivery point</text>
+      <text x="330" y="62" font-size="14" fill="#151515" text-anchor="end" font-weight="600">+11%</text>
+      <rect x="79.2" y="69" width="145.2" height="14" fill="#34495e"/>
+      <text x="0" y="110" font-size="14" fill="#151515">Small van</text>
+      <text x="330" y="110" font-size="14" fill="#151515" text-anchor="end" font-weight="600">−6%</text>
+      <rect x="0" y="117" width="79.2" height="14" fill="#c3cad3"/>
+      <line x1="79.2" y1="18" x2="79.2" y2="38" stroke="#151515"/><line x1="79.2" y1="66" x2="79.2" y2="86" stroke="#151515"/><line x1="79.2" y1="114" x2="79.2" y2="134" stroke="#151515"/>
+    </svg>
         <figcaption>Estimated effect on the total cost of a delivery round for the producer, all else being equal. Small van: compared with a standard van.</figcaption>
       </figure>
       <p>One more delivery point raises the total cost of the round, but it also spreads that cost over more deliveries: the cost per delivery may therefore fall.</p>
@@ -88,7 +100,7 @@
       <ul>
         <li>The data are user-entered simulations: they reflect the assumptions of the tool's users more than measured delivery rounds.</li>
         <li>The tool computes cost from the very characteristics the model uses: a high R² is therefore partly mechanical. The model is useful for ranking factors, not for predicting the cost of an actual round.</li>
-        <li>The same user may have saved several simulations, which are then not independent of one another.</li>
+        <li>The same user may have saved several similar simulations, which are then not independent. This dependence was corrected for the model's predictions, not for the effects shown here, whose precision is probably overstated.</li>
         <li>Emissions add up several gases using debatable weights. The effect of the Euro standard, which depends heavily on them, is therefore not quantified here.</li>
         <li>Logicout users are not a representative sample of short supply chain producers.</li>
         <li>The recommendations of the action matrix rest on assumptions that vary across sectors.</li>

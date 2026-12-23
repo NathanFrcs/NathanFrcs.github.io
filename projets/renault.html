@@ -26,7 +26,7 @@
 <link rel="preload" href="../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/fonts.css?v=1">
-<link rel="stylesheet" href="../css/site.css?v=v3d">
+<link rel="stylesheet" href="../css/site.css?v=v3e">
 </head>
 <body>
 <div class="wrap">
@@ -34,7 +34,7 @@
 <header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#travaux">Travaux</a><a href="../index.html#parcours">Parcours</a><a href="../index.html#contact">Contact</a><a class="lang" href="../en/projects/renault.html" hreflang="en" lang="en" title="English version">EN</a></nav></header>
 
 <article class="article">
-  <a class="back" href="../index.html#travaux">← Tous les travaux</a>
+  <div class="haut"><a class="back" href="../index.html#travaux">← Tous les travaux</a><a class="back" href="../cv/nathan-francois-cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
   <h1>Demande automobile des ménages après le Dieselgate</h1>
   <p class="meta">Renault Group · stage de fin d'études et mémoire de Master 2 · avril à novembre 2025</p>
 
@@ -42,7 +42,7 @@
     <h2>Résumé</h2>
     <ul>
       <li><b>La question.</b> Après le scandale du diesel de 2015, les changements d'achat des ménages s'expliquent-ils par le prix des véhicules, ou par un changement de ce qu'ils recherchent ?</li>
-      <li>Vingt ans du panel Kantar Parc Auto harmonisés en une base unique. Le panel étant un échantillon, sa représentativité a été vérifiée en comparant ses volumes aux statistiques de l'ADEME.</li>
+      <li>Vingt ans du panel Kantar Parc Auto harmonisés en une base unique. Le panel étant un échantillon, ses grandes tendances ont été comparées aux statistiques de l'ADEME.</li>
       <li>Une typologie des ménages en trois profils, apprise avant le Dieselgate et maintenue stable dans le temps.</li>
       <li>Un modèle de demande (logit de Berry, 1994) qui sépare l'effet du prix de celui des préférences, profil par profil.</li>
       <li>Des tableaux de bord pour les directions stratégiques. Les données et les résultats chiffrés sont confidentiels : seule la méthode est décrite ici.</li>
@@ -64,7 +64,7 @@
         <li>Contrôles de cohérence et filtres (valeurs aberrantes, pondérations du panel), puis comparaison des grandes tendances du parc avec les statistiques de l'ADEME pour valider la base.</li>
       </ul>
 <figure>
-        <svg viewBox="0 0 640 110" role="img" aria-label="Chaîne de traitement : panel Kantar, base harmonisée, typologie, modèle de demande, restitution">
+        <svg class="large" viewBox="0 0 640 110" role="img" aria-label="Chaîne de traitement : panel Kantar, base harmonisée, typologie, modèle de demande, restitution">
           <rect x="4" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
           <text x="60" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Panel Kantar</text>
           <text x="60" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">2005-2024</text>
@@ -86,6 +86,27 @@
           <text x="572" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">tableaux de bord</text>
 
         </svg>
+    <svg class="etroit" viewBox="0 0 330 354" role="img" aria-label="Chaîne de traitement : panel Kantar, base harmonisée, typologie, modèle de demande, restitution">
+      <rect x="35" y="2" width="260" height="54" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+      <text x="165" y="26" font-size="14" fill="#151515" text-anchor="middle" font-weight="600">Panel Kantar</text>
+      <text x="165" y="44" font-size="13" fill="#5f5f5f" text-anchor="middle">2005-2024</text>
+      <path d="M165 59v11M161 66l4 5 4 -5" fill="none" stroke="#151515"/>
+      <rect x="35" y="76" width="260" height="54" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+      <text x="165" y="100" font-size="14" fill="#151515" text-anchor="middle" font-weight="600">Base harmonisée</text>
+      <text x="165" y="118" font-size="13" fill="#5f5f5f" text-anchor="middle">dictionnaire unique</text>
+      <path d="M165 133v11M161 140l4 5 4 -5" fill="none" stroke="#151515"/>
+      <rect x="35" y="150" width="260" height="54" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+      <text x="165" y="174" font-size="14" fill="#151515" text-anchor="middle" font-weight="600">Typologie</text>
+      <text x="165" y="192" font-size="13" fill="#5f5f5f" text-anchor="middle">3 profils de ménages</text>
+      <path d="M165 207v11M161 214l4 5 4 -5" fill="none" stroke="#151515"/>
+      <rect x="35" y="224" width="260" height="54" rx="10" fill="#34495e" stroke="#34495e"/>
+      <text x="165" y="248" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">Modèle de demande</text>
+      <text x="165" y="266" font-size="13" fill="#e3e7ec" text-anchor="middle">logit instrumenté</text>
+      <path d="M165 281v11M161 288l4 5 4 -5" fill="none" stroke="#151515"/>
+      <rect x="35" y="298" width="260" height="54" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+      <text x="165" y="322" font-size="14" fill="#151515" text-anchor="middle" font-weight="600">Restitution</text>
+      <text x="165" y="340" font-size="13" fill="#5f5f5f" text-anchor="middle">tableaux de bord</text>
+    </svg>
         <figcaption>Étapes de l'étude, des fichiers bruts du panel aux tableaux de bord.</figcaption>
       </figure>
 

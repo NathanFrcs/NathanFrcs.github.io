@@ -26,7 +26,7 @@
 <link rel="preload" href="../../fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/fonts.css?v=1">
-<link rel="stylesheet" href="../../css/site.css?v=v3d">
+<link rel="stylesheet" href="../../css/site.css?v=v3e">
 </head>
 <body>
 <div class="wrap">
@@ -34,7 +34,7 @@
 <header class="top"><b><a href="../index.html" style="color:inherit;text-decoration:none">Nathan François</a></b><nav><a href="../index.html#work">Work</a><a href="../index.html#background">Background</a><a href="../index.html#contact">Contact</a><a class="lang" href="../../projets/renault.html" hreflang="fr" lang="fr" title="Version française">FR</a></nav></header>
 
 <article class="article">
-  <a class="back" href="../index.html#work">← All work</a>
+  <div class="haut"><a class="back" href="../index.html#work">← All work</a><a class="back" href="../../cv/nathan-francois-cv-en.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
   <h1>Household car demand after Dieselgate</h1>
   <p class="meta">Renault Group · graduate internship and Master's thesis · April to November 2025</p>
 
@@ -42,7 +42,7 @@
     <h2>Summary</h2>
     <ul>
       <li><b>The question.</b> After the 2015 diesel scandal, are changes in household purchases explained by vehicle prices, or by a change in what households look for?</li>
-      <li>Twenty years of the Kantar Parc Auto panel harmonised into a single database. Since the panel is a sample, its representativeness was checked by comparing its volumes with ADEME statistics.</li>
+      <li>Twenty years of the Kantar Parc Auto panel harmonised into a single database. Since the panel is a sample, its main trends were compared with ADEME statistics.</li>
       <li>A typology of households in three profiles, learned before Dieselgate and kept stable over time.</li>
       <li>A demand model (Berry's 1994 logit) that separates the effect of price from that of preferences, profile by profile.</li>
       <li>Dashboards for strategy departments. The data and numerical results are confidential: only the method is described here.</li>
@@ -64,7 +64,7 @@
         <li>Consistency checks and filters (outliers, panel weights), then comparison of the main fleet trends with ADEME statistics to validate the database.</li>
       </ul>
 <figure>
-        <svg viewBox="0 0 640 110" role="img" aria-label="Processing chain: Kantar panel, harmonised database, typology, demand model, reporting">
+        <svg class="large" viewBox="0 0 640 110" role="img" aria-label="Processing chain: Kantar panel, harmonised database, typology, demand model, reporting">
           <rect x="4" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
           <text x="60" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Kantar panel</text>
           <text x="60" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">2005-2024</text>
@@ -86,6 +86,27 @@
           <text x="572" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">dashboards</text>
 
         </svg>
+    <svg class="etroit" viewBox="0 0 330 354" role="img" aria-label="Processing chain: Kantar panel, harmonised database, typology, demand model, reporting">
+      <rect x="35" y="2" width="260" height="54" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+      <text x="165" y="26" font-size="14" fill="#151515" text-anchor="middle" font-weight="600">Kantar panel</text>
+      <text x="165" y="44" font-size="13" fill="#5f5f5f" text-anchor="middle">2005-2024</text>
+      <path d="M165 59v11M161 66l4 5 4 -5" fill="none" stroke="#151515"/>
+      <rect x="35" y="76" width="260" height="54" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+      <text x="165" y="100" font-size="14" fill="#151515" text-anchor="middle" font-weight="600">Harmonised data</text>
+      <text x="165" y="118" font-size="13" fill="#5f5f5f" text-anchor="middle">single dictionary</text>
+      <path d="M165 133v11M161 140l4 5 4 -5" fill="none" stroke="#151515"/>
+      <rect x="35" y="150" width="260" height="54" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+      <text x="165" y="174" font-size="14" fill="#151515" text-anchor="middle" font-weight="600">Typology</text>
+      <text x="165" y="192" font-size="13" fill="#5f5f5f" text-anchor="middle">3 household profiles</text>
+      <path d="M165 207v11M161 214l4 5 4 -5" fill="none" stroke="#151515"/>
+      <rect x="35" y="224" width="260" height="54" rx="10" fill="#34495e" stroke="#34495e"/>
+      <text x="165" y="248" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">Demand model</text>
+      <text x="165" y="266" font-size="13" fill="#e3e7ec" text-anchor="middle">instrumented logit</text>
+      <path d="M165 281v11M161 288l4 5 4 -5" fill="none" stroke="#151515"/>
+      <rect x="35" y="298" width="260" height="54" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
+      <text x="165" y="322" font-size="14" fill="#151515" text-anchor="middle" font-weight="600">Reporting</text>
+      <text x="165" y="340" font-size="13" fill="#5f5f5f" text-anchor="middle">dashboards</text>
+    </svg>
         <figcaption>Stages of the study, from the raw panel files to the dashboards.</figcaption>
       </figure>
 
