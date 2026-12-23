@@ -433,3 +433,5 @@ a.more:hover{text-decoration:underline}
 .feature.card:hover,.toc li.card:not(.tint):hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
 @media(hover:none){.feature.card:hover,.toc li.card:not(.tint):hover{transform:none}}
 @media(max-width:640px){.feature.card,.toc li.card:not(.tint){padding:24px 18px}}
+/* Formation : parcours juste sous le titre du diplôme, puis l'école */
+.tl .det.parcours{margin:0 0 2px}
