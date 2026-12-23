@@ -410,7 +410,7 @@ a.more:hover{text-decoration:underline}
 .strip .pills li[data-tip]:hover,.strip .pills li[data-tip]:focus{border-color:var(--acc);color:var(--acc);outline:none}
 .strip .pills li[data-tip]::after{content:attr(data-tip);display:none;position:absolute;z-index:20;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:250px;padding:9px 12px;border-radius:8px;background:var(--ink);color:#fff;font-size:13.5px;line-height:1.4;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
 .strip .pills li[data-tip]:hover::after,.strip .pills li[data-tip]:focus::after{display:block}
-@media(max-width:640px){.strip .pills{position:relative}.strip .pills li[data-tip]{position:static}.strip .pills li[data-tip]::after{left:0;right:0;width:auto;transform:none}}
+@media(max-width:1120px){.strip .pills{position:relative}.strip .pills li[data-tip]{position:static}.strip .pills li[data-tip]::after{left:0;right:0;width:auto;transform:none}}
 /* bas de l'accueil : une ligne par rubrique, titre à gauche */
 .strip{display:block;padding-top:0;margin-top:0;border-top:0}
 .strip>div{display:grid;grid-template-columns:170px minmax(0,1fr);column-gap:28px;align-items:start;justify-content:stretch;text-align:left;padding:16px 0}
@@ -425,3 +425,11 @@ a.more:hover{text-decoration:underline}
 .strip .tools img{width:22px;height:22px}
 @media(max-width:760px){.strip>div{grid-template-columns:minmax(0,1fr);row-gap:0}.strip>div>h4,.strip>div>:not(h4){grid-column:1;grid-row:auto}.strip>div>h4{margin-bottom:6px}.strip .tools{gap:10px 20px}}
 @media(max-width:360px){.top{flex-wrap:wrap;row-gap:4px}.top nav{margin-left:-5px}}
+/* Accueil : bulle légère sur les projets en blanc, mêmes marges que les bulles teintées */
+.feature.card,.toc li.card:not(.tint){background:#fff;border:0;border-radius:10px;box-shadow:var(--shadow);padding:30px 28px;transition:transform .2s ease,box-shadow .2s ease}
+.feature.card{margin:0 0 22px}
+.toc li.card,.toc li.card.tint{margin:0 0 22px}
+.toc li.card:last-child{margin-bottom:0}
+.feature.card:hover,.toc li.card:not(.tint):hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
+@media(hover:none){.feature.card:hover,.toc li.card:not(.tint):hover{transform:none}}
+@media(max-width:640px){.feature.card,.toc li.card:not(.tint){padding:24px 18px}}
