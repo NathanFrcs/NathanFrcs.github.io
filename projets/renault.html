@@ -41,11 +41,11 @@
   <section class="summary card">
     <h2>Résumé</h2>
     <ul>
-      <li><b>La question.</b> Après le scandale du diesel de 2015, les changements d'achat des ménages s'expliquent-ils par le prix des véhicules, ou par un changement de ce qu'ils recherchent ?</li>
-      <li>Vingt ans du panel Kantar Parc Auto harmonisés en une base unique. Le panel étant un échantillon, ses grandes tendances ont été comparées aux statistiques de l'ADEME.</li>
-      <li>Une typologie des ménages en trois profils, apprise avant le Dieselgate et maintenue stable dans le temps.</li>
-      <li>Un modèle de demande (logit de Berry, 1994) qui sépare l'effet du prix de celui des préférences, profil par profil.</li>
-      <li>Des tableaux de bord pour les directions stratégiques. Les données et les résultats chiffrés sont confidentiels : seule la méthode est décrite ici.</li>
+      <li><b>Question.</b> Après le scandale du diesel de 2015, les changements de véhicule des ménages s'expliquent-ils par les prix, ou par un changement de ce qu'ils recherchent ?</li>
+      <li><b>Données.</b> J'ai réuni vingt ans d'enquêtes auprès des ménages (panel Kantar Parc Auto) en une base unique.</li>
+      <li><b>Profils.</b> Les ménages sont classés en trois profils, définis avant le Dieselgate, pour comparer les mêmes types de foyers avant et après.</li>
+      <li><b>Modèle.</b> Un modèle de demande (logit de Berry, 1994) cherche à séparer l'effet du prix de celui des préférences, profil par profil.</li>
+      <li><b>Restitution.</b> Des tableaux de bord pour les directions stratégiques. Les données et les résultats chiffrés sont confidentiels : seule la méthode est décrite ici.</li>
     </ul>
   </section>
 
@@ -53,37 +53,37 @@
     <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Données</a></li><li><a href="#s3">3. Typologie des ménages</a></li><li><a href="#s4">4. Modèle de demande</a></li><li><a href="#s5">5. Portée et limites</a></li><li><a href="#s6">6. Restitution et prolongements</a></li></ol></nav>
     <div class="doc-body">
       <h2 id="s1">1. Question</h2>
-      <p>En septembre 2015, le scandale des émissions des moteurs diesel a touché tout le marché automobile européen. L'étude cherche à comprendre comment les ménages français ont ajusté leurs achats dans les années suivantes, et à distinguer deux mécanismes : une réaction au prix d'achat, ou un changement de ce que les ménages recherchent dans un véhicule.</p>
-      <p>L'enjeu dépasse le diesel : la même démarche sert à anticiper la réponse des ménages aux politiques publiques (bonus-malus, zones à faibles émissions, prix des carburants).</p>
+      <p>En septembre 2015, le scandale des émissions des moteurs diesel a touché tout le marché automobile européen. L'étude cherche à comprendre comment les ménages français ont adapté leurs choix de véhicules dans les années suivantes, et à distinguer deux mécanismes : une réaction au prix d'achat, ou un changement de ce que les ménages recherchent dans un véhicule.</p>
+      <p>L'enjeu dépasse le diesel : la même démarche peut servir à étudier la réponse des ménages aux politiques publiques (bonus-malus, zones à faibles émissions, prix des carburants).</p>
 
       <h2 id="s2">2. Données</h2>
       <p>L'étude repose sur le panel Kantar Parc Auto : environ 10 000 foyers interrogés chaque année sur leurs véhicules, leurs usages et leurs opinions, de 2005 à 2024. Chaque année est livrée en plusieurs fichiers dont les identifiants et les variables changent au fil des vagues.</p>
       <ul>
-        <li>Harmonisation des cinq fichiers annuels en une base unique sur vingt ans, à partir d'un dictionnaire des variables construit automatiquement.</li>
+        <li>Harmonisation de ces fichiers en une base unique sur vingt ans, à partir d'un dictionnaire des variables construit automatiquement.</li>
         <li>Enrichissement de chaque véhicule : émissions de CO₂ par modèle et carburant, norme Euro, segment, cylindrée.</li>
-        <li>Contrôles de cohérence et filtres (valeurs aberrantes, pondérations du panel), puis comparaison des grandes tendances du parc avec les statistiques de l'ADEME pour valider la base.</li>
+        <li>Contrôles de cohérence et filtres (valeurs aberrantes, pondérations du panel), puis comparaison de la part du diesel dans les achats neufs avec les statistiques de l'ADEME.</li>
       </ul>
 <figure>
         <svg class="large" viewBox="0 0 640 110" role="img" aria-label="Chaîne de traitement : panel Kantar, base harmonisée, typologie, modèle de demande, restitution">
           <rect x="4" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
-          <text x="60" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Panel Kantar</text>
-          <text x="60" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">2005-2024</text>
+          <text x="60" y="50" font-size="11.5" font-weight="600" text-anchor="middle" fill="#151515">Panel Kantar</text>
+          <text x="60" y="70" font-size="11" text-anchor="middle" fill="#5f5f5f">2005-2024</text>
           <path d="M118 55 l10 0" stroke="#151515"/><path d="M124 51 l5 4 -5 4" fill="none" stroke="#151515"/>
           <rect x="132" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
-          <text x="188" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Base harmonisée</text>
-          <text x="188" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">dictionnaire unique</text>
+          <text x="188" y="50" font-size="11.5" font-weight="600" text-anchor="middle" fill="#151515">Base harmonisée</text>
+          <text x="188" y="70" font-size="11" text-anchor="middle" fill="#5f5f5f">dictionnaire unique</text>
           <path d="M246 55 l10 0" stroke="#151515"/><path d="M252 51 l5 4 -5 4" fill="none" stroke="#151515"/>
           <rect x="260" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
-          <text x="316" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Typologie</text>
-          <text x="316" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">3 profils de ménages</text>
+          <text x="316" y="50" font-size="11.5" font-weight="600" text-anchor="middle" fill="#151515">Typologie</text>
+          <text x="316" y="70" font-size="11" text-anchor="middle" fill="#5f5f5f">3 profils de ménages</text>
           <path d="M374 55 l10 0" stroke="#151515"/><path d="M380 51 l5 4 -5 4" fill="none" stroke="#151515"/>
           <rect x="388" y="20" width="112" height="70" rx="10" fill="#34495e" stroke="#34495e"/>
-          <text x="444" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#fff">Modèle de demande</text>
-          <text x="444" y="70" font-size="12" text-anchor="middle" fill="#e3e7ec">logit instrumenté</text>
+          <text x="444" y="50" font-size="11.5" font-weight="600" text-anchor="middle" fill="#fff">Modèle de demande</text>
+          <text x="444" y="70" font-size="11" text-anchor="middle" fill="#e3e7ec">prix et préférences</text>
           <path d="M502 55 l10 0" stroke="#151515"/><path d="M508 51 l5 4 -5 4" fill="none" stroke="#151515"/>
           <rect x="516" y="20" width="112" height="70" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
-          <text x="572" y="50" font-size="12.5" font-weight="600" text-anchor="middle" fill="#151515">Restitution</text>
-          <text x="572" y="70" font-size="12" text-anchor="middle" fill="#5f5f5f">tableaux de bord</text>
+          <text x="572" y="50" font-size="11.5" font-weight="600" text-anchor="middle" fill="#151515">Restitution</text>
+          <text x="572" y="70" font-size="11" text-anchor="middle" fill="#5f5f5f">tableaux de bord</text>
 
         </svg>
     <svg class="etroit" viewBox="0 0 330 354" role="img" aria-label="Chaîne de traitement : panel Kantar, base harmonisée, typologie, modèle de demande, restitution">
@@ -101,7 +101,7 @@
       <path d="M165 207v11M161 214l4 5 4 -5" fill="none" stroke="#151515"/>
       <rect x="35" y="224" width="260" height="54" rx="10" fill="#34495e" stroke="#34495e"/>
       <text x="165" y="248" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">Modèle de demande</text>
-      <text x="165" y="266" font-size="13" fill="#e3e7ec" text-anchor="middle">logit instrumenté</text>
+      <text x="165" y="266" font-size="13" fill="#e3e7ec" text-anchor="middle">prix et préférences</text>
       <path d="M165 281v11M161 288l4 5 4 -5" fill="none" stroke="#151515"/>
       <rect x="35" y="298" width="260" height="54" rx="10" fill="#ffffff" stroke="#d9d5cc"/>
       <text x="165" y="322" font-size="14" fill="#151515" text-anchor="middle" font-weight="600">Restitution</text>
@@ -112,34 +112,36 @@
 
       <h2 id="s3">3. Typologie des ménages</h2>
       <p>Les ménages ne réagissent pas tous de la même façon. Une analyse factorielle adaptée aux données mixtes (FAMD), suivie d'une classification hiérarchique (HCPC), regroupe les foyers en trois profils selon leur usage de la voiture et leur équipement : les petits utilisateurs urbains, les foyers actifs périurbains et les grands rouleurs diesel.</p>
-      <p>La typologie est apprise sur l'année 2014, avant le scandale, puis appliquée telle quelle aux années suivantes : chaque foyer est rattaché au profil le plus proche. Les groupes restent ainsi comparables dans le temps, ce qui permet de suivre leurs choix avant et après 2015.</p>
+      <p>La typologie est apprise sur l'année 2014, avant le scandale, puis appliquée telle quelle aux années suivantes : chaque foyer est rattaché, chaque année, au profil le plus proche. Les profils restent ainsi comparables avant et après 2015. Seule leur définition est fixe : un foyer peut passer de l'un à l'autre.</p>
 
       <h2 id="s4">4. Modèle de demande</h2>
       <p>La question posée au modèle : à prix égal, le diesel est-il devenu moins attractif après 2015, et pour quels ménages ?</p>
-      <p>Le modèle relie les parts de marché de chaque type de véhicule à son prix et à ses caractéristiques. Ces parts sont calculées pour chaque profil et chaque année, de 2014 à 2019. Un type de véhicule est défini par la marque, le segment, le carburant, la norme Euro et la classe de cylindrée.</p>
+      <p>Le modèle relie la part de marché de chaque type de véhicule à son prix et à ses caractéristiques. Un type de véhicule est défini par la marque, le segment, le carburant, la norme Euro et la classe de cylindrée.</p>
+      <p>Les parts sont calculées pour chaque profil et chaque année, à partir des véhicules que possèdent les foyers. La base couvre 2005 à 2024 ; le modèle porte sur 2014 à 2019, autour du scandale.</p>
       <ul>
-        <li>Logit agrégé (Berry, 1994) : inversion des parts de marché, puis estimation par doubles moindres carrés.</li>
-        <li>Le prix est endogène : il reflète aussi des qualités que l'économètre n'observe pas. Il est donc instrumenté par la puissance et les émissions des véhicules concurrents du même segment, d'autres marques.</li>
-        <li>Effets fixes d'année ; tests de pertinence et de validité des instruments (F de première étape, Sargan, Wu-Hausman) et vérification de la stabilité en retirant un instrument à la fois.</li>
-        <li>Une interaction entre le diesel et la période (<span class="nw">2014-2015</span>, <span class="nw">2016-2017</span>, <span class="nw">2018-2019</span>) mesure l'évolution de l'attrait du diesel, à prix donné.</li>
+        <li><b>Évolution du diesel.</b> Une interaction entre le diesel et la période (<span class="nw">2014-2015</span>, <span class="nw">2016-2017</span>, <span class="nw">2018-2019</span>) mesure comment son attrait évolue, à prix donné.</li>
+        <li><b>Estimation.</b> L'attrait de chaque type de véhicule est déduit de sa part de marché, puis relié à son prix et à ses caractéristiques (logit agrégé de Berry, 1994, estimé par doubles moindres carrés).</li>
+        <li><b>Effet du prix.</b> Un véhicule peut être cher parce qu'il a des qualités absentes des données : relier directement le prix et les parts de marché serait trompeur. Le modèle s'appuie donc sur la puissance et les émissions des véhicules concurrents du même segment, d'autres marques (variables instrumentales). Le test de Wu-Hausman indique si cette correction est nécessaire.</li>
+        <li><b>Contrôles.</b> Effets fixes d'année, tests des instruments (F de première étape, Sargan) et vérification de la stabilité en retirant un instrument à la fois.</li>
       </ul>
       <p>Les résultats chiffrés appartiennent à Renault Group et ne sont pas diffusés.</p>
 
       <h2 id="s5">5. Portée et limites</h2>
       <ul>
         <li><b>Une évolution, pas l'effet du seul scandale.</b> Tous les ménages ont connu le Dieselgate : il n'existe pas de groupe témoin. Après 2015, la fiscalité des carburants et les restrictions de circulation ont aussi changé.</li>
-        <li><b>Des profils liés au carburant.</b> La motorisation fait partie des critères de la typologie. La fixer en 2014 évite que les profils changent avec les achats étudiés, sans supprimer ce lien.</li>
+        <li><b>Des profils liés au carburant.</b> Le carburant fait partie des critères de la typologie. Un foyer qui abandonne le diesel peut donc changer de profil, même si la définition des profils est fixée en 2014.</li>
+        <li><b>Un parc, pas seulement des achats.</b> Les parts de marché portent sur les véhicules possédés, et non sur les seuls achats de l'année : les nouveaux choix y apparaissent avec retard.</li>
         <li><b>Un modèle simple.</b> Dans un logit agrégé, quand un véhicule perd de son attrait, ses acheteurs se reportent sur les autres en proportion de leurs parts de marché, même s'ils se ressemblent peu.</li>
         <li><b>Des instruments indirects.</b> Ils reposent sur les caractéristiques des concurrents, faute de données sur les coûts de production.</li>
       </ul>
 
       <h2 id="s6">6. Restitution et prolongements</h2>
       <ul>
-        <li>Tableaux de bord Power BI destinés aux directions stratégiques, et page de visualisation des profils utilisable sans logiciel statistique.</li>
-        <li>Scripts R numérotés et documentés, avec une procédure pour intégrer l'année 2025 du panel.</li>
         <li>Présentation des travaux à des cadres dirigeants.</li>
-        <li>Pistes d'amélioration : instruments fondés sur les coûts de production (acier, taux de change, fret), et un traitement plus fin des valeurs atypiques.</li>
+        <li>Tableaux de bord Power BI destinés aux directions stratégiques, et page de visualisation des profils utilisable sans logiciel statistique.</li>
+        <li>Scripts R numérotés et documentés, de la base au modèle.</li>
       </ul>
+      <p>Deux améliorations sont possibles : des instruments fondés sur les coûts de production et un traitement plus fin des valeurs atypiques. Une procédure documentée permet aussi d'ajouter les années suivantes du panel, et donc de prolonger l'étude.</p>
 
       <p class="note">Outils<br>Données et modèles : R, Git.<br>Restitution : Power BI.</p>
     </div>
