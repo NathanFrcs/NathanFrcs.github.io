@@ -410,7 +410,7 @@ a.more:hover{text-decoration:underline}
 .strip .pills li[data-tip]:hover::after,.strip .pills li[data-tip]:focus::after{display:block}
 @media(max-width:640px){.strip .pills{position:relative}.strip .pills li[data-tip]{position:static}.strip .pills li[data-tip]::after{left:0;right:0;width:auto;transform:none}}
 /* bas de l'accueil : une ligne par rubrique, titre à gauche */
-.strip{display:block;padding-top:0}
+.strip{display:block;padding-top:0;margin-top:0;border-top:0}
 .strip>div{display:grid;grid-template-columns:170px minmax(0,1fr);column-gap:28px;align-items:start;justify-content:stretch;text-align:left;padding:16px 0}
 .strip>div+div{border-top:1px solid var(--rule)}
 .strip>div>h4{grid-column:1;grid-row:1/span 6;margin:0;line-height:26px}
