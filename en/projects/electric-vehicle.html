@@ -43,7 +43,7 @@
     <ul>
       <li>A 30-question survey: 64 responses received, 48 kept for the final model.</li>
       <li>A probit model, suited to a yes/no answer, on the intention to buy within five years.</li>
-      <li>Two factors stand out: seeing the use as environmentally friendly (+34 points in the probability of considering a purchase) and acknowledging the influence of subsidies (+39 points).</li>
+      <li>Two factors stand out: seeing the use as environmentally friendly (72% are considering a purchase, against 32% of the others) and saying that subsidies influence one's decision (69%, against 23%).</li>
       <li>A small, unrepresentative sample: both associations stand out, but their size remains very uncertain.</li>
     </ul>
   </section>
@@ -52,35 +52,35 @@
     <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Survey</a></li><li><a href="#s3">3. Method</a></li><li><a href="#s4">4. Results</a></li><li><a href="#s5">5. Limitations</a></li></ol></nav>
     <div class="doc-body">
       <h2 id="s1">1. Question</h2>
-      <p>Electric vehicles are gaining ground, but adoption remains uneven. The study seeks to identify the factors that distinguish people ready to buy one within five years.</p>
+      <p>Electric vehicles are gaining ground, but adoption remains uneven. The study seeks to identify the factors that distinguish people considering buying one within five years.</p>
 
       <h2 id="s2">2. Survey</h2>
-      <p>A 30-question survey was designed and sent to relatives, classmates and teachers. Of 64 responses, 55 are usable after removing incorrectly entered or off-topic answers; 58% of these respondents are considering buying an electric vehicle within five years. Seven atypical responses were then set aside: the final model covers 48 people.</p>
+      <p>A 30-question survey was designed and sent out, mainly to relatives, friends and classmates. Of 64 responses, 55 are usable after removing incorrectly entered or off-topic answers; 58% of these respondents are considering buying an electric vehicle within five years. Six atypical responses, then one that weighed too heavily on the estimates, were set aside: the final model covers 48 people.</p>
 
       <h2 id="s3">3. Method</h2>
-      <p>In short: among the survey answers, keep those that best distinguish people ready to buy, then measure the effect of each.</p>
-      <p>The dependent variable is the intention to buy within five years (yes or no). Of 28 candidate factors, 16 are usable, and 8 are kept after removing variables too closely related to one another. Only two of them have a significant effect: they form the final model, a probit with robust standard errors.</p>
-      <p>This model correctly classifies 72.9% of respondents, whereas always answering “yes” would be right in 56% of cases (area under the ROC curve of 0.79; McFadden pseudo-R² of 0.25).</p>
+      <p>In short: among the survey answers, keep those that best distinguish people considering a purchase, then measure how each relates to that intention.</p>
+      <p>The dependent variable is the intention to buy within five years (yes or no). Of 28 candidate factors, 16 are usable, and 8 are kept after removing variables too closely related to one another. Only two of them have a statistically significant link with the intention, one that is hard to put down to chance alone: they form the final model, a probit with robust standard errors.</p>
+      <p>This model correctly classifies 72.9% of respondents, whereas always answering “yes” would be right in 56% of cases, the share of “yes” among these 48 responses (area under the ROC curve of 0.79; McFadden pseudo-R² of 0.25).</p>
 
       <h2 id="s4">4. Results</h2>
-      <p>The gap is already visible in the raw answers. Among the 29 people who see the use of an electric vehicle as environmentally friendly, 72% are considering a purchase, against 32% of the 19 others. Among the 35 who acknowledge the influence of purchase subsidies, the share is 69%, against 23% of the 13 others.</p>
-      <p>The model separates the two effects: with the other answer held equal, the probability of considering a purchase is about 34 points higher in the first case and 39 points higher in the second.</p>
+      <p>The gap is already visible in the raw answers. Among the 29 people who see the use of an electric vehicle as environmentally friendly, 72% are considering a purchase, against 32% of the 19 others. Among the 35 who say subsidies influence their own purchase decision, the share is 69%, against 23% of the 13 others.</p>
+      <p>The model separates the two associations. Between two people who gave the same answer to the other question, the probability of considering a purchase is about 38 percentage points higher in the first case and 43 in the second. These gaps are close to those in the raw answers.</p>
 <figure>
-        <svg viewBox="0 0 340 118" style="min-width:0;max-width:430px" role="img" aria-label="Probability of considering a purchase: 34 points higher for those who see the use as green (interval 16 to 52), 39 points higher for those who acknowledge the influence of subsidies (interval 19 to 58)">
-          <text x="0" y="13" font-size="13" font-weight="600" fill="#151515">Probability of considering a purchase</text>
-          <text x="0" y="41" font-size="13" fill="#151515">See the use as green</text><text x="340" y="41" font-size="13" font-weight="600" text-anchor="end" fill="#151515">+34 points</text>
-          <rect x="0" y="48" width="170" height="15" fill="#c3cad3"/><path d="M81 55.5H259M81 51v9M259 51v9" stroke="#34495e" stroke-width="2" fill="none"/>
-          <text x="0" y="89" font-size="13" fill="#151515">Acknowledge the influence of subsidies</text><text x="340" y="89" font-size="13" font-weight="600" text-anchor="end" fill="#151515">+39 points</text>
-          <rect x="0" y="96" width="194" height="15" fill="#c3cad3"/><path d="M95 103.5H292M95 99v9M292 99v9" stroke="#34495e" stroke-width="2" fill="none"/>
+        <svg viewBox="0 0 340 118" style="min-width:0;max-width:430px" role="img" aria-label="Probability of considering a purchase: 38 points higher for those who see the use as green (interval 13 to 63), 43 points higher for those whose decision is influenced by subsidies (interval 18 to 69)">
+          <text x="0" y="13" font-size="13" font-weight="600" fill="#151515">Probability of considering a purchase within five years</text>
+          <text x="0" y="41" font-size="13" fill="#151515">See the use as green</text><text x="340" y="41" font-size="13" font-weight="600" text-anchor="end" fill="#151515">+38 points</text>
+          <rect x="0" y="48" width="171" height="15" fill="#c3cad3"/><path d="M60 55.5H284M60 51v9M284 51v9" stroke="#34495e" stroke-width="2" fill="none"/>
+          <text x="0" y="89" font-size="13" fill="#151515">Influenced by subsidies in their decision</text><text x="340" y="89" font-size="13" font-weight="600" text-anchor="end" fill="#151515">+43 points</text>
+          <rect x="0" y="96" width="194" height="15" fill="#c3cad3"/><path d="M79 103.5H310M79 99v9M310 99v9" stroke="#34495e" stroke-width="2" fill="none"/>
         </svg>
-        <figcaption>Average marginal effects of the final model. Bar: estimate; line: 95% confidence interval, from 16 to 52 points for green use and from 19 to 58 points for subsidies.</figcaption>
+        <figcaption>Average gap between “no” and “yes” in the final model. Bar: estimate; line: 95% confidence interval, from 13 to 63 points for seeing the use as green and from 18 to 69 points for subsidies.</figcaption>
       </figure>
       <p>In this sample, purchase intention therefore goes hand in hand with seeing the vehicle as green and with the importance given to subsidies. The survey cannot tell whether subsidies trigger the purchase.</p>
 
       <h2 id="s5">5. Limitations</h2>
       <ul>
         <li>Small, unrepresentative sample, mostly students and managers: the results do not generalise to the population.</li>
-        <li>With 48 responses, the intervals are wide. If the seven responses set aside are put back, both effects remain significant at the 5% level, but they are smaller.</li>
+        <li>With 48 responses, the intervals are wide. If the seven responses set aside are put back, both associations remain significant at the 5% level, but they are smaller.</li>
         <li>The two factors were kept out of eight because they were significant, on the same responses: the final model's intervals do not account for this and are too optimistic. The share of correct predictions is also computed on these responses.</li>
         <li>An association, not a cause: someone already set on buying may, for that very reason, see the vehicle as greener or take more interest in subsidies.</li>
         <li>A long questionnaire, which may have discouraged some respondents.</li>

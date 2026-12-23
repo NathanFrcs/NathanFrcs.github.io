@@ -43,7 +43,7 @@
     <ul>
       <li>Une enquête de 30 questions : 64 réponses reçues, 48 retenues pour le modèle final.</li>
       <li>Un modèle probit, adapté à une réponse par oui ou non, sur l'intention d'achat dans les cinq ans.</li>
-      <li>Deux facteurs ressortent : juger l'usage écologique (+34 points de probabilité d'envisager l'achat) et reconnaître l'influence des aides (+39 points).</li>
+      <li>Deux facteurs ressortent : juger l'usage écologique (72 % envisagent l'achat, contre 32 % des autres) et déclarer que les aides influencent sa décision (69 %, contre 23 %).</li>
       <li>Un échantillon petit et peu représentatif : les deux liens ressortent, mais leur ampleur reste très incertaine.</li>
     </ul>
   </section>
@@ -52,35 +52,35 @@
     <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Enquête</a></li><li><a href="#s3">3. Méthode</a></li><li><a href="#s4">4. Résultats</a></li><li><a href="#s5">5. Limites</a></li></ol></nav>
     <div class="doc-body">
       <h2 id="s1">1. Question</h2>
-      <p>Le véhicule électrique progresse, mais son adoption reste inégale. L'étude cherche à identifier les facteurs qui distinguent les personnes prêtes à en acheter un dans les cinq ans.</p>
+      <p>Le véhicule électrique progresse, mais son adoption reste inégale. L'étude cherche à identifier les facteurs qui distinguent les personnes qui envisagent d'en acheter un dans les cinq ans.</p>
 
       <h2 id="s2">2. Enquête</h2>
-      <p>Un questionnaire de 30 questions a été conçu et diffusé auprès de proches, de camarades de promotion et d'enseignants. Sur 64 réponses, 55 sont exploitables après retrait des réponses mal saisies ou hors sujet ; 58 % de ces répondants envisagent l'achat d'un véhicule électrique dans les cinq ans. Sept réponses atypiques ont ensuite été écartées : le modèle final porte sur 48 personnes.</p>
+      <p>Un questionnaire de 30 questions a été conçu et diffusé, notamment auprès de proches et de camarades de promotion. Sur 64 réponses, 55 sont exploitables après retrait des réponses mal saisies ou hors sujet ; 58 % de ces répondants envisagent l'achat d'un véhicule électrique dans les cinq ans. Six réponses atypiques, puis une réponse qui pesait trop sur les estimations, ont ensuite été écartées : le modèle final porte sur 48 personnes.</p>
 
       <h2 id="s3">3. Méthode</h2>
-      <p>En résumé : parmi les réponses au questionnaire, retenir celles qui distinguent le mieux les personnes prêtes à acheter, puis mesurer l'effet de chacune.</p>
-      <p>La variable expliquée est l'intention d'achat dans les cinq ans (oui ou non). Parmi 28 facteurs candidats, 16 sont exploitables, puis 8 sont gardés après retrait des variables trop liées entre elles. Seuls deux d'entre eux ont un effet significatif : ils forment le modèle final, un probit avec écarts-types robustes.</p>
-      <p>Ce modèle classe correctement 72,9 % des répondants, alors que répondre toujours « oui » donnerait raison dans 56 % des cas (aire sous la courbe ROC de 0,79 ; pseudo-R² de McFadden de 0,25).</p>
+      <p>En résumé : parmi les réponses au questionnaire, retenir celles qui distinguent le mieux les personnes qui envisagent l'achat, puis mesurer le lien de chacune avec cette intention.</p>
+      <p>La variable expliquée est l'intention d'achat dans les cinq ans (oui ou non). Parmi 28 facteurs candidats, 16 sont exploitables, puis 8 sont gardés après retrait des variables trop liées entre elles. Seuls deux d'entre eux ont un lien statistiquement significatif avec l'intention, c'est-à-dire difficile à attribuer au seul hasard : ils forment le modèle final, un probit avec écarts-types robustes.</p>
+      <p>Ce modèle classe correctement 72,9 % des répondants, alors que répondre toujours « oui » donnerait raison dans 56 % des cas, la part de « oui » parmi ces 48 réponses (aire sous la courbe ROC de 0,79 ; pseudo-R² de McFadden de 0,25).</p>
 
       <h2 id="s4">4. Résultats</h2>
-      <p>L'écart se voit d'abord dans les réponses brutes. Parmi les 29 personnes qui jugent l'usage d'un véhicule électrique écologique, 72 % envisagent l'achat, contre 32 % des 19 autres. Parmi les 35 qui reconnaissent l'influence des aides à l'achat, elles sont 69 %, contre 23 % des 13 autres.</p>
-      <p>Le modèle sépare les deux effets : à l'autre réponse égale, la probabilité d'envisager l'achat est plus élevée d'environ 34 points dans le premier cas et de 39 points dans le second.</p>
+      <p>L'écart se voit d'abord dans les réponses brutes. Parmi les 29 personnes qui jugent l'usage d'un véhicule électrique écologique, 72 % envisagent l'achat, contre 32 % des 19 autres. Parmi les 35 qui déclarent que les aides influencent leur décision d'achat, cette part est de 69 %, contre 23 % des 13 autres.</p>
+      <p>Le modèle sépare les deux liens. Entre deux personnes qui ont donné la même réponse à l'autre question, la probabilité d'envisager l'achat est plus élevée d'environ 38 points sur 100 dans le premier cas et de 43 dans le second. Ces écarts sont proches de ceux des réponses brutes.</p>
 <figure>
-        <svg viewBox="0 0 340 118" style="min-width:0;max-width:430px" role="img" aria-label="Probabilité d'envisager l'achat : 34 points de plus chez ceux qui jugent l'usage écologique (intervalle de 16 à 52), 39 points de plus chez ceux qui reconnaissent l'influence des aides (intervalle de 19 à 58)">
+        <svg viewBox="0 0 340 118" style="min-width:0;max-width:430px" role="img" aria-label="Probabilité d'envisager l'achat : 38 points de plus chez ceux qui jugent l'usage écologique (intervalle de 13 à 63), 43 points de plus chez ceux dont la décision est influencée par les aides (intervalle de 18 à 69)">
           <text x="0" y="13" font-size="13" font-weight="600" fill="#151515">Probabilité d'envisager l'achat dans les cinq ans</text>
-          <text x="0" y="41" font-size="13" fill="#151515">Jugent l'usage écologique</text><text x="340" y="41" font-size="13" font-weight="600" text-anchor="end" fill="#151515">+34 points</text>
-          <rect x="0" y="48" width="170" height="15" fill="#c3cad3"/><path d="M81 55.5H259M81 51v9M259 51v9" stroke="#34495e" stroke-width="2" fill="none"/>
-          <text x="0" y="89" font-size="13" fill="#151515">Reconnaissent l'influence des aides</text><text x="340" y="89" font-size="13" font-weight="600" text-anchor="end" fill="#151515">+39 points</text>
-          <rect x="0" y="96" width="194" height="15" fill="#c3cad3"/><path d="M95 103.5H292M95 99v9M292 99v9" stroke="#34495e" stroke-width="2" fill="none"/>
+          <text x="0" y="41" font-size="13" fill="#151515">Jugent l'usage écologique</text><text x="340" y="41" font-size="13" font-weight="600" text-anchor="end" fill="#151515">+38 points</text>
+          <rect x="0" y="48" width="171" height="15" fill="#c3cad3"/><path d="M60 55.5H284M60 51v9M284 51v9" stroke="#34495e" stroke-width="2" fill="none"/>
+          <text x="0" y="89" font-size="13" fill="#151515">Influencés par les aides dans leur décision</text><text x="340" y="89" font-size="13" font-weight="600" text-anchor="end" fill="#151515">+43 points</text>
+          <rect x="0" y="96" width="194" height="15" fill="#c3cad3"/><path d="M79 103.5H310M79 99v9M310 99v9" stroke="#34495e" stroke-width="2" fill="none"/>
         </svg>
-        <figcaption>Effets marginaux moyens du modèle final. Barre : estimation ; trait : intervalle de confiance à 95 %, de 16 à 52 points pour l'usage écologique et de 19 à 58 points pour les aides.</figcaption>
+        <figcaption>Écart moyen entre « non » et « oui » d'après le modèle final. Barre : estimation ; trait : intervalle de confiance à 95 %, de 13 à 63 points pour l'usage écologique et de 18 à 69 points pour les aides.</figcaption>
       </figure>
       <p>Dans cet échantillon, l'intention d'achat va donc de pair avec la perception écologique du véhicule et avec l'importance accordée aux aides. L'enquête ne permet pas de dire si les aides déclenchent l'achat.</p>
 
       <h2 id="s5">5. Limites</h2>
       <ul>
         <li>Échantillon petit et peu représentatif, composé surtout d'étudiants et de cadres : les résultats ne se généralisent pas à la population.</li>
-        <li>Avec 48 réponses, les intervalles sont larges. Si l'on réintègre les sept réponses écartées, les deux effets restent significatifs au seuil de 5 %, mais ils sont plus faibles.</li>
+        <li>Avec 48 réponses, les intervalles sont larges. Si l'on réintègre les sept réponses écartées, les deux liens restent significatifs au seuil de 5 %, mais ils sont plus faibles.</li>
         <li>Les deux facteurs ont été retenus parmi huit parce qu'ils étaient significatifs, sur les mêmes réponses : les intervalles du modèle final n'en tiennent pas compte et sont trop optimistes. Le taux de bonnes prédictions est lui aussi calculé sur ces réponses.</li>
         <li>Une association, pas une cause : une personne déjà décidée à acheter peut aussi, pour cette raison, juger le véhicule plus écologique ou s'intéresser davantage aux aides.</li>
         <li>Questionnaire long, qui a pu décourager certains répondants.</li>

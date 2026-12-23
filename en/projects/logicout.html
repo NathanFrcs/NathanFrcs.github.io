@@ -43,7 +43,7 @@
     <ul>
       <li>A database of 19,000 simulations from Cerema's Logicout tool, 887 of which were kept after cleaning (535 distinct users).</li>
       <li>Two statistical models, one on cost, the other on emissions. In both, distance travelled is the main driver.</li>
-      <li>For the same distance and working time, refrigerated transport raises the cost of a round by about 19%, and each additional delivery point by about 11%.</li>
+      <li>For the same average distance between stops and the same handling and preparation time, refrigerated transport raises the cost of a round by about 19%, and each additional delivery point, with the extra leg it adds, by about 11%.</li>
       <li>The results are turned into practical recommendations for producers (action matrix).</li>
     </ul>
   </section>
@@ -52,30 +52,30 @@
     <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Data</a></li><li><a href="#s3">3. Method</a></li><li><a href="#s4">4. Results</a></li><li><a href="#s5">5. Limitations</a></li></ol></nav>
     <div class="doc-body">
       <h2 id="s1">1. Question</h2>
-      <p>Producers who sell through short supply chains often deliver to their customers themselves. Transport then accounts for a large share of their costs and emissions, without them always knowing what weighs most. The thesis seeks to identify the levers that drive the cost and emissions of a delivery round.</p>
+      <p>Producers who sell through short supply chains often deliver to their customers themselves. Transport then adds to their costs and emissions, and they do not always know which factors matter most. The thesis seeks to identify the factors that drive the cost and emissions of a delivery round.</p>
 
       <h2 id="s2">2. Data</h2>
-      <p>The study draws on Logicout, an online tool from Cerema, a French public agency for transport and planning expertise, that lets a producer simulate the cost and emissions of their delivery rounds. The raw database contains about 19,000 simulations. After cleaning (complete simulations, light commercial vehicles, routes filled in), 887 simulations, run by 535 distinct users, are kept.</p>
+      <p>The study draws on Logicout, an online tool from Cerema, a French public agency for transport and planning expertise, that lets a producer simulate the cost and emissions of their delivery rounds. The raw database contains about 19,000 simulations. After cleaning (complete simulations, light commercial vehicles, route details provided), 887 simulations, run by 535 distinct users, are kept. The models use about 700 simulations, after removing extreme or zero values.</p>
       <p>These are simulations entered by users, not observed delivery rounds: the results describe the simulated situations. Cerema's data are not disclosed.</p>
 
       <h2 id="s3">3. Method</h2>
-      <p>In short: identify which characteristics of delivery rounds go together, then measure the specific effect of each on cost and emissions, the others being equal.</p>
+      <p>In short: identify which characteristics of delivery rounds go together, then estimate the effect associated with each on cost and emissions, the others being equal.</p>
       <ul>
         <li>Exploratory analysis: principal component analysis and correlations between the characteristics of the rounds.</li>
         <li>Multiple linear regressions in logarithms on cost and on emissions, supplemented by robust estimation. The cost model accounts for kilometres, handling and preparation time, refrigeration, number of delivery points, vehicle type and Euro standard.</li>
         <li>Model with interactions, selected stepwise using the Akaike criterion.</li>
-        <li>Decision trees and an action matrix, to turn the results into recommendations for producers.</li>
+        <li>Decision trees drawn up from the results, and an action matrix (a table ranking the levers), to turn the results into recommendations for producers.</li>
       </ul>
 
       <h2 id="s4">4. Results</h2>
-      <p><b>Cost.</b> Mileage is the main driver: 1% more kilometres raises cost by about 0.6%. For the same distance and working time, two factors clearly stand out: refrigerated transport and the number of delivery points. The model reproduces 93% of the cost differences between simulations (R² of 0.93), a level that is partly to be expected (see limitations).</p>
+      <p><b>Cost.</b> Mileage is the main driver: 1% more kilometres raises cost by about 0.6%. For the same average distance between stops and the same handling and preparation time, two factors clearly stand out: refrigerated transport and the number of delivery points. Using a small van rather than a standard van reduces cost by about 6%. The model reproduces 92% of the cost differences between simulations (R² of 0.92), a level that is partly to be expected (see limitations).</p>
 <figure>
         <svg class="large" viewBox="0 0 640 140" role="img" aria-label="Effect on the cost of a delivery round: refrigerated vehicle +19%, additional delivery point +11%, small van −6%">
           <line x1="300" y1="10" x2="300" y2="134" stroke="#151515"/>
           <g font-size="14" fill="#151515">
           <text x="0" y="30">Refrigerated vehicle</text><rect x="300" y="17" width="228" height="18" fill="#34495e"/><text x="536" y="31">+19%</text>
           <text x="0" y="70">Additional delivery point</text><rect x="300" y="57" width="132" height="18" fill="#34495e"/><text x="440" y="71">+11%</text>
-          <text x="0" y="110">Small van</text><rect x="228" y="97" width="72" height="18" fill="#c3cad3"/><text x="220" y="111" text-anchor="end">−6%</text>
+          <text x="0" y="110">Using a small van</text><rect x="228" y="97" width="72" height="18" fill="#c3cad3"/><text x="220" y="111" text-anchor="end">−6%</text>
           </g>
         </svg>
     <svg class="etroit" viewBox="0 0 330 138" role="img" aria-label="Effect on the cost of a delivery round: refrigerated vehicle +19%, additional delivery point +11%, small van −6%">
@@ -85,25 +85,27 @@
       <text x="0" y="62" font-size="14" fill="#151515">Additional delivery point</text>
       <text x="330" y="62" font-size="14" fill="#151515" text-anchor="end" font-weight="600">+11%</text>
       <rect x="79.2" y="69" width="145.2" height="14" fill="#34495e"/>
-      <text x="0" y="110" font-size="14" fill="#151515">Small van</text>
+      <text x="0" y="110" font-size="14" fill="#151515">Using a small van</text>
       <text x="330" y="110" font-size="14" fill="#151515" text-anchor="end" font-weight="600">−6%</text>
       <rect x="0" y="117" width="79.2" height="14" fill="#c3cad3"/>
       <line x1="79.2" y1="18" x2="79.2" y2="38" stroke="#151515"/><line x1="79.2" y1="66" x2="79.2" y2="86" stroke="#151515"/><line x1="79.2" y1="114" x2="79.2" y2="134" stroke="#151515"/>
     </svg>
-        <figcaption>Estimated effect on the total cost of a delivery round for the producer, all else being equal. Small van: compared with a standard van.</figcaption>
+        <figcaption>Estimated effect on the total cost of a delivery round for the producer, all else being equal. Delivery point: extra leg included. Small van: compared with a standard van.</figcaption>
       </figure>
       <p>One more delivery point raises the total cost of the round, but it also spreads that cost over more deliveries: the cost per delivery may therefore fall.</p>
-      <p><b>Emissions.</b> They follow distance almost exactly: 1% more kilometres raises emissions by about 1%. For the same distance, an additional delivery point adds only about 1%.</p>
-      <p><b>Recommendations.</b> To reduce cost, the action matrix ranks levers by their effect and ease of implementation. At the top: switching off the engine at every stop, then reducing kilometres and handling time per delivery point, then choosing a vehicle suited to the route. Doing without refrigeration would clearly reduce cost, but is only possible for products that do not need it.</p>
+      <p><b>Emissions.</b> Measured as an average per leg between two stops, they follow distance almost exactly: 1% more kilometres raises emissions by about 1%.</p>
+      <p><b>Recommendations.</b> To reduce cost, the action matrix scores each lever on its effect and ease of implementation. The scores draw on the results, with some judgement. At the top: switching off the engine at every stop (not measured by the model), then reducing kilometres and handling time per delivery point, then choosing a vehicle suited to the route. Doing without refrigeration would clearly reduce cost, but is only possible for products that do not need it.</p>
+      <p>Cutting cost and cutting emissions do not always go together: a small van cuts cost most, for example, but a standard van is better for emissions when refrigeration is needed.</p>
 
       <h2 id="s5">5. Limitations</h2>
       <ul>
         <li>The data are user-entered simulations: they reflect the assumptions of the tool's users more than measured delivery rounds.</li>
-        <li>The tool computes cost from the very characteristics the model uses: a high R² is therefore partly mechanical. The model is useful for ranking factors, not for predicting the cost of an actual round.</li>
-        <li>The same user may have saved several similar simulations, which are then not independent. This dependence was corrected for the model's predictions, not for the effects shown here, whose precision is probably overstated.</li>
-        <li>Emissions add up several gases using debatable weights. The effect of the Euro standard, which depends heavily on them, is therefore not quantified here.</li>
+        <li>The tool computes cost and emissions from characteristics the models also use: the high R² and the near-exact link between distance and emissions are therefore partly mechanical. The models are useful for ranking factors, not for predicting an actual round.</li>
+        <li>The same user may have saved several similar simulations, which are then not independent. This dependence was not corrected for the effects shown here, whose precision is probably overstated.</li>
+        <li>The emissions figure combines several pollutants using debatable weights. The effect of the Euro standard, which depends heavily on these weights, is therefore not quantified here.</li>
         <li>Logicout users are not a representative sample of short supply chain producers.</li>
-        <li>The recommendations of the action matrix rest on assumptions that vary across sectors.</li>
+        <li>Simulations whose legs between stops average more than 53 km were excluded: the results do not apply to long distances.</li>
+        <li>The scores in the action matrix are partly a matter of judgement and should be adapted to each producer.</li>
       </ul>
 
       <p class="note">Tools<br>Analysis: R (regressions, principal component analysis).</p>

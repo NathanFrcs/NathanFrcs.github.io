@@ -41,11 +41,11 @@
   <section class="summary card">
     <h2>Summary</h2>
     <ul>
-      <li><b>Question.</b> After the 2015 diesel scandal, are changes in households' vehicles explained by prices, or by a change in what households look for?</li>
-      <li><b>Data.</b> I brought twenty years of household surveys (the Kantar Parc Auto panel) together into a single database.</li>
-      <li><b>Profiles.</b> Households are grouped into three profiles, defined before Dieselgate, so that the same types of household can be compared before and after.</li>
-      <li><b>Model.</b> A demand model (Berry's 1994 logit) seeks to separate the effect of price from that of preferences, profile by profile.</li>
-      <li><b>Reporting.</b> Dashboards for strategy departments. The data and numerical results are confidential: only the method is described here.</li>
+      <li><b>Question:</b> after the 2015 diesel scandal, did households choose their vehicles differently because prices had changed, or because diesel, even at the same price, appealed to them less than before?</li>
+      <li><b>Data:</b> I brought twenty years of household surveys (the Kantar Parc Auto panel) together into a single database.</li>
+      <li><b>Profiles:</b> households are grouped into three profiles, defined before Dieselgate, so that the same types of household can be compared before and after.</li>
+      <li><b>Model:</b> a demand model (Berry's 1994 logit) seeks to separate the effect of price from that of preferences, profile by profile.</li>
+      <li><b>Reporting:</b> dashboards for the Sustainable Mobility Research team. The data and numerical results are confidential: only the method is described here.</li>
     </ul>
   </section>
 
@@ -53,7 +53,7 @@
     <nav class="side" aria-label="Contents"><p>Contents</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Data</a></li><li><a href="#s3">3. Household typology</a></li><li><a href="#s4">4. Demand model</a></li><li><a href="#s5">5. Scope and limitations</a></li><li><a href="#s6">6. Reporting and next steps</a></li></ol></nav>
     <div class="doc-body">
       <h2 id="s1">1. Question</h2>
-      <p>In September 2015, the diesel emissions scandal hit the entire European car market. The study seeks to understand how French households adapted their vehicle choices in the following years, and to distinguish two mechanisms: a response to purchase price, or a change in what households look for in a vehicle.</p>
+      <p>In September 2015, the diesel emissions scandal hit the entire European car market. The study seeks to understand how French households adapted their vehicle choices in the following years, and to distinguish two explanations. Either prices changed, and households turned to vehicles that had become relatively cheaper. Or their preferences changed: even at the same price, diesel appeals to them less than before.</p>
       <p>The issue goes beyond diesel: the same approach can be used to study how households respond to public policies (bonus-malus scheme, low-emission zones, fuel prices).</p>
 
       <h2 id="s2">2. Data</h2>
@@ -115,11 +115,11 @@
       <p>The typology is built on 2014 data, before the scandal, then applied unchanged to the following years: each year, every household is assigned to the closest profile. The profiles thus remain comparable before and after 2015. Only their definition is fixed: a household can move from one to another.</p>
 
       <h2 id="s4">4. Demand model</h2>
-      <p>The question put to the model: at a given price, did diesel become less attractive after 2015, and for which households?</p>
+      <p>The question put to the model: at the same price, does diesel appeal less to households from 2016 onwards than in <span class="nw">2014-2015</span>, relative to other engine types (petrol, for example)? And for which profiles?</p>
       <p>The model links the market share of each vehicle type to its price and characteristics. A vehicle type is defined by brand, segment, fuel, Euro standard and engine size class.</p>
       <p>Shares are computed for each profile and each year, from the vehicles households own. The database covers 2005 to 2024; the model covers 2014 to 2019, around the time of the scandal.</p>
       <ul>
-        <li><b>Change in diesel.</b> An interaction between diesel and the period (<span class="nw">2014-2015</span>, <span class="nw">2016-2017</span>, <span class="nw">2018-2019</span>) measures how its appeal changes, at a given price.</li>
+        <li><b>Change in diesel.</b> An interaction between diesel and the period (<span class="nw">2014-2015</span>, <span class="nw">2016-2017</span>, <span class="nw">2018-2019</span>) measures how its appeal changes relative to other engine types, at a given price.</li>
         <li><b>Estimation.</b> The appeal of each vehicle type is inferred from its market share, then linked to its price and characteristics (Berry's 1994 aggregate logit, estimated by two-stage least squares).</li>
         <li><b>Effect of price.</b> A vehicle may be expensive because of qualities missing from the data, so linking price and market shares directly would be misleading. The model therefore relies on the power and emissions of competing vehicles in the same segment, from other brands (instrumental variables). The Wu-Hausman test indicates whether this correction is needed.</li>
         <li><b>Checks.</b> Year fixed effects, tests of the instruments (first-stage F, Sargan) and a stability check dropping one instrument at a time.</li>
@@ -137,8 +137,8 @@
 
       <h2 id="s6">6. Reporting and next steps</h2>
       <ul>
-        <li>Presentation of the work to senior executives.</li>
-        <li>Power BI dashboards for strategy departments, and a profile visualisation page usable without statistical software.</li>
+        <li>Presentation of the work to the Sustainable Mobility Research team.</li>
+        <li>Power BI dashboards for this team, and a profile visualisation page usable without statistical software.</li>
         <li>Numbered and documented R scripts, from the database to the model.</li>
       </ul>
       <p>Two improvements are possible: instruments based on production costs, and finer treatment of outliers. A documented procedure also makes it possible to add later waves of the panel, and so to extend the study.</p>

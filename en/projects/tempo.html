@@ -41,7 +41,7 @@
   <section class="summary card">
     <h2>Summary</h2>
     <ul>
-      <li><b>Question.</b> Under EDF's Tempo tariff, a peak-hour kWh costs 4.4 times as much on a red day as on a blue day. Does a household respond to this signal, at what times, and what does the response earn it?</li>
+      <li><b>Question.</b> Under EDF's Tempo tariff, a peak-hour kWh costs 4.4 times as much on a red day as on a blue day. Does a household respond to this signal, at what times, and how much does it gain from it?</li>
       <li><b>Result.</b> On a red day, the home cuts about a quarter of its peak-hour consumption compared with a comparable blue day (−1.1 kWh according to the main estimate), mostly in the afternoon and evening. On a white day, no reduction appears. Part may be shifted to the night before: no energy saving is demonstrated.</li>
       <li><b>Value.</b> Over the year studied, Tempo cost about €99 less than the peak/off-peak tariff, standing charge included (about €72 at current prices). Most of this gain comes from the low prices of blue days: the red-day response accounts for only about €16.</li>
       <li><b>Scope.</b> A single household, and a red-day effect whose size depends on the method: the results describe this home, not the population.</li>
@@ -101,12 +101,12 @@
     <li><b>Public data</b>Tempo colour of each day (RTE); successive price schedules (1 August 2025, 1 February 2026, 1 August 2026).</li>
     <li><b>Weather</b>Outdoor temperature from a nearby station.</li>
   </ul>
-  <p>The unit of analysis is the Tempo day, from 6 am to 6 am. The <span class="nw">2025-2026</span> winter has 142 usable days out of 151 (absences and incomplete readings excluded): 85 blue, 36 white and 21 red. The meter measures the whole home: heating, cooking and other appliances combined.</p>
+  <p>The unit of analysis is the Tempo day, from 6 am to 6 am. The <span class="nw">2025-2026</span> winter has 142 usable days out of 151 (absences, incomplete meter readings and days without temperature data excluded): 85 blue, 36 white and 21 red. The meter measures the whole home: heating, cooking and other appliances combined.</p>
 
   <h2 id="s3">3. Method</h2>
   <p>In short: compare each white or red day with a comparable blue day, then put a value on the difference.</p>
   <ul>
-    <li><b>Comparing like with like.</b> Red days are colder and fall on weekdays. A linear regression isolates the effect of the colour at equal outdoor temperature and type of day (weekday, Saturday, Sunday), for each time slot and for the night before.</li>
+    <li><b>Comparing like with like.</b> Red days are colder and fall on weekdays. A linear regression estimates the difference associated with the colour at equal outdoor temperature and type of day (weekday, Saturday, Sunday), for each time slot and for the night before.</li>
     <li><b>Uncertainty.</b> 95% confidence intervals, corrected for dependence between consecutive days (Newey-West, 7 days). An interval that contains zero means no effect is demonstrated.</li>
     <li><b>Robustness.</b> The effect of a red day is re-estimated under six variants of the model.</li>
     <li><b>Value.</b> Actual consumption over a full year (September 2025 to August 2026, 3,589 kWh) is costed under each tariff, at the prices including tax in force in each period (schedules of 1 August 2025, 1 February 2026 and 1 August 2026), 6 kVA standing charge included, then without the red-day response.</li>
@@ -234,7 +234,7 @@
       <text x="274.3" y="334" font-size="13" fill="#5f5f5f" text-anchor="middle">+1</text>
       <text x="165" y="355" font-size="13" fill="#5f5f5f" text-anchor="middle">kWh difference from a comparable blue day</text>
     </svg>
-    <figcaption>Difference in consumption from a blue day, at equal temperature and type of day, by time slot. Dot: estimate; line: 95% confidence interval. <span class="nw">2025-2026</span> winter, 142 days, whole home.</figcaption>
+    <figcaption>Difference in consumption from a blue day, at equal temperature and type of day, by time slot. Dot: estimate; line: 95% confidence interval. <span class="nw">2025-2026</span> winter, 140 days (temperature incomplete for 2 of the 142), whole home.</figcaption>
   </figure>
   <p><b>The response is concentrated in the afternoon and evening.</b> Between 2 pm and 6 pm, the reduction reaches 0.4 kWh (−41%); between 6 pm and 10 pm, 0.6 kWh (−37%). Before 2 pm, nothing clear. Between 11 am and 2 pm, consumption on a white day is even slightly higher (+0.3 kWh): this gap runs against the signal and, as a single case among about ten comparisons, may be due to chance. The evening peak is also when the grid is under most pressure.</p>
   <p><b>Part may be shifted to the night before.</b> On the night before a red day, consumption appears to rise by 1.7 kWh, which would fit with preheating in off-peak hours. But the interval (−1.5 to +4.8) contains zero: this shift is possible, not demonstrated. Two other models give a larger, significant shift (+3.1 to +3.3 kWh): here too, the result depends on the method.</p>
@@ -346,7 +346,7 @@
 
   <h2 id="s5">5. Economic value</h2>
   <p><b>Tempo is the cheapest tariff for this home.</b> Over an actual year, at the prices in force in each period, consumption cost €740 under Tempo, standing charge included. The same consumption would have cost €840 under the peak/off-peak tariff and €887 under the Base tariff, a gain of about €99 and €146 (rounded amounts).</p>
-  <p><b>The gain also depends on the price schedule.</b> Prices changed twice during the year. For the same consumption, the gain over the peak/off-peak tariff would have been about €130 at August 2025 prices, and about €73 at the prices in force since February 2026 (€72 at current prices).</p>
+  <p><b>The gain also depends on the price schedule.</b> Prices changed twice during the year. For the same consumption, the gain over the peak/off-peak tariff would have been about €130 at August 2025 prices, and about €73 at February 2026 prices (€72 at current prices).</p>
   <figure>
     <svg class="large" viewBox="0 0 640 196" role="img" aria-label="Annual cost of the same consumption, prices in force in each period: Base 887 euros, peak/off-peak 840, Tempo without red-day response about 757, actual Tempo 740, standing charge included">
     <text x="0" y="30" font-size="14" fill="#151515">Base</text>
@@ -379,9 +379,9 @@
     <figcaption>Annual cost of the same consumption by tariff, September 2025 to August 2026, 3,589 kWh (prices including tax in force in each period, 6 kVA standing charge included). "No red-day response": simulation, €747 to €768 depending on the effect used.</figcaption>
   </figure>
   <p><b>The gain comes mainly from blue days.</b> With no response at all to red days, Tempo would still be about €83 cheaper than the peak/off-peak tariff. The red-day response earns only about €16 a year (€7 to €27 depending on the effect used). Peak hours on red days account for 1.8% of kWh but 6% of the bill, standing charge included.</p>
-  <p><b>Cutting is not saving.</b> Night before and peak hours combined, the balance is +0.6 kWh (interval: −2.5 to +3.7): neither an energy saving nor extra consumption is demonstrated. What matters for the grid is when electricity is used, not how much.</p>
+  <p><b>Cutting is not saving.</b> Night before and peak hours combined, the balance is +0.6 kWh (interval: −2.5 to +3.7): no energy saving is demonstrated. Even its sign depends on the method: a significant increase when the month is also taken into account (+2.8 kWh; interval: +0.4 to +5.1), a significant decrease when the following night is counted instead of the night before (−2.4 kWh; −4.1 to −0.7). What matters for the grid is when electricity is used, not how much.</p>
   <p><b>The response is likely but modest.</b> With a 16% price rise, no reduction appears; at 4.4 times the price, a reduction appears with all six methods, but it is not significant with the most demanding one. Relative to the price rise, it corresponds to an elasticity of around −0.1 to −0.2.</p>
-  <p><b>The risk is asymmetric.</b> At current prices, one extra peak-hour kWh on each red day costs about €16 a year and reduces the advantage over the peak/off-peak tariff by about €11. Beyond about 12 kWh per red day at the prices of the year studied (about 9 kWh at current prices), Tempo becomes more expensive than the peak/off-peak tariff; this home uses 2.9. A home heated electrically during the day would quickly cross this threshold.</p>
+  <p><b>The risk is asymmetric.</b> At current prices, one extra peak-hour kWh on each red day costs about €16 a year and reduces the advantage over the peak/off-peak tariff by about €11. Beyond about 12 kWh per red day at the prices of the year studied (about 9 kWh at current prices), Tempo becomes more expensive than the peak/off-peak tariff; this home uses 2.9. This threshold is specific to this home; electric heating during the day on red days could be enough to cross it.</p>
   <figure>
     <svg class="large" viewBox="0 0 640 290" role="img" aria-label="Annual gain of Tempo over peak/off-peak by peak-hour consumption on a red day: 99 euros at the actual 2.9 kWh, zero around 12 kWh at the prices of the year studied, around 9 kWh at current prices">
     <g font-size="13" fill="#5f5f5f">
@@ -406,8 +406,8 @@
     <text x="313.0" y="95.5" font-size="13" fill="#151515">prices of the year studied</text>
     <circle cx="167.9" cy="67.3" r="6" fill="#8a2c3b"/>
     <text x="179.9" y="59.3" font-size="13" fill="#151515" font-weight="600">2.9 kWh: ≈ €99 gain</text>
-    <line x1="481.8" y1="149.3" x2="481.8" y2="165.3" stroke="#151515" stroke-width="2"/>
-    <text x="489.8" y="147.3" font-size="13" fill="#151515">threshold ≈ 12 kWh</text>
+    <line x1="487.4" y1="149.3" x2="487.4" y2="165.3" stroke="#151515" stroke-width="2"/>
+    <text x="495.4" y="147.3" font-size="13" fill="#151515">threshold ≈ 12 kWh</text>
     </svg>
     <svg class="etroit" viewBox="0 0 330 284" role="img" aria-label="Annual gain of Tempo over peak/off-peak by peak-hour consumption on a red day: 99 euros at the actual 2.9 kWh, zero around 12 kWh at the prices of the year studied, around 9 kWh at current prices">
       <line x1="52" y1="202.7" x2="316" y2="202.7" stroke="#e3e3e3"/>
@@ -431,15 +431,15 @@
       <text x="174.8" y="95.5" font-size="13" fill="#151515">prices of the year studied</text>
       <circle cx="99.9" cy="67.3" r="6" fill="#8a2c3b"/>
       <text x="110.9" y="59.3" font-size="13" fill="#151515" font-weight="600">2.9 kWh: ≈ €99 gain</text>
-      <line x1="253.3" y1="149.3" x2="253.3" y2="165.3" stroke="#151515" stroke-width="2"/>
+      <line x1="256.1" y1="149.3" x2="256.1" y2="165.3" stroke="#151515" stroke-width="2"/>
       <text x="330" y="122" font-size="13" fill="#151515" text-anchor="end">threshold ≈ 12 kWh</text>
     </svg>
     <figcaption>Annual gain of Tempo over the peak/off-peak tariff, by peak-hour consumption on a red day, with the rest of consumption unchanged. Solid line: prices in force in each period; dashed: current prices all year. Dot: actual level in the <span class="nw">2025-2026</span> winter (64 kWh over 22 days).</figcaption>
   </figure>
 
   <h2 id="s6">6. Second winter, early signs</h2>
-  <p>Up to 20 December 2026, the home uses more electricity in peak hours whatever the colour. The occupants say they cook more, have more appliances and pay less attention to the colours; the meter points the same way. The red day remains below the blue day, despite much colder days, which is consistent with a response still being present. But with only three red days, no conclusion is possible before the end of the winter.</p>
-  <p>The rule also changed between the two winters. Since 1 November 2026, red days are the peak days of the French capacity mechanism, with a monthly minimum and maximum and excluding 24 and 31 December (<a href="https://www.cre.fr/fileadmin/Documents/Deliberations/2026/261021_2026-189_algorithme_de_tirage_jours_Tempo.pdf" target="_blank" rel="noopener">decision of the French energy regulator, CRE, 21 October 2026, in French</a>). One of the reasons is the run of 13 red days in March 2026, which were not days of high residual demand (demand net of renewables).</p>
+  <p>Up to 20 December 2026, the home uses more electricity in peak hours whatever the colour. The occupants say they cook more, have more appliances and pay less attention to the colours; the meter points the same way. The red day remains below the blue day, despite much colder days, which is consistent with a response still being present. But with only three usable red days, no conclusion is possible before the end of the winter.</p>
+  <p>The rule also changed between the two winters. Since 1 November 2026, red days are the peak days of the French capacity mechanism, with the cumulative number kept within monthly limits and excluding 24 and 31 December (<a href="https://www.cre.fr/fileadmin/Documents/Deliberations/2026/261021_2026-189_algorithme_de_tirage_jours_Tempo.pdf" target="_blank" rel="noopener">decision of the French energy regulator, CRE, 21 October 2026, in French</a>). One of the reasons is the run of 13 red days in March 2026, which were not days of high residual demand (demand net of renewables).</p>
   <table class="data">
     <thead><tr><th>Peak hours, kWh per day</th><th><span class="nw">2025-2026</span> winter</th><th><span class="nw">2026-2027</span> winter, up to 20 December</th></tr></thead>
     <tbody>
@@ -457,7 +457,7 @@
     <li><b>Demand response is estimated</b> by comparison with blue days, in the economic sense: it is not certified or sold on electricity markets.</li>
     <li><b>Colours are not assigned at random.</b> The regression adjusts for temperature and day of the week, not for everything else.</li>
     <li><b>The whole home is measured</b>, not each appliance: it is impossible to say what was switched off or shifted. What the occupants say about their attention is testimony, not measurement.</li>
-    <li><b>Second winter</b>: three red days so far, so no conclusion on whether the response wears off. Red days are no longer chosen under the same rule, which complicates the comparison.</li>
+    <li><b>Second winter</b>: three usable red days so far, so no conclusion on whether the response wears off. Red days are no longer chosen under the same rule, which complicates the comparison.</li>
     <li><b>Prices</b>: the August 2026 schedule is EDF's official one. The February 2026 schedule comes from the regulated schedule published by a local distributor, the August 2025 one from a comparison site citing EDF. Consumption is assumed to be the same under each tariff, whereas another tariff would have changed habits.</li>
   </ul>
 
@@ -472,7 +472,7 @@
     <li><span class="d">6 December 2026</span><span class="t">Gradual temperature rise.</span></li>
     <li><span class="d">10 December 2026</span><span class="t">Current strategy, without holding the temperature during the day.</span></li>
   </ol>
-  <p><b>No saving is demonstrated at this stage.</b> Over the same period in both years (1 November – 20 December), at equal weather, the difference is +1.1 kWh a day (interval: −0.4 to +2.7) and +€0.20 a day (−0.03 to +0.42), over 44 and 42 days. These differences are not significant, and they cannot be attributed to automation: the home's other uses grew at the same time, and the meter cannot separate them from heating. The current strategy roughly breaks even with manual control, but over only seven days. The assumed advantage of a gradual temperature rise is not demonstrated either.</p>
+  <p><b>No saving is demonstrated at this stage.</b> Over the same period in both years (1 November – 20 December), at equal weather, the home used 1.1 kWh more a day this winter than the previous one (interval: −0.4 to +2.7), or €0.20 more a day (−0.03 to +0.42), over 42 and 44 days. These differences are not significant; only the peak-hour increase is (+1.2 kWh a day; +0.1 to +2.3). None of this can be attributed to automation: the home's other uses grew at the same time, and the meter cannot separate them from heating. The current strategy roughly breaks even with manual control, but over only seven days. The assumed advantage of a gradual temperature rise is not demonstrated either.</p>
   <p>In the previous winter, manual control already placed two thirds of consumption in off-peak hours and limited peak-hour consumption on red days: there was little left to gain. The main value of automation is to protect the Tempo gain without daily intervention.</p>
 
   <h2 id="s9">9. Next steps</h2>

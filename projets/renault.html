@@ -41,11 +41,11 @@
   <section class="summary card">
     <h2>Résumé</h2>
     <ul>
-      <li><b>Question.</b> Après le scandale du diesel de 2015, les changements de véhicule des ménages s'expliquent-ils par les prix, ou par un changement de ce qu'ils recherchent ?</li>
-      <li><b>Données.</b> J'ai réuni vingt ans d'enquêtes auprès des ménages (panel Kantar Parc Auto) en une base unique.</li>
-      <li><b>Profils.</b> Les ménages sont classés en trois profils, définis avant le Dieselgate, pour comparer les mêmes types de foyers avant et après.</li>
-      <li><b>Modèle.</b> Un modèle de demande (logit de Berry, 1994) cherche à séparer l'effet du prix de celui des préférences, profil par profil.</li>
-      <li><b>Restitution.</b> Des tableaux de bord pour les directions stratégiques. Les données et les résultats chiffrés sont confidentiels : seule la méthode est décrite ici.</li>
+      <li><b>Question :</b> après le scandale du diesel de 2015, les ménages ont-ils choisi leur véhicule autrement parce que les prix avaient changé, ou parce que le diesel, même à prix égal, les attirait moins qu'avant ?</li>
+      <li><b>Données :</b> j'ai réuni vingt ans d'enquêtes auprès des ménages (panel Kantar Parc Auto) en une base unique.</li>
+      <li><b>Profils :</b> les ménages sont classés en trois profils, définis avant le Dieselgate, pour comparer les mêmes types de foyers avant et après.</li>
+      <li><b>Modèle :</b> un modèle de demande (logit de Berry, 1994) cherche à séparer l'effet du prix de celui des préférences, profil par profil.</li>
+      <li><b>Restitution :</b> des tableaux de bord pour l'équipe « Recherche en mobilité durable ». Les données et les résultats chiffrés sont confidentiels : seule la méthode est décrite ici.</li>
     </ul>
   </section>
 
@@ -53,7 +53,7 @@
     <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Question</a></li><li><a href="#s2">2. Données</a></li><li><a href="#s3">3. Typologie des ménages</a></li><li><a href="#s4">4. Modèle de demande</a></li><li><a href="#s5">5. Portée et limites</a></li><li><a href="#s6">6. Restitution et prolongements</a></li></ol></nav>
     <div class="doc-body">
       <h2 id="s1">1. Question</h2>
-      <p>En septembre 2015, le scandale des émissions des moteurs diesel a touché tout le marché automobile européen. L'étude cherche à comprendre comment les ménages français ont adapté leurs choix de véhicules dans les années suivantes, et à distinguer deux mécanismes : une réaction au prix d'achat, ou un changement de ce que les ménages recherchent dans un véhicule.</p>
+      <p>En septembre 2015, le scandale des émissions des moteurs diesel a touché tout le marché automobile européen. L'étude cherche à comprendre comment les ménages français ont adapté leurs choix de véhicules dans les années suivantes, et à distinguer deux explications. Soit les prix ont changé, et les ménages se sont tournés vers des véhicules devenus relativement moins chers. Soit leurs préférences ont changé : même à prix égal, le diesel les attire moins qu'avant.</p>
       <p>L'enjeu dépasse le diesel : la même démarche peut servir à étudier la réponse des ménages aux politiques publiques (bonus-malus, zones à faibles émissions, prix des carburants).</p>
 
       <h2 id="s2">2. Données</h2>
@@ -115,11 +115,11 @@
       <p>La typologie est apprise sur l'année 2014, avant le scandale, puis appliquée telle quelle aux années suivantes : chaque foyer est rattaché, chaque année, au profil le plus proche. Les profils restent ainsi comparables avant et après 2015. Seule leur définition est fixe : un foyer peut passer de l'un à l'autre.</p>
 
       <h2 id="s4">4. Modèle de demande</h2>
-      <p>La question posée au modèle : à prix égal, le diesel est-il devenu moins attractif après 2015, et pour quels ménages ?</p>
+      <p>La question posée au modèle : à prix égal, le diesel attire-t-il moins les ménages à partir de 2016 qu'en <span class="nw">2014-2015</span>, par rapport aux autres motorisations (l'essence, par exemple) ? Et pour quels profils ?</p>
       <p>Le modèle relie la part de marché de chaque type de véhicule à son prix et à ses caractéristiques. Un type de véhicule est défini par la marque, le segment, le carburant, la norme Euro et la classe de cylindrée.</p>
       <p>Les parts sont calculées pour chaque profil et chaque année, à partir des véhicules que possèdent les foyers. La base couvre 2005 à 2024 ; le modèle porte sur 2014 à 2019, autour du scandale.</p>
       <ul>
-        <li><b>Évolution du diesel.</b> Une interaction entre le diesel et la période (<span class="nw">2014-2015</span>, <span class="nw">2016-2017</span>, <span class="nw">2018-2019</span>) mesure comment son attrait évolue, à prix donné.</li>
+        <li><b>Évolution du diesel.</b> Une interaction entre le diesel et la période (<span class="nw">2014-2015</span>, <span class="nw">2016-2017</span>, <span class="nw">2018-2019</span>) mesure comment son attrait évolue par rapport aux autres motorisations, à prix donné.</li>
         <li><b>Estimation.</b> L'attrait de chaque type de véhicule est déduit de sa part de marché, puis relié à son prix et à ses caractéristiques (logit agrégé de Berry, 1994, estimé par doubles moindres carrés).</li>
         <li><b>Effet du prix.</b> Un véhicule peut être cher parce qu'il a des qualités absentes des données : relier directement le prix et les parts de marché serait trompeur. Le modèle s'appuie donc sur la puissance et les émissions des véhicules concurrents du même segment, d'autres marques (variables instrumentales). Le test de Wu-Hausman indique si cette correction est nécessaire.</li>
         <li><b>Contrôles.</b> Effets fixes d'année, tests des instruments (F de première étape, Sargan) et vérification de la stabilité en retirant un instrument à la fois.</li>
@@ -137,8 +137,8 @@
 
       <h2 id="s6">6. Restitution et prolongements</h2>
       <ul>
-        <li>Présentation des travaux à des cadres dirigeants.</li>
-        <li>Tableaux de bord Power BI destinés aux directions stratégiques, et page de visualisation des profils utilisable sans logiciel statistique.</li>
+        <li>Présentation des travaux à l'équipe « Recherche en mobilité durable ».</li>
+        <li>Tableaux de bord Power BI destinés à cette équipe, et page de visualisation des profils utilisable sans logiciel statistique.</li>
         <li>Scripts R numérotés et documentés, de la base au modèle.</li>
       </ul>
       <p>Deux améliorations sont possibles : des instruments fondés sur les coûts de production et un traitement plus fin des valeurs atypiques. Une procédure documentée permet aussi d'ajouter les années suivantes du panel, et donc de prolonger l'étude.</p>

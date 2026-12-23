@@ -51,7 +51,7 @@
     <h3><a href="projets/renault.html">Demande automobile des ménages après le Dieselgate</a></h3>
     <p class="meta">Renault Group · stage de fin d'études et mémoire de Master 2 · avril à novembre 2025</p>
     <div class="txt">
-      <p>Après le scandale du diesel de 2015, comment distinguer deux raisons de changer de véhicule : une réaction au prix des véhicules, ou un diesel qui ne correspond plus à ce que les ménages recherchent ? J'ai d'abord réuni vingt ans d'enquêtes annuelles auprès des ménages (panel Kantar Parc Auto) en une seule base, puis classé les ménages en trois profils définis avant le scandale.</p>
+      <p>Après le scandale du diesel de 2015, les ménages ont-ils choisi leur véhicule autrement parce que les prix avaient changé, ou parce que le diesel, même à prix égal, les attirait moins qu'avant ? J'ai d'abord réuni vingt ans d'enquêtes annuelles auprès des ménages (panel Kantar Parc Auto) en une seule base, puis classé les ménages en trois profils définis avant le scandale.</p>
       <div><p>Un modèle de demande (logit de Berry, 1994) cherche ensuite à séparer l'effet du prix de celui des préférences, profil par profil. Pour limiter le biais sur l'effet du prix, il s'appuie sur les caractéristiques des véhicules concurrents (variables instrumentales).</p>
       <a class="more" href="projets/renault.html">Lire la note →</a></div>
     </div>
@@ -94,7 +94,7 @@
         <h3><a href="projets/tempo.html">Effacement et report de consommation d'un foyer sous un tarif à pointe mobile (option Tempo)</a></h3>
         <p class="meta">Projet personnel · 2026</p>
         <p>Avec l'option Tempo d'EDF, le kWh en heures pleines coûte 4,4 fois plus cher un « jour rouge » (22 jours par hiver) qu'un jour bleu. À partir du compteur électrique d'un logement, relevé toutes les demi-heures, l'étude mesure comment le foyer réagit à ce signal et ce que cette réaction lui rapporte.</p>
-        <p>Résultat : un jour rouge, le logement efface environ un quart de sa consommation en heures pleines selon l'estimation principale, surtout l'après-midi et le soir ; aucune économie d'énergie n'est démontrée, une partie étant peut-être reportée sur la nuit. Sur l'année étudiée, Tempo a coûté environ 99 € de moins que l'option heures pleines / heures creuses, abonnement compris, mais l'effacement des jours rouges n'explique qu'environ 16 € de ce gain.</p>
+        <p>Résultat : un jour rouge, le logement efface environ un quart de sa consommation en heures pleines selon l'estimation principale, surtout l'après-midi et le soir ; aucune économie d'énergie n'est démontrée, une partie étant peut-être reportée sur la nuit d'avant. Sur l'année étudiée, Tempo a coûté environ 99 € de moins que l'option heures pleines / heures creuses, abonnement compris, mais l'effacement des jours rouges n'explique qu'environ 16 € de ce gain.</p>
         <a class="more" href="projets/tempo.html">Lire la note →</a>
       </div>
       <figure>
@@ -127,17 +127,16 @@
         <h3><a href="projets/logicout.html">Coûts et émissions de la logistique en circuit court</a></h3>
         <p class="meta">Mémoire de Master 1</p>
         <p>Le mémoire identifie ce qui fait varier le coût et les émissions des tournées de livraison des producteurs en circuit court, à partir de 19 000 simulations de l'outil Logicout du Cerema (organisme public d'expertise en transports et aménagement), dont 887 retenues après nettoyage.</p>
-        <p>La distance est le premier déterminant du coût comme des émissions. À distance et temps de travail égaux, le transport frigorifique augmente le coût d'une tournée d'environ 19 %, et chaque point de livraison supplémentaire d'environ 11 %.</p>
+        <p>La distance est le premier déterminant du coût comme des émissions. À distance moyenne entre deux arrêts et temps de manutention et de préparation égaux, le transport frigorifique augmente le coût d'une tournée d'environ 19 %, et chaque point de livraison supplémentaire, avec le trajet qu'il ajoute, d'environ 11 %.</p>
         <a class="more" href="projets/logicout.html">Lire la note →</a>
       </div>
       <figure>
-        <svg viewBox="0 0 270 110" role="img" aria-label="Effet sur le coût : véhicule frigorifique +19 %, chaque point de livraison +11 %, fourgonnette −6 %">
-          <line x1="150" y1="8" x2="150" y2="96" stroke="#151515" stroke-width="1"/>
-          <text x="0" y="26" font-size="12.5" fill="#151515">Frigorifique</text><rect x="150" y="15" width="78" height="15" fill="#34495e"/><text x="232" y="27" font-size="12.5" fill="#151515">+19 %</text>
-          <text x="0" y="56" font-size="12.5" fill="#151515">Point de livraison</text><rect x="150" y="45" width="45" height="15" fill="#34495e"/><text x="199" y="57" font-size="12.5" fill="#151515">+11 %</text>
-          <text x="0" y="86" font-size="12.5" fill="#151515">Fourgonnette</text><rect x="120" y="75" width="30" height="15" fill="#c3cad3"/><text x="116" y="87" font-size="12.5" text-anchor="end" fill="#151515">−6 %</text>
+        <svg viewBox="0 0 270 126" role="img" aria-label="Effet sur le coût : véhicule frigorifique +19 %, point de livraison en plus +11 %, utiliser une fourgonnette −6 %">
+          <text x="0" y="12" font-size="12.5" fill="#151515">Véhicule frigorifique</text><text x="270" y="12" font-size="12.5" font-weight="600" text-anchor="end" fill="#151515">+19 %</text><rect x="64.8" y="19" width="205.2" height="13" fill="#34495e"/><line x1="64.8" y1="16" x2="64.8" y2="35" stroke="#151515"/>
+          <text x="0" y="56" font-size="12.5" fill="#151515">Point de livraison en plus</text><text x="270" y="56" font-size="12.5" font-weight="600" text-anchor="end" fill="#151515">+11 %</text><rect x="64.8" y="63" width="118.8" height="13" fill="#34495e"/><line x1="64.8" y1="60" x2="64.8" y2="79" stroke="#151515"/>
+          <text x="0" y="100" font-size="12.5" fill="#151515">Utiliser une fourgonnette</text><text x="270" y="100" font-size="12.5" font-weight="600" text-anchor="end" fill="#151515">−6 %</text><rect x="0" y="107" width="64.8" height="13" fill="#c3cad3"/><line x1="64.8" y1="104" x2="64.8" y2="123" stroke="#151515"/>
         </svg>
-        <figcaption>Effet estimé sur le coût total de la tournée pour le producteur.</figcaption>
+        <figcaption>Effet estimé sur le coût total de la tournée pour le producteur. Point de livraison : trajet supplémentaire compris. Fourgonnette : par rapport à un fourgon.</figcaption>
       </figure>
     </li>
 
@@ -172,19 +171,21 @@
       <div class="feat">
         <div>
         <h3><a href="projets/vehicule-electrique.html">Déterminants de l'achat d'un véhicule électrique</a></h3>
-        <p>L'étude cherche les facteurs qui distinguent les personnes prêtes à acheter un véhicule électrique dans les cinq ans. Une enquête de 30 questions a été conçue, puis 48 réponses ont été analysées avec un modèle probit, adapté à une réponse par oui ou non.</p>
-        <p>Deux facteurs ressortent : juger l'usage d'un véhicule électrique écologique et reconnaître l'influence des aides à l'achat. L'échantillon, petit et surtout composé d'étudiants et de cadres, invite à la prudence.</p>
+        <p>L'étude cherche les facteurs qui distinguent les personnes qui envisagent d'acheter un véhicule électrique dans les cinq ans. Une enquête de 30 questions a été conçue, puis 48 réponses ont été analysées avec un modèle probit, adapté à une réponse par oui ou non.</p>
+        <p>Deux facteurs ressortent : juger l'usage d'un véhicule électrique écologique et déclarer que les aides influencent sa décision d'achat. L'échantillon, petit et surtout composé d'étudiants et de cadres, invite à la prudence.</p>
         <a class="more" href="projets/vehicule-electrique.html">Lire la note →</a>
         </div>
         <figure>
-        <svg viewBox="0 0 285 114" role="img" aria-label="Probabilité d'envisager l'achat : 34 points de plus chez ceux qui jugent l'usage écologique, 39 points de plus chez ceux qui reconnaissent l'influence des aides">
-          <text x="0" y="14" font-size="12.5" font-weight="600" fill="#151515">Probabilité d'envisager l'achat dans les cinq ans</text>
-          <text x="0" y="40" font-size="12.5" fill="#151515">Jugent l'usage écologique</text>
-          <rect x="0" y="47" width="160" height="16" fill="#34495e"/><text x="166" y="60" font-size="12.5" font-weight="600" fill="#151515">+34 points</text>
-          <text x="0" y="86" font-size="12.5" fill="#151515">Reconnaissent l'influence des aides</text>
-          <rect x="0" y="93" width="183" height="16" fill="#34495e"/><text x="189" y="106" font-size="12.5" font-weight="600" fill="#151515">+39 points</text>
+        <svg viewBox="0 0 285 150" role="img" aria-label="Part des répondants qui envisagent l'achat : 72 % de ceux qui jugent l'usage écologique contre 32 % des autres ; 69 % de ceux dont la décision est influencée par les aides contre 23 % des autres">
+          <text x="0" y="12" font-size="12.5" font-weight="600" fill="#151515">Part qui envisage l'achat dans les cinq ans</text>
+          <text x="0" y="36" font-size="12.5" fill="#151515">Jugent l'usage écologique</text>
+          <text x="0" y="55" font-size="12" fill="#151515">Oui</text><rect x="48" y="43" width="187.2" height="15" fill="#34495e"/><text x="241.2" y="55" font-size="12.5" font-weight="600" fill="#151515">72 %</text>
+          <text x="0" y="75" font-size="12" fill="#151515">Autres</text><rect x="48" y="63" width="83.2" height="15" fill="#c3cad3"/><text x="137.2" y="75" font-size="12.5" font-weight="600" fill="#151515">32 %</text>
+          <text x="0" y="98" font-size="12.5" fill="#151515">Influencés par les aides dans leur décision</text>
+          <text x="0" y="117" font-size="12" fill="#151515">Oui</text><rect x="48" y="105" width="179.4" height="15" fill="#34495e"/><text x="233.4" y="117" font-size="12.5" font-weight="600" fill="#151515">69 %</text>
+          <text x="0" y="137" font-size="12" fill="#151515">Autres</text><rect x="48" y="125" width="59.8" height="15" fill="#c3cad3"/><text x="113.8" y="137" font-size="12.5" font-weight="600" fill="#151515">23 %</text>
         </svg>
-        <figcaption>Lecture : à l'autre réponse égale, juger l'usage écologique va de pair avec une probabilité d'envisager l'achat plus élevée d'environ 34 points. Avec 48 réponses, l'incertitude est forte (intervalle à 95 % : de 16 à 52 points).</figcaption>
+        <figcaption>Lecture : 72 % des personnes qui jugent l'usage écologique envisagent l'achat, contre 32 % des autres. Avec 48 réponses, ces écarts restent incertains.</figcaption>
       </figure>
       </div>
     </li>

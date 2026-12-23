@@ -44,7 +44,7 @@
       <li>Une application pour mesurer le coût réel d'un véhicule au kilomètre : carburant ou électricité, entretien, assurance et perte de valeur.</li>
       <li>Des règles de calcul explicites pour les cas qui faussent habituellement les chiffres : pleins partiels ou oubliés, grosses dépenses ponctuelles, kilomètres sans plein noté.</li>
       <li>Utilisée au quotidien depuis octobre 2026. Énergies prises en charge : essence, diesel, superéthanol E85, électrique, hybride rechargeable.</li>
-      <li>Plus de 300 tests automatiques vérifient les calculs à chaque nouvelle version.</li>
+      <li>Plus de 300 tests automatiques, dont environ 200 sur les calculs, sont relancés à chaque nouvelle version.</li>
     </ul>
   </section>
 
@@ -52,24 +52,23 @@
     <nav class="side" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#s1">1. Objectif</a></li><li><a href="#s2">2. Méthode de calcul</a></li><li><a href="#s3">3. Usages</a></li><li><a href="#s4">4. Limites</a></li><li><a href="#s5">5. Conduite du projet</a></li></ol></nav>
     <div class="doc-body">
   <h2 id="s1">1. Objectif</h2>
-  <p>Le coût d'un véhicule est presque toujours ramené au prix du carburant. Or l'entretien, l'assurance et la perte de valeur en représentent aussi une part importante. Le Plein rassemble ces postes pour approcher le <b>coût total de possession</b>, ramené au kilomètre, comparable d'un véhicule à l'autre et situé face à des repères : véhicule moyen en France et barème kilométrique fiscal.</p>
+  <p>Le coût d'un véhicule est presque toujours ramené au prix du carburant. Or l'entretien, l'assurance et la perte de valeur en représentent aussi une part importante. Le Plein rassemble ces postes pour approcher le <b>coût total de possession</b>, ramené au kilomètre, comparable d'un véhicule à l'autre et situé face à des repères : voiture moyenne en France (ordre de grandeur) et barème kilométrique fiscal.</p>
   <div class="shots">
     <figure><img class="shot" src="../img/le-plein/cout-possession-app.png?v=2" width="450" height="850" alt="Écran du coût de possession : coût au kilomètre, comparaison avec la moyenne française et répartition par poste (données de démonstration)" loading="lazy"><figcaption>Coût de possession et répartition par poste (données de démonstration).</figcaption></figure>
     <figure><img class="shot" src="../img/le-plein/consommation-app.png?v=2" width="450" height="935" alt="Écran de consommation : chaque plein complet, tendance, moyenne et comparaison par saison (données de démonstration)" loading="lazy"><figcaption>Consommation par plein complet et par saison (données de démonstration).</figcaption></figure>
   </div>
 
   <h2 id="s2">2. Méthode de calcul</h2>
-  <p><b>Consommation.</b> Elle se mesure entre deux pleins complets : tout le carburant versé entre les deux a été consommé sur la distance parcourue. Les pleins partiels sont cumulés jusqu'au plein complet suivant ; les écarts anormaux de kilométrage, signe d'un plein non noté, sont repérés et exclus du calcul. Les véhicules électriques sont traités à part, à partir des kWh rechargés et, lorsqu'ils sont connus, des niveaux de batterie avant et après la recharge.</p>
-  <p><b>Coût de possession.</b> Il additionne quatre postes, dont la somme retombe toujours sur le total affiché :</p>
+  <p><b>Consommation.</b> Elle se mesure entre deux pleins complets : tout le carburant versé entre les deux a été consommé sur la distance parcourue. Les pleins partiels sont cumulés jusqu'au plein complet suivant ; un très grand écart de kilométrage, signe d'un plein non noté, est exclu de la consommation moyenne. Les véhicules électriques sont traités à part, à partir des kWh rechargés et, lorsqu'ils sont connus, des niveaux de batterie avant et après la recharge.</p>
+  <p><b>Coût de possession.</b> Il additionne quatre postes :</p>
   <ul>
-    <li><b>Énergie</b> : carburant et recharges payés. Pour les kilomètres parcourus sans plein enregistré, le carburant est estimé au prix moyen national du trimestre (séries de prix à la pompe de l'Insee, <span class="nw">2010-2026</span>), recalé sur les prix réellement payés par le conducteur. Cette estimation est signalée et peut être désactivée.</li>
-    <li><b>Entretien et réparations.</b></li>
-    <li><b>Assurance et frais administratifs.</b></li>
-    <li><b>Perte de valeur</b> : décote annuelle selon l'âge et le type de véhicule, ajustée au kilométrage, avec un plancher ; elle est remplacée par le prix de revente réel lorsque le véhicule est vendu.</li>
+    <li><b>Énergie</b> : carburant et recharges payés. Lorsqu'une part importante des kilomètres n'a pas de plein enregistré (hors hybrides rechargeables), le carburant manquant est estimé au prix moyen national du trimestre (séries de prix à la pompe de l'Insee, <span class="nw">2010-2026</span>), recalé sur les prix réellement payés par le conducteur. Pour le superéthanol, sans série Insee, une moyenne annuelle approchée est utilisée. Les montants ainsi estimés sont signalés, et l'estimation peut être désactivée.</li>
+    <li><b>Entretien, réparations et frais de route</b> (péages, parking).</li>
+    <li><b>Assurance, contrôle technique et frais administratifs.</b></li>
+    <li><b>Perte de valeur</b> : décote annuelle selon l'âge et le type de véhicule, ajustée au kilométrage, avec une valeur minimale ; elle est remplacée par le prix de revente réel lorsque le véhicule est vendu.</li>
   </ul>
-  <p>Les grosses dépenses (pneus, distribution, carte grise, assurance annuelle) sont réparties sur leur durée de vie, en mois ou en kilomètres, jusqu'au remplacement suivant : un mois n'apparaît pas artificiellement coûteux parce qu'une facture y tombe.</p>
-  <p><b>Effet du superéthanol.</b> Pour un véhicule flex E85, l'effet de la part d'E85 sur la consommation et le coût est estimé par une régression sur les tronçons entre pleins, pondérée par les kilomètres, avec un indicateur de fiabilité.</p>
-  <p><b>Lecture des tickets.</b> La photo du ticket de carburant est lue sur le téléphone, sans envoi à un service extérieur. Parmi les nombres reconnus, l'application retient le trio qui vérifie litres × prix au litre = total : cette contrainte corrige les erreurs de lecture et écarte les montants trompeurs (TVA, pré-autorisation des automates).</p>
+  <p>Les grosses dépenses (pneus, courroie de distribution, carte grise, assurance annuelle) sont réparties sur leur durée de vie, en mois ou en kilomètres, jusqu'au remplacement suivant : le coût de possession d'une année ne grimpe pas artificiellement parce qu'une facture y tombe.</p>
+  <p><b>Lecture des tickets.</b> La photo du ticket de carburant est lue sur le téléphone, sans envoi à un service extérieur. Parmi les nombres reconnus, l'application retient les trois qui vérifient litres × prix au litre = total : cette contrainte corrige les erreurs de lecture et écarte les montants trompeurs (TVA, pré-autorisation des automates).</p>
 
   <h2 id="s3">3. Usages</h2>
   <ul>
@@ -78,19 +77,19 @@
     <li>Partage des frais entre copropriétaires d'un véhicule et calcul du coût d'un trajet partagé.</li>
     <li>Rapport de vente en PDF : historique d'entretien, factures et coûts du véhicule.</li>
     <li>Import de l'historique depuis les applications Fuelio et Spritmonitor.</li>
-    <li>Installable sur l'écran d'accueil du téléphone (application web progressive) ; utilisable sans réseau : les données restent consultables, et un plein saisi dans une station sans couverture est gardé sur le téléphone puis envoyé plus tard.</li>
+    <li>Installable sur l'écran d'accueil du téléphone ; utilisable sans réseau : les données restent consultables, et un plein saisi dans une station sans couverture est gardé sur le téléphone puis envoyé plus tard.</li>
   </ul>
 
   <h2 id="s4">4. Limites</h2>
   <ul>
-    <li>La perte de valeur est estimée à partir de taux moyens par âge et par type de véhicule, pas du modèle précis. Une cote saisie ou le prix de revente réel la remplace.</li>
+    <li>La perte de valeur est estimée à partir de taux moyens par âge et par type de véhicule, pas du modèle précis. Une cote saisie recale l'estimation ; le prix de revente réel la remplace.</li>
+    <li>Les deux repères sont indicatifs. Le barème fiscal ne couvre ni les péages ni le stationnement, comptés ici ; le repère de la voiture moyenne (0,45 € par km) est fixe et ne tient compte ni de l'âge ni du kilométrage annuel.</li>
     <li>Le coût ne compte ni les intérêts d'un crédit, ni ce qu'aurait rapporté l'argent immobilisé dans l'achat.</li>
-    <li>L'effet du superéthanol est mesuré sur les pleins d'un seul véhicule : il peut se confondre avec celui de la saison ou du type de trajet.</li>
   </ul>
 
   <h2 id="s5">5. Conduite du projet</h2>
-  <p>L'application a été conçue à partir de besoins réels, puis améliorée en continu au fil des retours d'utilisation : environ 230 versions entre octobre et décembre 2026. Les calculs sont isolés et vérifiés par plus de 300 tests automatiques ; chaque nouvelle version n'est mise en service que si l'ensemble des tests réussit. L'interface est entièrement en français et pensée pour des utilisateurs non spécialistes.</p>
-  <p class="note">Outils<br>Application : SvelteKit, TypeScript, application web progressive (PWA).<br>Données : PocketBase ; prix des carburants de l'Insee.<br>Hébergement : serveur personnel (Docker).</p>
+  <p>L'application a été conçue à partir de besoins réels, puis améliorée en continu au fil des retours d'utilisation : environ 230 modifications enregistrées entre octobre et décembre 2026. Les calculs sont isolés et testés automatiquement ; chaque nouvelle version n'est mise en service que si l'ensemble des tests réussit. L'interface est entièrement en français et pensée pour des utilisateurs non spécialistes.</p>
+  <p class="note">Outils<br>Application web installable sur téléphone.<br>Données : base hébergée sur un serveur personnel ; prix des carburants de l'Insee.</p>
     </div>
   </div>
 <nav class="pager" aria-label="Autres projets"><a class="prev" href="tempo.html"><span>← Projet précédent</span>Effacement et report de consommation d'un foyer sous un tarif à pointe mobile (option Tempo)</a><a class="next" href="logicout.html"><span>Projet suivant →</span>Coûts et émissions de la logistique en circuit court</a></nav>
