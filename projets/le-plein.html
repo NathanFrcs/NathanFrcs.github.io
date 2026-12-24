@@ -68,6 +68,7 @@
     <li><b>Perte de valeur</b> : décote annuelle selon l'âge et le type de véhicule, ajustée au kilométrage, avec une valeur minimale ; elle est remplacée par le prix de revente réel lorsque le véhicule est vendu.</li>
   </ul>
   <p>Les grosses dépenses (pneus, courroie de distribution, carte grise, assurance annuelle) sont réparties sur leur durée de vie, en mois ou en kilomètres, jusqu'au remplacement suivant : le coût de possession d'une année ne grimpe pas artificiellement parce qu'une facture y tombe.</p>
+  <p><b>Effet du superéthanol :</b> pour un véhicule flex E85, l'application suit le mélange présent dans le réservoir, plein après plein. Une régression sur les tronçons entre pleins, pondérée par les kilomètres, estime ensuite l'effet de la part d'E85 sur la consommation et le coût, avec un indicateur de fiabilité.</p>
   <p><b>Lecture des tickets :</b> la photo du ticket de carburant est lue sur le téléphone, sans envoi à un service extérieur. Parmi les nombres reconnus, l'application retient les trois qui vérifient litres × prix au litre = total : cette contrainte corrige les erreurs de lecture et écarte les montants trompeurs (TVA, pré-autorisation des automates).</p>
 
   <h2 id="s3">3. Usages</h2>
@@ -84,6 +85,7 @@
   <ul>
     <li>La perte de valeur est estimée à partir de taux moyens par âge et par type de véhicule, pas du modèle précis. Une cote saisie recale l'estimation ; le prix de revente réel la remplace.</li>
     <li>Les deux repères sont indicatifs. Le barème fiscal ne couvre ni les péages ni le stationnement, comptés ici ; le repère de la voiture moyenne (0,45 € par km) est fixe et ne tient compte ni de l'âge ni du kilométrage annuel.</li>
+    <li>L'effet du superéthanol est mesuré sur les pleins d'un seul véhicule : il peut se confondre avec celui de la saison ou du type de trajet. Le mélange dans le réservoir est reconstitué, pas mesuré.</li>
     <li>Le coût ne compte ni les intérêts d'un crédit, ni ce qu'aurait rapporté l'argent immobilisé dans l'achat.</li>
   </ul>
 

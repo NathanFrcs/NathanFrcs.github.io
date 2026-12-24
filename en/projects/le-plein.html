@@ -68,6 +68,7 @@
     <li><b>Depreciation</b>: annual rate by age and vehicle type, adjusted for mileage, with a minimum value; it is replaced by the actual resale price when the vehicle is sold.</li>
   </ul>
   <p>Large expenses (tyres, timing belt, registration, annual insurance) are spread over their useful life, in months or kilometres, until the next replacement: a year's cost of ownership is not artificially inflated just because a bill falls in it.</p>
+  <p><b>Effect of E85:</b> for a flex-fuel vehicle, the application tracks the blend in the tank, one fill-up after another. A regression on the stretches between fill-ups, weighted by kilometres, then estimates the effect of the E85 share on consumption and cost, with a reliability indicator.</p>
   <p><b>Receipt reading:</b> the photo of the fuel receipt is read on the phone, without sending it to an external service. Among the numbers recognised, the application keeps the three numbers that satisfy litres × price per litre = total: this constraint corrects reading errors and rules out misleading amounts (VAT, pre-authorisation at automated pumps).</p>
 
   <h2 id="s3">3. Uses</h2>
@@ -84,6 +85,7 @@
   <ul>
     <li>Depreciation is estimated from average rates by age and type of vehicle, not from the exact model. An entered market value resets the estimate; the actual resale price replaces it.</li>
     <li>Both benchmarks are indicative. The tax scale covers neither tolls nor parking, which are counted here; the average-car figure (€0.45 per km) is fixed and reflects neither age nor annual mileage.</li>
+    <li>The effect of E85 is measured on the fill-ups of a single vehicle: it may be confounded with that of the season or the type of trip. The blend in the tank is reconstructed, not measured.</li>
     <li>The cost includes neither loan interest nor what the money tied up in the purchase could have earned.</li>
   </ul>
 
